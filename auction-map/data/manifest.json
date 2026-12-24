@@ -116,7 +116,7 @@
       "name": "강서구",
       "short": "강서",
       "file": "data/gangseo.json",
-      "title": "강서구 정비구역 · 경매물건 지도 (화곡동)",
+      "title": "강서구 정비구역 · 경매물건 지도",
       "asOf": "2026-12-25",
       "source": "대법원 법원경매정보 courtauction.go.kr",
       "window": "2027-01-09 ~ 2027-02-23 (매각예정물건, 예정매각기일 오늘+15일~+60일)",
@@ -128,26 +128,86 @@
           "short": "화곡",
           "view": {
             "sw": [
-              37.527059,
-              126.83273
+              37.526789,
+              126.832432
             ],
             "ne": [
-              37.555658,
-              126.864014
+              37.555928,
+              126.864375
+            ]
+          }
+        },
+        {
+          "key": "deungchon",
+          "name": "등촌동",
+          "short": "등촌",
+          "view": {
+            "sw": [
+              37.533846,
+              126.839759
+            ],
+            "ne": [
+              37.567976,
+              126.867685
+            ]
+          }
+        },
+        {
+          "key": "yeomchang",
+          "name": "염창동",
+          "short": "염창",
+          "view": {
+            "sw": [
+              37.547224,
+              126.865377
+            ],
+            "ne": [
+              37.557319,
+              126.878262
+            ]
+          }
+        },
+        {
+          "key": "gonghang",
+          "name": "공항동",
+          "short": "공항",
+          "view": {
+            "sw": [
+              37.554758,
+              126.808391
+            ],
+            "ne": [
+              37.567125,
+              126.817965
+            ]
+          }
+        },
+        {
+          "key": "balsan",
+          "name": "발산동",
+          "short": "발산",
+          "view": {
+            "sw": [
+              37.5463,
+              126.821244
+            ],
+            "ne": [
+              37.558574,
+              126.842837
             ]
           }
         }
       ],
       "stats": {
-        "items": 611,
-        "cases": 546,
-        "inside": 80,
-        "near": 62,
-        "outside": 469,
-        "insideCases": 64,
-        "zones": 33,
-        "zonesPublic": 29,
-        "zonesRef": 4,
+        "items": 775,
+        "cases": 672,
+        "inside": 81,
+        "near": 110,
+        "outside": 584,
+        "insideCases": 65,
+        "zones": 77,
+        "zonesPublic": 68,
+        "zonesRef": 9,
         "byDong": {
           "hwagok": {
             "dong": "화곡동",
@@ -160,6 +220,54 @@
             "zones": 33,
             "zonesPublic": 29,
             "zonesRef": 4
+          },
+          "deungchon": {
+            "dong": "등촌동",
+            "short": "등촌",
+            "total": 78,
+            "inside": 0,
+            "near": 11,
+            "outside": 67,
+            "cases": 57,
+            "zones": 20,
+            "zonesPublic": 18,
+            "zonesRef": 2
+          },
+          "yeomchang": {
+            "dong": "염창동",
+            "short": "염창",
+            "total": 30,
+            "inside": 1,
+            "near": 18,
+            "outside": 11,
+            "cases": 28,
+            "zones": 10,
+            "zonesPublic": 9,
+            "zonesRef": 1
+          },
+          "gonghang": {
+            "dong": "공항동",
+            "short": "공항",
+            "total": 28,
+            "inside": 0,
+            "near": 15,
+            "outside": 13,
+            "cases": 26,
+            "zones": 6,
+            "zonesPublic": 6,
+            "zonesRef": 0
+          },
+          "balsan": {
+            "dong": "발산동",
+            "short": "발산",
+            "total": 28,
+            "inside": 0,
+            "near": 4,
+            "outside": 24,
+            "cases": 16,
+            "zones": 8,
+            "zonesPublic": 6,
+            "zonesRef": 2
           }
         }
       }
