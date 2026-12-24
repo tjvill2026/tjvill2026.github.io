@@ -143,11 +143,11 @@
           "short": "등촌",
           "view": {
             "sw": [
-              37.533846,
+              37.533838,
               126.839759
             ],
             "ne": [
-              37.567976,
+              37.568185,
               126.867685
             ]
           }
@@ -196,17 +196,122 @@
               126.842837
             ]
           }
+        },
+        {
+          "key": "banghwa",
+          "name": "방화동",
+          "short": "방화",
+          "view": {
+            "sw": [
+              37.561794,
+              126.806057
+            ],
+            "ne": [
+              37.57869,
+              126.81955
+            ]
+          }
+        },
+        {
+          "key": "magok",
+          "name": "마곡동",
+          "short": "마곡",
+          "view": {
+            "sw": [
+              37.557894,
+              126.815785
+            ],
+            "ne": [
+              37.581599,
+              126.842099
+            ]
+          }
+        },
+        {
+          "key": "gayang",
+          "name": "가양동",
+          "short": "가양",
+          "view": {
+            "sw": [
+              37.565096,
+              126.839514
+            ],
+            "ne": [
+              37.571208,
+              126.851016
+            ]
+          }
+        },
+        {
+          "key": "gaehwa",
+          "name": "개화동",
+          "short": "개화",
+          "view": {
+            "sw": [
+              37.58457,
+              126.799652
+            ],
+            "ne": [
+              37.584764,
+              126.799895
+            ]
+          }
+        },
+        {
+          "key": "gwahae",
+          "name": "과해동",
+          "short": "과해",
+          "view": {
+            "sw": [
+              37.556111,
+              126.773676
+            ],
+            "ne": [
+              37.576311,
+              126.803006
+            ]
+          }
+        },
+        {
+          "key": "ogok",
+          "name": "오곡동",
+          "short": "오곡",
+          "view": {
+            "sw": [
+              37.544181,
+              126.763003
+            ],
+            "ne": [
+              37.562624,
+              126.803299
+            ]
+          }
+        },
+        {
+          "key": "osoe",
+          "name": "오쇠동",
+          "short": "오쇠",
+          "view": {
+            "sw": [
+              37.535212,
+              126.78764
+            ],
+            "ne": [
+              37.551882,
+              126.808082
+            ]
+          }
         }
       ],
       "stats": {
-        "items": 775,
-        "cases": 672,
-        "inside": 81,
-        "near": 110,
-        "outside": 584,
-        "insideCases": 65,
-        "zones": 77,
-        "zonesPublic": 68,
+        "items": 893,
+        "cases": 773,
+        "inside": 92,
+        "near": 133,
+        "outside": 668,
+        "insideCases": 74,
+        "zones": 100,
+        "zonesPublic": 91,
         "zonesRef": 9,
         "byDong": {
           "hwagok": {
@@ -219,19 +324,21 @@
             "cases": 546,
             "zones": 33,
             "zonesPublic": 29,
-            "zonesRef": 4
+            "zonesRef": 4,
+            "zonesCross": 0
           },
           "deungchon": {
             "dong": "등촌동",
             "short": "등촌",
             "total": 78,
-            "inside": 0,
+            "inside": 3,
             "near": 11,
-            "outside": 67,
+            "outside": 64,
             "cases": 57,
-            "zones": 20,
-            "zonesPublic": 18,
-            "zonesRef": 2
+            "zones": 21,
+            "zonesPublic": 19,
+            "zonesRef": 2,
+            "zonesCross": 0
           },
           "yeomchang": {
             "dong": "염창동",
@@ -243,7 +350,8 @@
             "cases": 28,
             "zones": 10,
             "zonesPublic": 9,
-            "zonesRef": 1
+            "zonesRef": 1,
+            "zonesCross": 0
           },
           "gonghang": {
             "dong": "공항동",
@@ -255,7 +363,8 @@
             "cases": 26,
             "zones": 6,
             "zonesPublic": 6,
-            "zonesRef": 0
+            "zonesRef": 0,
+            "zonesCross": 0
           },
           "balsan": {
             "dong": "발산동",
@@ -267,7 +376,99 @@
             "cases": 16,
             "zones": 8,
             "zonesPublic": 6,
-            "zonesRef": 2
+            "zonesRef": 2,
+            "zonesCross": 0
+          },
+          "banghwa": {
+            "dong": "방화동",
+            "short": "방화",
+            "total": 38,
+            "inside": 8,
+            "near": 18,
+            "outside": 12,
+            "cases": 34,
+            "zones": 18,
+            "zonesPublic": 18,
+            "zonesRef": 0,
+            "zonesCross": 1
+          },
+          "magok": {
+            "dong": "마곡동",
+            "short": "마곡",
+            "total": 75,
+            "inside": 0,
+            "near": 5,
+            "outside": 70,
+            "cases": 62,
+            "zones": 2,
+            "zonesPublic": 2,
+            "zonesRef": 0,
+            "zonesCross": 0
+          },
+          "gayang": {
+            "dong": "가양동",
+            "short": "가양",
+            "total": 5,
+            "inside": 0,
+            "near": 0,
+            "outside": 5,
+            "cases": 5,
+            "zones": 1,
+            "zonesPublic": 1,
+            "zonesRef": 0,
+            "zonesCross": 0
+          },
+          "gaehwa": {
+            "dong": "개화동",
+            "short": "개화",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 1,
+            "zonesPublic": 1,
+            "zonesRef": 0,
+            "zonesCross": 0
+          },
+          "gwahae": {
+            "dong": "과해동",
+            "short": "과해",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "zonesCross": 0
+          },
+          "ogok": {
+            "dong": "오곡동",
+            "short": "오곡",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "zonesCross": 0
+          },
+          "osoe": {
+            "dong": "오쇠동",
+            "short": "오쇠",
+            "total": 0,
+            "inside": 0,
+            "near": 0,
+            "outside": 0,
+            "cases": 0,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0,
+            "zonesCross": 0
           }
         }
       }
