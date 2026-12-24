@@ -80,6 +80,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .ztype.blue{color:#1D4ED8; background:#EFF6FF; border-color:#BFDBFE;}
 .ztip{font-weight:700; font-size:12px;}
 
+/* ---------- district tabs ---------- */
+.dtabs{display:flex; gap:5px; flex:none; align-items:center;}
+.dtabs a{text-decoration:none; color:#C7D2E6; font-size:12px; font-weight:800; padding:5px 10px; border-radius:8px; border:1.5px solid #3D5273; background:rgba(255,255,255,.04); white-space:nowrap; line-height:1.2;}
+.dtabs a:hover{background:rgba(255,255,255,.12);}
+.dtabs a.on{background:#FFD9A0; color:#16243D; border-color:#FFD9A0;}
 /* ---------- leaflet overrides ---------- */
 .leaflet-container{font-family:inherit;}
 .leaflet-popup-content-wrapper{border-radius:12px; box-shadow:0 6px 24px rgba(15,23,42,.28);}
@@ -152,6 +157,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .leaflet-popup-content{max-height:42vh;}
   #legend{left:8px; bottom:18px; font-size:11px; max-width:220px;}
   #srcbar{font-size:10px;}
+  .topbar{flex-wrap:wrap; row-gap:5px;}
+  .dtabs{flex:1 1 100%; gap:5px;}
+  .dtabs a{font-size:12px; padding:4px 10px;}
 }
 </style>
 </head>
@@ -159,6 +167,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 <header id="top">
   <div class="topbar">
     <div class="t1">🗺️ 신정동 정비구역 · 경매물건 지도</div>
+    <nav class="dtabs" aria-label="동 선택"><a href="https://tjvill2026.github.io/auction-sinjeong/" class="on">신정동</a><a href="https://tjvill2026.github.io/auction-sinwol/">신월동</a><a href="https://tjvill2026.github.io/auction-mokdong/">목동</a></nav>
     <div class="t2" id="subtitle"></div>
   </div>
   <div class="filters" role="group" aria-label="필터">
