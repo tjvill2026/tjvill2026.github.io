@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "title": "🗺️ 정비구역 · 경매지도",
+  "updated": "2026-12-25",
+  "asOf": "2026-12-24",
+  "gus": [
+    {
+      "key": "yangcheon",
+      "name": "양천구",
+      "short": "양천",
+      "file": "data/yangcheon.json",
+      "title": "양천구 정비구역 · 경매물건 지도",
+      "asOf": "2026-12-24",
+      "source": "대법원 법원경매정보 courtauction.go.kr",
+      "window": "2027-01-08 ~ 2027-02-22 (매각예정물건, 예정매각기일 오늘+15일~+60일)",
+      "window2": "2026-12-24 ~ 2027-01-07 (물건상세검색, 오늘~+14일: 0건)",
+      "dongs": [
+        {
+          "key": "sinjeong",
+          "name": "신정동",
+          "short": "신정",
+          "view": {
+            "sw": [
+              37.513231,
+              126.834429
+            ],
+            "ne": [
+              37.52871,
+              126.863604
+            ]
+          }
+        },
+        {
+          "key": "sinwol",
+          "name": "신월동",
+          "short": "신월",
+          "view": {
+            "sw": [
+              37.5166,
+              126.824083
+            ],
+            "ne": [
+              37.542485,
+              126.85049
+            ]
+          }
+        },
+        {
+          "key": "mokdong",
+          "name": "목동",
+          "short": "목동",
+          "view": {
+            "sw": [
+              37.526107,
+              126.863177
+            ],
+            "ne": [
+              37.54872,
+              126.885592
+            ]
+          }
+        }
+      ],
+      "stats": {
+        "items": 130,
+        "cases": 119,
+        "inside": 25,
+        "near": 38,
+        "outside": 67,
+        "insideCases": 23,
+        "zones": 80,
+        "zonesPublic": 73,
+        "zonesRef": 7,
+        "byDong": {
+          "sinjeong": {
+            "dong": "신정동",
+            "short": "신정",
+            "total": 23,
+            "inside": 6,
+            "near": 8,
+            "outside": 9,
+            "cases": 19,
+            "zones": 30,
+            "zonesPublic": 30,
+            "zonesRef": 0
+          },
+          "sinwol": {
+            "dong": "신월동",
+            "short": "신월",
+            "total": 87,
+            "inside": 17,
+            "near": 25,
+            "outside": 45,
+            "cases": 80,
+            "zones": 33,
+            "zonesPublic": 26,
+            "zonesRef": 7
+          },
+          "mokdong": {
+            "dong": "목동",
+            "short": "목동",
+            "total": 20,
+            "inside": 2,
+            "near": 5,
+            "outside": 13,
+            "cases": 20,
+            "zones": 18,
+            "zonesPublic": 18,
+            "zonesRef": 0
+          }
+        }
+      }
+    }
+  ]
+}
