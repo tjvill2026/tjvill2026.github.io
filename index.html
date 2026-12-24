@@ -270,7 +270,7 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
 .field.has-error input[type="text"],.field.has-error input[type="tel"],.field.has-error textarea{border-color:var(--red)}
 .field.has-error .consent-box{outline:1.5px solid var(--red);outline-offset:2px;border-radius:6px}
 
-/* Multi-select chip checkboxes (거래 유형 · 매물 종류) */
+/* Multi-select chip checkboxes (거래 유형 · 매물 종류 · 방 개수 · 욕실 개수) */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;display:inline-flex;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip input{
@@ -510,6 +510,30 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
           <p class="err" id="err-property" hidden>매물 종류를 하나 이상 선택해 주세요.</p>
         </div>
 
+        <div class="field" id="field-room-count" role="group" aria-labelledby="roomCountLabel">
+          <span class="field-label" id="roomCountLabel">방 개수<span class="opt">선택 · 중복 선택 가능</span></span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="원룸"><span class="chip-txt">원룸</span></label>
+            <label class="chip"><input type="checkbox" value="1.5룸"><span class="chip-txt">1.5룸</span></label>
+            <label class="chip"><input type="checkbox" value="투룸"><span class="chip-txt">투룸</span></label>
+            <label class="chip"><input type="checkbox" value="쓰리룸"><span class="chip-txt">쓰리룸</span></label>
+            <label class="chip"><input type="checkbox" value="포룸 이상"><span class="chip-txt">포룸 이상</span></label>
+            <label class="chip"><input type="checkbox" value="상관없음"><span class="chip-txt">상관없음</span></label>
+          </div>
+          <input type="hidden" name="방 개수" id="roomCountValue" value="미선택">
+        </div>
+
+        <div class="field" id="field-bath-count" role="group" aria-labelledby="bathCountLabel">
+          <span class="field-label" id="bathCountLabel">욕실 개수<span class="opt">선택 · 중복 선택 가능</span></span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="1개"><span class="chip-txt">1개</span></label>
+            <label class="chip"><input type="checkbox" value="2개"><span class="chip-txt">2개</span></label>
+            <label class="chip"><input type="checkbox" value="3개 이상"><span class="chip-txt">3개 이상</span></label>
+            <label class="chip"><input type="checkbox" value="상관없음"><span class="chip-txt">상관없음</span></label>
+          </div>
+          <input type="hidden" name="욕실 개수" id="bathCountValue" value="미선택">
+        </div>
+
         <div class="field" id="field-area">
           <label for="f-area">희망 지역<span class="opt">선택</span></label>
           <input id="f-area" name="희망 지역" type="text" placeholder="예: 양천구 신월동, 강서구 화곡동" maxlength="60">
@@ -526,7 +550,7 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
             <span class="txt">개인정보 수집·이용에 동의합니다<span class="req">필수</span></span>
           </label>
           <div class="privacy">
-            <p><b>수집 항목</b> 이름, 연락처, 거래 유형, 매물 종류, 희망 지역, 문의 내용</p>
+            <p><b>수집 항목</b> 이름, 연락처, 거래 유형, 매물 종류, 방 개수, 욕실 개수, 희망 지역, 문의 내용</p>
             <p><b>이용 목적</b> 부동산 상담 및 매물 안내 연락</p>
             <p><b>보관 기간</b> 상담 완료 후 6개월 이내 파기</p>
             <p class="fine">동의를 거부할 권리가 있으며, 거부 시 상담 신청이 제한됩니다.</p>
@@ -599,8 +623,13 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
   var watchedLink = document.getElementById('watchedLink');
   var dealGroup = document.getElementById('field-deal');
   var propertyGroup = document.getElementById('field-property');
+  var roomGroup = document.getElementById('field-room-count');
+  var bathGroup = document.getElementById('field-bath-count');
   var dealHidden = document.getElementById('dealTypeValue');
   var propertyHidden = document.getElementById('propertyTypeValue');
+  var roomHidden = document.getElementById('roomCountValue');
+  var bathHidden = document.getElementById('bathCountValue');
+  var CHIP_EMPTY_OPTIONAL = '미선택';
   var nameInput = document.getElementById('f-name');
   var phoneInput = document.getElementById('f-phone');
   var consentInput = document.getElementById('f-consent');
@@ -642,12 +671,12 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
     showWatched(initialCode);
   }
 
-  /* ── 중복 선택 칩: 체크된 값을 쉼표로 이어 hidden 필드에 담기 ── */
-  function syncChips(group) {
-    var hidden = group === dealGroup ? dealHidden : propertyHidden;
+  /* ── 중복 선택 칩: 체크된 값을 쉼표로 이어 hidden 필드에 담기 ──
+     (거래 유형·매물 종류는 필수라 미선택 시 빈값, 방·욕실 개수는 선택이라 미선택 시 '미선택') ── */
+  function syncChips(group, hidden, emptyText) {
     var checked = Array.prototype.slice.call(group.querySelectorAll('input[type="checkbox"]:checked'));
     var values = checked.map(function (el) { return el.value; });
-    hidden.value = values.join(', ');
+    hidden.value = values.length ? values.join(', ') : (emptyText || '');
     return values.length;
   }
 
@@ -664,12 +693,19 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
   }
   nameInput.addEventListener('input', function () { clearError('field-name', 'err-name'); });
   phoneInput.addEventListener('input', function () { clearError('field-phone', 'err-phone'); });
-  dealGroup.addEventListener('change', function () { syncChips(dealGroup); clearError('field-deal', 'err-deal'); });
-  propertyGroup.addEventListener('change', function () { syncChips(propertyGroup); clearError('field-property', 'err-property'); });
+  dealGroup.addEventListener('change', function () { syncChips(dealGroup, dealHidden); clearError('field-deal', 'err-deal'); });
+  propertyGroup.addEventListener('change', function () { syncChips(propertyGroup, propertyHidden); clearError('field-property', 'err-property'); });
+  roomGroup.addEventListener('change', function () { syncChips(roomGroup, roomHidden, CHIP_EMPTY_OPTIONAL); });
+  bathGroup.addEventListener('change', function () { syncChips(bathGroup, bathHidden, CHIP_EMPTY_OPTIONAL); });
   consentInput.addEventListener('change', function () { clearError('field-consent', 'err-consent'); });
 
   /* 뒤로 가기 등으로 체크 상태가 되살아났을 때도 hidden 값을 맞춤 */
-  function syncAllChips() { syncChips(dealGroup); syncChips(propertyGroup); }
+  function syncAllChips() {
+    syncChips(dealGroup, dealHidden);
+    syncChips(propertyGroup, propertyHidden);
+    syncChips(roomGroup, roomHidden, CHIP_EMPTY_OPTIONAL);
+    syncChips(bathGroup, bathHidden, CHIP_EMPTY_OPTIONAL);
+  }
   syncAllChips();
   window.addEventListener('pageshow', syncAllChips);
 
@@ -687,14 +723,16 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
       showError('field-phone', 'err-phone');
       if (!firstBad) { firstBad = phoneInput; }
     }
-    if (!syncChips(dealGroup)) {
+    if (!syncChips(dealGroup, dealHidden)) {
       showError('field-deal', 'err-deal');
       if (!firstBad) { firstBad = dealGroup.querySelector('input[type="checkbox"]'); }
     }
-    if (!syncChips(propertyGroup)) {
+    if (!syncChips(propertyGroup, propertyHidden)) {
       showError('field-property', 'err-property');
       if (!firstBad) { firstBad = propertyGroup.querySelector('input[type="checkbox"]'); }
     }
+    syncChips(roomGroup, roomHidden, CHIP_EMPTY_OPTIONAL);
+    syncChips(bathGroup, bathHidden, CHIP_EMPTY_OPTIONAL);
     if (!consentInput.checked) {
       showError('field-consent', 'err-consent');
       if (!firstBad) { firstBad = consentInput; }
