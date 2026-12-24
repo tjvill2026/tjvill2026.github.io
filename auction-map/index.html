@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>정비구역 · 경매지도 (양천구 통합)</title>
+<title>정비구역 · 경매지도 (양천·강서 통합)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{
@@ -34,6 +34,7 @@ header#top{
 .jchip:hover{background:rgba(255,255,255,.18);}
 .jchip.on{background:#FFD9A0; color:#16243D; border-color:#FFD9A0;}
 .jchip:focus-visible{outline:2px solid #93C5FD; outline-offset:1px;}
+.cl-short{display:none;}
 .filters{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; flex:1 1 100%;}
 .fbtn{
   appearance:none; border:1.5px solid #4B5E7D; background:transparent; color:#DCE6F5;
@@ -88,6 +89,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .dbadge.sinjeong{background:#EEF2FF; color:#3730A3; border:1px solid #C7D2FE;}
 .dbadge.sinwol{background:#ECFDF5; color:#047857; border:1px solid #A7F3D0;}
 .dbadge.mokdong{background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;}
+.dbadge.hwagok{background:#FCE7F3; color:#9D174D; border:1px solid #FBCFE8;}
 .mk{font-size:10.5px; font-weight:700; color:#475569; background:#F1F5F9; border:1px solid #E2E8F0; border-radius:5px; padding:0 4px;}
 .tag{font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:6px; white-space:nowrap;}
 .tag.in{background:#FFE4E6; color:#BE123C;}
@@ -189,6 +191,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .jchips{flex:none; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; gap:4px; flex-wrap:nowrap;}
   .jchips::-webkit-scrollbar{display:none;}
   .jchip{font-size:11.5px; padding:4px 9px;}
+  .cl-full{display:none;}
+  .cl-short{display:inline;}
   .filters{flex:none; width:100%; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; gap:4px; padding-bottom:0;}
   .filters::-webkit-scrollbar{display:none;}
   .fbtn{font-size:11.5px; padding:4px 9px;}
@@ -247,7 +251,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       <div class="pht"><b>경매물건 목록</b><span id="list-count"></span></div>
       <label class="vptoggle" title="지도를 움직이면 현재 화면 안 물건만 표시"><input type="checkbox" id="vp-only" checked><span class="vpsw" aria-hidden="true"></span><span>이 화면만</span></label>
     </div>
-    <div class="psub" id="psub">구역(폴리곤)을 클릭하면 구역 정보가, 핀·숫자 원을 클릭하면 경매물건 정보가 열립니다. 멀리서는 숫자 클러스터로 묶이고, 확대하면 개별 핀으로 풀립니다.<br>매각기일 <b>2027.01.08 ~ 2027.02.22</b> 매각예정물건 기준 (2주 이내 물건상세검색은 0건) · 구역 안·경계 60m 인접 판정은 공개 경계 구역 기준 (경계 미공개 구역은 참고 원)</div>
+    <div class="psub" id="psub">구역(폴리곤)을 클릭하면 구역 정보가, 핀·숫자 원을 클릭하면 경매물건 정보가 열립니다. 멀리서는 숫자 클러스터로 묶이고, 확대하면 개별 핀으로 풀립니다.<br>매각기일 <b id="psub-window">2027.01.08 ~ 2027.02.23</b> 매각예정물건 기준 (2주 이내 물건상세검색은 0건) · 구역 안·경계 60m 인접 판정은 공개 경계 구역 기준 (경계 미공개 구역은 참고 원)</div>
     <div id="rows"></div>
     <div class="disc"><span class="disc-full">⚠️ 참고용 정보입니다. 실제 입찰 전 반드시 법원 원문 매각공고·매각물건명세서·현황조사서·등기부등본을 직접 확인하세요.</span><span class="disc-short">⚠️ 참고용 · 입찰 전 법원 원문 공고·명세서·등기부 직접 확인</span></div>
   </aside>
@@ -262,7 +266,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   var ERRORS = []; window.__ERRS__ = ERRORS;
   window.addEventListener('error', function(e){ ERRORS.push(String(e.message || e)); });
 
-  var MAN = null, GU_LIST = [], ZONES = [], ITEMS = [], GROUPS = [], DONG = {};
+  var MAN = null, GU_LIST = [], ZONES = [], ITEMS = [], GROUPS = [], DONG = {}, ZONE_OFF = {};
   var byId = {}, zoneById = {}, groupByItem = {};
   var map, pinLayer, zoneLayers = {}, markerByGroup = {}, clusterList = [];
   var allBounds, curFilter = 'all', vpOnly = true, activeChip = null, lastMarkersKey = '';
@@ -300,6 +304,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   // ---------- data load ----------
   function mergeGu(gu, D){
     var zo = ZONES.length, io = ITEMS.length, go = GROUPS.length;
+    ZONE_OFF[gu.key] = zo;
     (gu.dongs || []).forEach(function(d){
       DONG[d.key] = {key:d.key, name:d.name, short:d.short || d.name, view:d.view || null, guKey:gu.key, guName:gu.name};
     });
@@ -331,6 +336,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     GU_LIST.push({gu:gu, data:D});
   }
 
+  function resolveCrossRefs(){
+    function fix(o){
+      if(o.zoneCross && ZONE_OFF[o.zoneCross.guKey] != null) o.zoneId = ZONE_OFF[o.zoneCross.guKey] + o.zoneCross.zoneId;
+      if(o.nearCross && ZONE_OFF[o.nearCross.guKey] != null) o.nearId = ZONE_OFF[o.nearCross.guKey] + o.nearCross.zoneId;
+    }
+    ITEMS.forEach(fix); GROUPS.forEach(fix);
+  }
+
   function indexData(){
     ITEMS.forEach(function(it){ byId[it.id] = it; });
     ZONES.forEach(function(z){ zoneById[z.id] = z; });
@@ -358,18 +371,31 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     document.getElementById('cnt-in').textContent = totInside;
     document.getElementById('cnt-out').textContent = totItems - totInside;
 
+    // 매각기일 범위·출처 문구를 불러온 구(區) 데이터에 맞춰 갱신
+    var wS = [], wE = [];
+    MAN.gus.forEach(function(g){
+      var m = /(\d{4})-(\d{2})-(\d{2}) ~ (\d{4})-(\d{2})-(\d{2})/.exec(g.window || '');
+      if(m){ wS.push(m[1]+'.'+m[2]+'.'+m[3]); wE.push(m[4]+'.'+m[5]+'.'+m[6]); }
+    });
+    if(wS.length){ wS.sort(); wE.sort(); document.getElementById('psub-window').textContent = wS[0] + ' ~ ' + wE[wE.length-1]; }
+    document.getElementById('srcbar').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + (MAN.asOf || '')
+      + ' 조회(구별 ' + MAN.gus.map(function(g){ return g.asOf || ''; }).join('·') + ')'
+      + ' · 구역 경계: 서울시 서울플랜+ OA-22712(2026.09) · 배경지도 © OpenStreetMap contributors'
+      + ' · 경계 미공개 ' + totRef + '곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)';
+
     var chips = [];
     if (MAN.gus.length === 1){
       var g = MAN.gus[0];
       chips.push({key:'all', label: (g.short || g.name.replace(/구$/, '')) + ' 전체'});
       (g.dongs || []).forEach(function(d){ chips.push({key:d.key, label:d.name}); });
     } else {
-      chips.push({key:'all', label:'전체'});
-      MAN.gus.forEach(function(g){ chips.push({key:'gu:' + g.key, label:(g.short || g.name) + ' 전체'}); });
-      MAN.gus.forEach(function(g){ (g.dongs || []).forEach(function(d){ chips.push({key:d.key, label:(g.short || g.name) + ' ' + d.name}); }); });
+      // 2개 구 이상: 구 이름을 붙인 긴 라벨(PC)과 동 이름만의 짧은 라벨(모바일)을 함께 둔다
+      chips.push({key:'all', label:'전체', short:'전체'});
+      MAN.gus.forEach(function(g){ chips.push({key:'gu:' + g.key, label:(g.short || g.name) + ' 전체', short:(g.short || g.name)}); });
+      MAN.gus.forEach(function(g){ (g.dongs || []).forEach(function(d){ chips.push({key:d.key, label:(g.short || g.name) + ' ' + d.name, short:d.name}); }); });
     }
     document.getElementById('jumpchips').innerHTML = chips.map(function(c){
-      return '<button type="button" class="jchip" data-key="' + esc(c.key) + '" aria-pressed="false">' + esc(c.label) + '</button>';
+      return '<button type="button" class="jchip" data-key="' + esc(c.key) + '" aria-label="' + esc(c.label) + '" aria-pressed="false"><span class="cl-full">' + esc(c.label) + '</span><span class="cl-short">' + esc(c.short || c.label) + '</span></button>';
     }).join('');
   }
 
@@ -633,7 +659,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     var h = '<div class="apop"><div class="apph">경매물건 ' + g.items.length + '건' + (g.items.length > 1 ? ' (같은 위치)' : '') + '</div>' + head;
     g.items.forEach(function(id){ h += itemHtml(byId[id]); });
-    h += '<div class="pclose">대법원 법원경매정보 · 2026-12-24 조회 · 참고용</div></div>';
+    h += '<div class="pclose">대법원 법원경매정보 · ' + esc((MAN && MAN.asOf) || '2026-12-24') + ' 조회 · 참고용</div></div>';
     return h;
   }
 
@@ -803,6 +829,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       });
       return chain;
     }).then(function(){
+      resolveCrossRefs();
       indexData();
       buildHeader();
       buildLegend();

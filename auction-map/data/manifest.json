@@ -2,7 +2,7 @@
   "schema": 1,
   "title": "🗺️ 정비구역 · 경매지도",
   "updated": "2026-12-25",
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "gus": [
     {
       "key": "yangcheon",
@@ -107,6 +107,59 @@
             "zones": 18,
             "zonesPublic": 18,
             "zonesRef": 0
+          }
+        }
+      }
+    },
+    {
+      "key": "gangseo",
+      "name": "강서구",
+      "short": "강서",
+      "file": "data/gangseo.json",
+      "title": "강서구 정비구역 · 경매물건 지도 (화곡동)",
+      "asOf": "2026-12-25",
+      "source": "대법원 법원경매정보 courtauction.go.kr",
+      "window": "2027-01-09 ~ 2027-02-23 (매각예정물건, 예정매각기일 오늘+15일~+60일)",
+      "window2": "2026-12-25 ~ 2027-01-08 (물건상세검색, 오늘~+14일: 0건)",
+      "dongs": [
+        {
+          "key": "hwagok",
+          "name": "화곡동",
+          "short": "화곡",
+          "view": {
+            "sw": [
+              37.527059,
+              126.83273
+            ],
+            "ne": [
+              37.555658,
+              126.864014
+            ]
+          }
+        }
+      ],
+      "stats": {
+        "items": 611,
+        "cases": 546,
+        "inside": 80,
+        "near": 62,
+        "outside": 469,
+        "insideCases": 64,
+        "zones": 33,
+        "zonesPublic": 29,
+        "zonesRef": 4,
+        "byDong": {
+          "hwagok": {
+            "dong": "화곡동",
+            "short": "화곡",
+            "total": 611,
+            "inside": 80,
+            "near": 62,
+            "outside": 469,
+            "cases": 546,
+            "zones": 33,
+            "zonesPublic": 29,
+            "zonesRef": 4
           }
         }
       }
