@@ -55,6 +55,9 @@
   --green-line:#96d3b7;
   --red:#c0392b;
   --shadow:0 12px 32px rgba(11,35,66,.10);
+  --chip-on-bg:linear-gradient(135deg,#1b4478 0%,#0c2649 100%);
+  --chip-on-border:#0b2342;
+  --chip-on-shadow:0 4px 12px rgba(11,35,66,.22);
   --radius:22px;
 }
 @media (prefers-color-scheme: dark){
@@ -74,6 +77,9 @@
     --green-bg:#0c2a21;
     --green-line:#1f6b55;
     --shadow:0 12px 32px rgba(0,0,0,.45);
+    --chip-on-bg:linear-gradient(135deg,#2b63b6 0%,#1b4a94 100%);
+    --chip-on-border:#3f78cf;
+    --chip-on-shadow:0 4px 12px rgba(0,0,0,.35);
   }
 }
 
@@ -191,7 +197,7 @@ button{font-family:inherit}
   -webkit-tap-highlight-color:transparent;
 }
 .btn-call:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 4px 12px rgba(24,71,166,.30)}
-.btn-call:focus-visible,.btn-ghost:focus-visible,.btn-submit:focus-visible,.link-btn:focus-visible,.foot-links a:focus-visible{
+.btn-call:focus-visible,.btn-ghost:focus-visible,.btn-submit:focus-visible,.foot-links a:focus-visible{
   outline:3px solid var(--gold-500);outline-offset:2px;
 }
 .btn-call-ico{
@@ -246,7 +252,7 @@ button{font-family:inherit}
 }
 .opt{display:inline-block;margin-left:5px;font-size:11.5px;font-weight:600;color:var(--muted)}
 
-input[type="text"],input[type="tel"],select,textarea{
+input[type="text"],input[type="tel"],textarea{
   width:100%;
   font:inherit;font-size:16px;color:var(--ink);
   background:var(--input-bg);
@@ -260,34 +266,60 @@ input[type="text"],input[type="tel"],select,textarea{
 }
 textarea{min-height:96px;resize:vertical;line-height:1.55}
 input::placeholder,textarea::placeholder{color:var(--placeholder)}
-input:focus,select:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(42,103,221,.18)}
-select{
-  padding-right:42px;cursor:pointer;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7c93' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;
-}
-.field.has-error input,.field.has-error select,.field.has-error textarea{border-color:var(--red)}
+input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(42,103,221,.18)}
+.field.has-error input[type="text"],.field.has-error input[type="tel"],.field.has-error textarea{border-color:var(--red)}
 .field.has-error .consent-box{outline:1.5px solid var(--red);outline-offset:2px;border-radius:6px}
 
-/* Prefilled reference */
-.prefill{
-  padding:12px 13px 11px;
-  border-radius:14px;
-  background:var(--gold-bg);
-  border:1.5px solid var(--gold-line);
-  animation:prefillIn .45s ease both;
+/* Multi-select chip checkboxes (거래 유형 · 매물 종류) */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip input{
+  position:absolute;width:1px;height:1px;margin:0;padding:0;
+  opacity:0;pointer-events:none;
 }
-@keyframes prefillIn{from{box-shadow:0 0 0 0 rgba(217,169,58,.55)}to{box-shadow:0 0 0 7px rgba(217,169,58,0)}}
-.prefill-badge{
+.chip .chip-txt{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:8px 14px 8px 11px;
+  border-radius:999px;border:1.5px solid var(--line);
+  background:var(--input-bg);color:var(--ink-2);
+  font-size:14.5px;font-weight:700;line-height:1.25;
+  transition:border-color .12s ease,background .12s ease,color .12s ease,box-shadow .12s ease;
+}
+.chip .chip-txt::before{
+  content:"";flex:none;width:18px;height:18px;border-radius:6px;
+  border:1.8px solid var(--placeholder);background:transparent;
+  transition:border-color .12s ease,background .12s ease;
+}
+.chip input:checked + .chip-txt{
+  border-color:var(--chip-on-border);
+  background:var(--chip-on-bg);
+  color:#fff;
+  box-shadow:var(--chip-on-shadow);
+}
+.chip input:checked + .chip-txt::before{
+  border-color:var(--gold-300);
+  background:var(--gold-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2342' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.4 4.4L19 7'/%3E%3C/svg%3E") center/12px 12px no-repeat;
+}
+.chip input:focus-visible + .chip-txt{outline:3px solid var(--gold-500);outline-offset:2px}
+.chip input:active + .chip-txt{transform:translateY(1px)}
+.field.has-error .chip .chip-txt{border-color:var(--red)}
+
+/* 시청하신 매물 영상 (매물 영상 ?v= 로 들어왔을 때만 표시) */
+.watched{
+  display:block;
+  margin:0 0 16px;padding:9px 12px 10px;
+  border-radius:13px;
+  background:var(--gold-bg);border:1.5px solid var(--gold-line);
+}
+.watched-badge{
   display:inline-flex;align-items:center;gap:5px;
-  font-size:12px;font-weight:800;color:var(--gold-ink);
+  font-size:12px;font-weight:800;line-height:1.3;color:var(--gold-ink);
 }
-.prefill-badge svg{width:14px;height:14px}
-.prefill-value{margin:6px 0 9px;font-size:16.5px;font-weight:800;line-height:1.45;color:var(--ink)}
-.link-btn{
-  background:none;border:0;padding:2px 0;margin:0;
-  font-size:12.5px;font-weight:600;color:var(--ink-2);
-  text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+.watched-badge svg{width:13px;height:13px;flex:none}
+.watched-badge svg .play-tri{fill:var(--gold-bg)}
+.watched-value{
+  display:block;margin-top:3px;
+  font-size:14px;font-weight:800;line-height:1.45;color:var(--ink);
 }
 .err{margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--red)}
 
@@ -417,7 +449,7 @@ select{
     <!-- 상담 신청서 -->
     <section class="card form-card" id="apply" aria-labelledby="formTitle">
       <h2 class="sec-title" id="formTitle">상담 신청서</h2>
-      <p class="sec-desc">이름과 연락처만 남겨 주시면 확인 후 연락드립니다.<br>급하신 문의는 위 전화 버튼을 눌러 바로 통화해 주세요.</p>
+      <p class="sec-desc">원하시는 조건을 골라 주시면 확인 후 연락드립니다.<br>급하신 문의는 위 전화 버튼을 눌러 바로 통화해 주세요.</p>
 
       <form id="inquiryForm" action="https://formsubmit.co/cjam2@naver.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="[더조은부동산] 상담 신청이 접수되었습니다">
@@ -425,7 +457,18 @@ select{
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://tjvill2026.github.io/#thanks">
         <input type="hidden" name="_honey" value="">
-        <input type="hidden" name="영상 코드 (자동)" id="videoCode" value="없음">
+
+        <!-- 매물 영상(?v=)으로 들어왔을 때만 표시 -->
+        <div class="watched" id="watchedBox" hidden>
+          <span class="watched-badge">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" class="play-tri"/></svg>
+            시청하신 매물 영상
+          </span>
+          <span class="watched-value" id="watchedText"></span>
+          <input type="hidden" name="시청 매물 영상" id="watchedInput" disabled>
+        </div>
+        <!-- 시청 영상 링크: 매물 영상 ?v= 로 들어오면 영상 URL, 직접 들어오면 안내 문구 -->
+        <input type="hidden" name="시청 영상 링크" id="watchedLink" value="직접 접속 (영상 링크 없음)">
 
         <div class="field" id="field-name">
           <label for="f-name">이름<span class="req">필수</span></label>
@@ -439,34 +482,42 @@ select{
           <p class="err" id="err-phone" hidden>연락처를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
         </div>
 
-        <div class="field" id="field-ref">
-          <label for="f-ref-select" id="refLabel">문의 매물 / 시청 영상<span class="req">필수</span></label>
-
-          <div class="prefill" id="prefillBox" hidden>
-            <span class="prefill-badge" id="prefillBadge">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span id="prefillBadgeText">영상에서 자동으로 선택됨</span>
-            </span>
-            <p class="prefill-value" id="prefillText"></p>
-            <button type="button" class="link-btn" id="changeRef">목록에서 직접 바꾸기</button>
+        <div class="field" id="field-deal" role="group" aria-labelledby="dealLabel">
+          <span class="field-label" id="dealLabel">거래 유형<span class="req">필수</span><span class="opt">중복 선택 가능</span></span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="매매"><span class="chip-txt">매매</span></label>
+            <label class="chip"><input type="checkbox" value="전세"><span class="chip-txt">전세</span></label>
+            <label class="chip"><input type="checkbox" value="월세"><span class="chip-txt">월세</span></label>
+            <label class="chip"><input type="checkbox" value="기타"><span class="chip-txt">기타</span></label>
           </div>
-          <input type="hidden" name="문의 매물 / 시청 영상" id="prefillInput" disabled>
+          <input type="hidden" name="거래 유형" id="dealTypeValue" value="">
+          <p class="err" id="err-deal" hidden>거래 유형을 하나 이상 선택해 주세요.</p>
+        </div>
 
-          <select id="f-ref-select" name="문의 매물 / 시청 영상" required>
-            <option value="" selected disabled>선택해 주세요</option>
-            <option value="화곡동 24-76">화곡동 24-76</option>
-            <option value="상가 권리금 판례">상가 권리금 판례</option>
-            <option value="주택 임대차 판례">주택 임대차 판례</option>
-            <option value="신축빌라 분양·매매 문의">신축빌라 분양·매매 문의</option>
-            <option value="전월세·임대차 상담">전월세·임대차 상담</option>
-            <option value="기타 문의">기타 문의</option>
-          </select>
-          <p class="err" id="err-ref" hidden>문의하실 매물이나 영상을 선택해 주세요.</p>
+        <div class="field" id="field-property" role="group" aria-labelledby="propertyLabel">
+          <span class="field-label" id="propertyLabel">매물 종류<span class="req">필수</span><span class="opt">중복 선택 가능</span></span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="아파트"><span class="chip-txt">아파트</span></label>
+            <label class="chip"><input type="checkbox" value="빌라(다세대·연립)"><span class="chip-txt">빌라(다세대·연립)</span></label>
+            <label class="chip"><input type="checkbox" value="단독주택"><span class="chip-txt">단독주택</span></label>
+            <label class="chip"><input type="checkbox" value="다가구주택"><span class="chip-txt">다가구주택</span></label>
+            <label class="chip"><input type="checkbox" value="오피스텔"><span class="chip-txt">오피스텔</span></label>
+            <label class="chip"><input type="checkbox" value="상가"><span class="chip-txt">상가</span></label>
+            <label class="chip"><input type="checkbox" value="사무실"><span class="chip-txt">사무실</span></label>
+            <label class="chip"><input type="checkbox" value="기타"><span class="chip-txt">기타</span></label>
+          </div>
+          <input type="hidden" name="매물 종류" id="propertyTypeValue" value="">
+          <p class="err" id="err-property" hidden>매물 종류를 하나 이상 선택해 주세요.</p>
+        </div>
+
+        <div class="field" id="field-area">
+          <label for="f-area">희망 지역<span class="opt">선택</span></label>
+          <input id="f-area" name="희망 지역" type="text" placeholder="예: 양천구 신월동, 강서구 화곡동" maxlength="60">
         </div>
 
         <div class="field">
           <label for="f-message">간단 문의 내용<span class="opt">선택</span></label>
-          <textarea id="f-message" name="문의 내용" placeholder="궁금하신 점을 편하게 적어 주세요. (예: 매매·전세 가능 여부, 방문 가능 시간)" maxlength="1000"></textarea>
+          <textarea id="f-message" name="문의 내용" placeholder="궁금하신 점을 편하게 적어 주세요. (예: 입주 시기, 예산, 방문 가능 시간)" maxlength="1000"></textarea>
         </div>
 
         <div class="field" id="field-consent">
@@ -475,8 +526,8 @@ select{
             <span class="txt">개인정보 수집·이용에 동의합니다<span class="req">필수</span></span>
           </label>
           <div class="privacy">
-            <p><b>수집 항목</b> 이름, 연락처, 문의 내용</p>
-            <p><b>이용 목적</b> 부동산 상담 및 매물·영상 관련 안내 연락</p>
+            <p><b>수집 항목</b> 이름, 연락처, 거래 유형, 매물 종류, 희망 지역, 문의 내용</p>
+            <p><b>이용 목적</b> 부동산 상담 및 매물 안내 연락</p>
             <p><b>보관 기간</b> 상담 완료 후 6개월 이내 파기</p>
             <p class="fine">동의를 거부할 권리가 있으며, 거부 시 상담 신청이 제한됩니다.</p>
           </div>
@@ -531,36 +582,30 @@ select{
 (function () {
   'use strict';
 
-  /* 영상·매물 코드 ↔ 표시 이름 매핑
-     새 쇼츠를 올리면 여기와 README의 표에 코드를 추가하면 돼요. */
+  /* 매물 영상 코드 ↔ 표시 이름·영상 링크 매핑 (매물 영상 전용 — 다른 영상에는 ?v= 링크를 붙이지 않아요)
+     새 매물 쇼츠를 올리면 여기와 README의 표에 코드를 추가하면 돼요. */
   var REF_MAP = {
-    'hwagok-24-76': '화곡동 24-76 매물 (방3 · 2억 4,900만)',
-    'ecdptcisuku': '화곡동 24-76 매물 (방3 · 2억 4,900만)',
-    '2024da305605': '상가 권리금 판례(2024다305605)',
-    '2024다305605': '상가 권리금 판례(2024다305605)',
-    '2023da257600': '상가 임대차 보증금 판례(2023다257600)',
-    'i5rbknvq4j8': '상가 임대차 보증금 판례(2023다257600)',
-    '2023da263551': '임대차 판례(2023다263551)',
-    '_a9zv0hogu8': '임대차 판례(2023다263551)'
+    'hwagok-24-76': { label: '화곡동 24-76 매물 (방3 · 2억 4,900만)', url: 'https://youtube.com/shorts/ECDpTCISuKU' },
+    'ecdptcisuku': { label: '화곡동 24-76 매물 (방3 · 2억 4,900만)', url: 'https://youtube.com/shorts/ECDpTCISuKU' }
   };
+  var YT_ID_RE = /^[A-Za-z0-9_-]{11}$/; /* 유튜브 영상 ID 11자리 */
+  var NO_LINK_DIRECT = '직접 접속 (영상 링크 없음)';
+  var NO_LINK_CODE = '영상 링크 없음';
 
   var form = document.getElementById('inquiryForm');
-  var select = document.getElementById('f-ref-select');
-  var prefillBox = document.getElementById('prefillBox');
-  var prefillText = document.getElementById('prefillText');
-  var prefillBadgeText = document.getElementById('prefillBadgeText');
-  var prefillInput = document.getElementById('prefillInput');
-  var changeRef = document.getElementById('changeRef');
-  var codeInput = document.getElementById('videoCode');
-  var refLabel = document.getElementById('refLabel');
+  var watchedBox = document.getElementById('watchedBox');
+  var watchedText = document.getElementById('watchedText');
+  var watchedInput = document.getElementById('watchedInput');
+  var watchedLink = document.getElementById('watchedLink');
+  var dealGroup = document.getElementById('field-deal');
+  var propertyGroup = document.getElementById('field-property');
+  var dealHidden = document.getElementById('dealTypeValue');
+  var propertyHidden = document.getElementById('propertyTypeValue');
   var nameInput = document.getElementById('f-name');
   var phoneInput = document.getElementById('f-phone');
-  var messageInput = document.getElementById('f-message');
   var consentInput = document.getElementById('f-consent');
   var submitBtn = document.getElementById('submitBtn');
   var thanks = document.getElementById('thanks');
-
-  var prefillMode = false;
 
   function getVideoCode() {
     var params = new URLSearchParams(window.location.search);
@@ -575,40 +620,35 @@ select{
     return String(code).trim().slice(0, 80);
   }
 
-  function showPrefill(code) {
-    var key = code.toLowerCase().replace(/\s+/g, ' ');
-    var label = REF_MAP[key] || code; /* 모르는 코드는 입력 그대로 표시 */
-    prefillMode = true;
-    prefillText.textContent = label;
-    prefillBadgeText.textContent = '영상에서 자동으로 선택됨';
-    prefillBox.hidden = false;
-    prefillInput.value = label;
-    prefillInput.disabled = false;
-    select.disabled = true;
-    select.hidden = true;
-    select.required = false;
-    select.value = '';
-    refLabel.textContent = '문의 매물 / 시청 영상';
-    codeInput.value = code;
+  /* 매물 영상(?v=)으로 들어왔을 때만 상단에 작게 표시 */
+  function resolveWatched(code) {
+    var mapped = REF_MAP[code.toLowerCase()];
+    if (mapped) { return mapped; }
+    if (YT_ID_RE.test(code)) { return { label: code, url: 'https://youtube.com/shorts/' + code }; }
+    return { label: code, url: '' }; /* 모르는 코드는 입력 그대로 표시, 링크 없음 */
+  }
+
+  function showWatched(code) {
+    var info = resolveWatched(code);
+    watchedText.textContent = info.label;
+    watchedInput.value = info.label;
+    watchedInput.disabled = false;
+    watchedLink.value = info.url || NO_LINK_CODE;
+    watchedBox.hidden = false;
   }
 
   var initialCode = getVideoCode();
   if (initialCode) {
-    showPrefill(initialCode);
+    showWatched(initialCode);
   }
 
-  if (changeRef) {
-    changeRef.addEventListener('click', function () {
-      prefillMode = false;
-      prefillBox.hidden = true;
-      prefillInput.disabled = true;
-      prefillInput.value = '';
-      select.hidden = false;
-      select.disabled = false;
-      select.required = true;
-      clearError('field-ref', 'err-ref');
-      select.focus();
-    });
+  /* ── 중복 선택 칩: 체크된 값을 쉼표로 이어 hidden 필드에 담기 ── */
+  function syncChips(group) {
+    var hidden = group === dealGroup ? dealHidden : propertyHidden;
+    var checked = Array.prototype.slice.call(group.querySelectorAll('input[type="checkbox"]:checked'));
+    var values = checked.map(function (el) { return el.value; });
+    hidden.value = values.join(', ');
+    return values.length;
   }
 
   /* ── 오류 표시 도우미 ── */
@@ -624,8 +664,14 @@ select{
   }
   nameInput.addEventListener('input', function () { clearError('field-name', 'err-name'); });
   phoneInput.addEventListener('input', function () { clearError('field-phone', 'err-phone'); });
-  select.addEventListener('change', function () { clearError('field-ref', 'err-ref'); });
+  dealGroup.addEventListener('change', function () { syncChips(dealGroup); clearError('field-deal', 'err-deal'); });
+  propertyGroup.addEventListener('change', function () { syncChips(propertyGroup); clearError('field-property', 'err-property'); });
   consentInput.addEventListener('change', function () { clearError('field-consent', 'err-consent'); });
+
+  /* 뒤로 가기 등으로 체크 상태가 되살아났을 때도 hidden 값을 맞춤 */
+  function syncAllChips() { syncChips(dealGroup); syncChips(propertyGroup); }
+  syncAllChips();
+  window.addEventListener('pageshow', syncAllChips);
 
   /* ── 전송 전 검증 (실제 전송은 FormSubmit이 처리) ── */
   form.addEventListener('submit', function (ev) {
@@ -641,10 +687,13 @@ select{
       showError('field-phone', 'err-phone');
       if (!firstBad) { firstBad = phoneInput; }
     }
-    var refOk = prefillMode ? !!prefillInput.value.trim() : !!select.value;
-    if (!refOk) {
-      showError('field-ref', 'err-ref');
-      if (!firstBad) { firstBad = prefillMode ? changeRef : select; }
+    if (!syncChips(dealGroup)) {
+      showError('field-deal', 'err-deal');
+      if (!firstBad) { firstBad = dealGroup.querySelector('input[type="checkbox"]'); }
+    }
+    if (!syncChips(propertyGroup)) {
+      showError('field-property', 'err-property');
+      if (!firstBad) { firstBad = propertyGroup.querySelector('input[type="checkbox"]'); }
     }
     if (!consentInput.checked) {
       showError('field-consent', 'err-consent');
