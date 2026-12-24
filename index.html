@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>더조은부동산공인중개사사무소 | 양천·강서 신축빌라·임대차 상담</title>
-<meta name="description" content="100% 직접 확인한 실매물. 서울 양천·강서 신축빌라·임대차 상담 — 더조은부동산공인중개사사무소. 바로 전화 080-777-0027 또는 상담 신청서로 문의하세요.">
+<title>더조은부동산공인중개사사무소 | 서울·경기·인천 신축빌라·매매·임대차 상담</title>
+<meta name="description" content="100% 직접 확인한 실매물. 서울·경기·인천 전 지역 신축빌라·매매·임대차 상담 — 더조은부동산공인중개사사무소. 바로 전화 080-777-0027 또는 상담 신청서로 문의하세요.">
 <meta name="theme-color" content="#0b1f3a">
 <link rel="canonical" href="https://tjvill2026.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,14 +16,14 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://tjvill2026.github.io/">
 <meta property="og:title" content="더조은부동산공인중개사사무소 | 전화 한 번으로 상담 080-777-0027">
-<meta property="og:description" content="100% 직접 확인한 실매물 · 양천·강서 신축빌라 &amp; 임대차 상담. 전화 한 번, 또는 상담 신청서로 편하게 문의하세요.">
+<meta property="og:description" content="100% 직접 확인한 실매물 · 서울·경기·인천 전 지역 신축빌라·매매·임대차 상담. 전화 한 번, 또는 상담 신청서로 편하게 문의하세요.">
 <meta property="og:image" content="https://tjvill2026.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="더조은부동산공인중개사사무소 — 바로 전화 상담하기 080-777-0027">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="더조은부동산공인중개사사무소">
-<meta name="twitter:description" content="100% 직접 확인한 실매물 · 양천·강서 신축빌라 &amp; 임대차 상담 — 080-777-0027">
+<meta name="twitter:description" content="100% 직접 확인한 실매물 · 서울·경기·인천 전 지역 신축빌라·매매·임대차 상담 — 080-777-0027">
 <meta name="twitter:image" content="https://tjvill2026.github.io/og-image.png">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -187,8 +187,8 @@ button{font-family:inherit}
 /* Action card */
 .action-card{padding:16px 14px 14px}
 .btn-call{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  min-height:74px;padding:12px 14px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:74px;padding:12px 10px;
   border-radius:17px;
   background:linear-gradient(135deg,#2a67dd 0%,#1847a6 100%);
   color:#fff;text-decoration:none;
@@ -201,14 +201,14 @@ button{font-family:inherit}
   outline:3px solid var(--gold-500);outline-offset:2px;
 }
 .btn-call-ico{
-  flex:none;width:46px;height:46px;border-radius:50%;
+  flex:none;width:42px;height:42px;border-radius:50%;
   display:grid;place-items:center;
   background:rgba(255,255,255,.16);
 }
-.btn-call-ico svg{width:24px;height:24px}
-.btn-call-txt{display:flex;flex-direction:column;line-height:1.2;text-align:left}
-.btn-call-label{font-size:14px;font-weight:600;opacity:.94;letter-spacing:.1px}
-.btn-call-num{font-size:25px;font-weight:800;letter-spacing:.3px;margin-top:2px;font-variant-numeric:tabular-nums}
+.btn-call-ico svg{width:22px;height:22px}
+.btn-call-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2;text-align:left}
+.btn-call-label{font-size:14px;font-weight:600;opacity:.94;letter-spacing:.1px;white-space:nowrap}
+.btn-call-num{font-size:clamp(1.3rem,6.2vw,1.9rem);font-weight:800;letter-spacing:-.2px;margin-top:2px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .call-note{margin:9px 0 13px;text-align:center;font-size:12.5px;color:var(--muted)}
 
 .quick-links{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -228,15 +228,17 @@ button{font-family:inherit}
 .btn-ghost svg{width:20px;height:20px;flex:none}
 
 .trust{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;
+  display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(3px,1vw,6px);
   margin:13px 0 2px;
 }
 .trust > span{
-  font-size:12px;font-weight:600;color:var(--ink-2);
+  flex:none;white-space:nowrap;
+  font-size:clamp(8.6px,2.7vw,13px);font-weight:600;color:var(--ink-2);
+  letter-spacing:-.1px;line-height:1.2;
   background:var(--gold-bg);border:1px solid var(--gold-line);
-  border-radius:999px;padding:5px 11px;line-height:1.2;
+  border-radius:999px;padding:6px clamp(3.5px,1.1vw,8px);
 }
-.trust .ok{color:var(--gold-ink);font-weight:800;margin-right:3px}
+.trust .ok{color:var(--gold-ink);font-weight:800;margin-right:2px}
 
 /* Form card */
 .form-card{margin-top:14px;padding:22px 15px 18px;scroll-margin-top:12px}
@@ -367,7 +369,10 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
 [hidden]{display:none !important}
 @media (max-width:359px){
   .hero h1{font-size:26px}
-  .btn-call-num{font-size:22px}
+  .btn-call{gap:6px;padding:12px 8px}
+  .btn-call-ico{width:32px;height:32px}
+  .btn-call-ico svg{width:18px;height:18px}
+  .btn-call-num{letter-spacing:-.3px}
   .quick-links{grid-template-columns:1fr}
 }
 @media (min-width:620px){
@@ -395,7 +400,7 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
       </svg>
     </div>
     <h1>더조은부동산<span>공인중개사사무소</span></h1>
-    <p class="tagline"><strong>100% 직접 확인한 실매물</strong><br>양천·강서 신축빌라 &amp; 임대차 상담</p>
+    <p class="tagline"><strong>100% 직접 확인한 실매물</strong><br>서울·경기·인천 전 지역 · 신축빌라·매매·임대차</p>
   </header>
 
   <main class="content">
@@ -440,9 +445,9 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
       </div>
 
       <div class="trust" aria-label="신뢰 안내">
-        <span><span class="ok">✔</span>100% 직접 확인</span>
-        <span><span class="ok">✔</span>신축빌라·임대차</span>
-        <span><span class="ok">✔</span>양천·강서</span>
+        <span><span class="ok">✔</span>실매물 확인</span>
+        <span><span class="ok">✔</span>매매·임대차·신축</span>
+        <span><span class="ok">✔</span>서울·경기·인천</span>
       </div>
     </section>
 
