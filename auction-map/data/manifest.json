@@ -3438,6 +3438,113 @@
       }
     },
     {
+      "key": "gwanak",
+      "name": "관악구",
+      "short": "관악",
+      "file": "data/gwanak.json",
+      "title": "관악구 정비구역 · 경매물건 지도",
+      "asOf": "2026-12-25",
+      "source": "대법원 법원경매정보 courtauction.go.kr",
+      "window": "2026-12-25 ~ 2027-02-23 (매각예정물건 — 물건상세검색 오늘~+14일 136건 + 매각예정물건목록 오늘+15일~+60일 160건)",
+      "window2": "날짜 구간: 2026-12-25 ~ 2027-01-08 (물건상세검색, 오늘~+14일: 136건) · 2027-01-09 ~ 2027-02-23 (매각예정물건, 오늘+15일~+60일: 160건; 실제 매각기일 2027-01-12~01-21)",
+      "dongs": [
+        {
+          "key": "bongcheon",
+          "name": "봉천동",
+          "short": "봉천",
+          "view": {
+            "sw": [
+              37.466975,
+              126.925253
+            ],
+            "ne": [
+              37.494895,
+              126.971331
+            ]
+          }
+        },
+        {
+          "key": "sinlim",
+          "name": "신림동",
+          "short": "신림",
+          "view": {
+            "sw": [
+              37.457767,
+              126.897867
+            ],
+            "ne": [
+              37.489494,
+              126.943809
+            ]
+          }
+        },
+        {
+          "key": "namhyeon",
+          "name": "남현동",
+          "short": "남현",
+          "view": {
+            "sw": [
+              37.471267,
+              126.971028
+            ],
+            "ne": [
+              37.475258,
+              126.978292
+            ]
+          }
+        }
+      ],
+      "stats": {
+        "items": 296,
+        "cases": 202,
+        "inside": 49,
+        "near": 25,
+        "outside": 222,
+        "insideCases": 31,
+        "zones": 78,
+        "zonesPublic": 78,
+        "zonesRef": 0,
+        "byDong": {
+          "bongcheon": {
+            "dong": "봉천동",
+            "short": "봉천",
+            "total": 123,
+            "inside": 30,
+            "near": 9,
+            "outside": 84,
+            "cases": 73,
+            "zones": 40,
+            "zonesPublic": 40,
+            "zonesRef": 0
+          },
+          "sinlim": {
+            "dong": "신림동",
+            "short": "신림",
+            "total": 160,
+            "inside": 19,
+            "near": 16,
+            "outside": 125,
+            "cases": 117,
+            "zones": 38,
+            "zonesPublic": 38,
+            "zonesRef": 0
+          },
+          "namhyeon": {
+            "dong": "남현동",
+            "short": "남현",
+            "total": 13,
+            "inside": 0,
+            "near": 0,
+            "outside": 13,
+            "cases": 12,
+            "zones": 0,
+            "zonesPublic": 0,
+            "zonesRef": 0
+          }
+        }
+      }
+    },
+    {
       "key": "dongjak",
       "name": "동작구",
       "short": "동작",
@@ -3702,113 +3809,6 @@
             "zones": 10,
             "zonesPublic": 8,
             "zonesRef": 2
-          }
-        }
-      }
-    },
-    {
-      "key": "gwanak",
-      "name": "관악구",
-      "short": "관악",
-      "file": "data/gwanak.json",
-      "title": "관악구 정비구역 · 경매물건 지도",
-      "asOf": "2026-12-25",
-      "source": "대법원 법원경매정보 courtauction.go.kr",
-      "window": "2026-12-25 ~ 2027-02-23 (매각예정물건 — 물건상세검색 오늘~+14일 136건 + 매각예정물건목록 오늘+15일~+60일 160건)",
-      "window2": "날짜 구간: 2026-12-25 ~ 2027-01-08 (물건상세검색, 오늘~+14일: 136건) · 2027-01-09 ~ 2027-02-23 (매각예정물건, 오늘+15일~+60일: 160건; 실제 매각기일 2027-01-12~01-21)",
-      "dongs": [
-        {
-          "key": "bongcheon",
-          "name": "봉천동",
-          "short": "봉천",
-          "view": {
-            "sw": [
-              37.466975,
-              126.925253
-            ],
-            "ne": [
-              37.494895,
-              126.971331
-            ]
-          }
-        },
-        {
-          "key": "sinlim",
-          "name": "신림동",
-          "short": "신림",
-          "view": {
-            "sw": [
-              37.457767,
-              126.897867
-            ],
-            "ne": [
-              37.489494,
-              126.943809
-            ]
-          }
-        },
-        {
-          "key": "namhyeon",
-          "name": "남현동",
-          "short": "남현",
-          "view": {
-            "sw": [
-              37.471267,
-              126.971028
-            ],
-            "ne": [
-              37.475258,
-              126.978292
-            ]
-          }
-        }
-      ],
-      "stats": {
-        "items": 296,
-        "cases": 202,
-        "inside": 49,
-        "near": 25,
-        "outside": 222,
-        "insideCases": 31,
-        "zones": 78,
-        "zonesPublic": 78,
-        "zonesRef": 0,
-        "byDong": {
-          "bongcheon": {
-            "dong": "봉천동",
-            "short": "봉천",
-            "total": 123,
-            "inside": 30,
-            "near": 9,
-            "outside": 84,
-            "cases": 73,
-            "zones": 40,
-            "zonesPublic": 40,
-            "zonesRef": 0
-          },
-          "sinlim": {
-            "dong": "신림동",
-            "short": "신림",
-            "total": 160,
-            "inside": 19,
-            "near": 16,
-            "outside": 125,
-            "cases": 117,
-            "zones": 38,
-            "zonesPublic": 38,
-            "zonesRef": 0
-          },
-          "namhyeon": {
-            "dong": "남현동",
-            "short": "남현",
-            "total": 13,
-            "inside": 0,
-            "near": 0,
-            "outside": 13,
-            "cases": 12,
-            "zones": 0,
-            "zonesPublic": 0,
-            "zonesRef": 0
           }
         }
       }

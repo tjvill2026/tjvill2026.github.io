@@ -617,7 +617,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var totBcPub = bcG ? ((bcG.stats || {}).zonesPublic || 0) : 0, totBcRef = bcG ? ((bcG.stats || {}).zonesRef || 0) : 0;
     document.getElementById('srcbar').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + (MAN.asOf || '')
       + ' 조회(구별 ' + MAN.gus.map(function(g){ return g.asOf || ''; }).join('·') + ')'
-      + ' · 구역 경계: 서울시 서울플랜+ OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·동작·관악·서초)'
+      + ' · 구역 경계: 서울시 서울플랜+ OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초)'
       + (hasBc ? ' · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + totBcPub + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + totBcRef + '곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외)' : '')
       + ' · 배경지도 © Kakao (카카오맵)'
       + ' · 경계 미공개 ' + totRef + '곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)';
@@ -1822,7 +1822,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         return false;
       }
       if(!inServiceArea(r.lat, r.lon)){
-        if(!auto) toast('현재 위치가 서비스 지역(서울 양천·강서·은평·서대문·마포·영등포·구로·금천·동작·관악·서초, 경기 부천) 밖입니다.');
+        if(!auto) toast('현재 위치가 서비스 지역(서울 양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초, 경기 부천) 밖입니다.');
         return false;
       }
       var dk = findDongForPoint(r.lat, r.lon);

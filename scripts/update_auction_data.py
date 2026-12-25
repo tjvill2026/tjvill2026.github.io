@@ -235,6 +235,16 @@ GUS = [
         zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 신속통합기획 후보지 1곳(독산동 992)·시흥4구역 공공재개발 1곳은 서울시 선정 공고·정비사업 정보몽땅 기반 참고 원",
     ),
     dict(
+        key="gwanak", name="관악구", short="관악", file="gwanak.json",
+        sido="서울특별시", sd="11", sggs=["620"], court="서울중앙지방법원", courtCode="B000210",
+        title="관악구 정비구역 · 경매물건 지도 (전체 · 3개 법정동)",
+        manifest_title="관악구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[("bongcheon", "봉천동", "봉천"), ("sinlim", "신림동", "신림"), ("namhyeon", "남현동", "남현")],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계가 없는 최근 선정 구역 없음(신통기획 후보지·모아타운 모두 공개 경계 수록)",
+    ),
+    dict(
         key="dongjak", name="동작구", short="동작", file="dongjak.json",
         sido="서울특별시", sd="11", sggs=["590"], court="서울중앙지방법원", courtCode="B000210",
         title="동작구 정비구역 · 경매물건 지도 (전체 · 9개 법정동)",
@@ -245,16 +255,6 @@ GUS = [
                ("sadang", "사당동", "사당"), ("daebang", "대방동", "대방"), ("sindaebang", "신대방동", "신대방")],
         aliases={},
         zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 7곳(신통기획 후보지 2·신통기획 재건축 2·SH참여 모아타운 1·모아타운 1·역세권 장기전세 1)은 서울시 선정 공고·정비사업 정보몽땅·국토교통부 공고 기반 참고 원",
-    ),
-    dict(
-        key="gwanak", name="관악구", short="관악", file="gwanak.json",
-        sido="서울특별시", sd="11", sggs=["620"], court="서울중앙지방법원", courtCode="B000210",
-        title="관악구 정비구역 · 경매물건 지도 (전체 · 3개 법정동)",
-        manifest_title="관악구 정비구역 · 경매물건 지도",
-        judge="seoul_new",
-        dongs=[("bongcheon", "봉천동", "봉천"), ("sinlim", "신림동", "신림"), ("namhyeon", "남현동", "남현")],
-        aliases={},
-        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계가 없는 최근 선정 구역 없음(신통기획 후보지·모아타운 모두 공개 경계 수록)",
     ),
     dict(
         key="seocho", name="서초구", short="서초", file="seocho.json",
