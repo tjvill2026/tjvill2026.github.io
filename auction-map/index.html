@@ -92,6 +92,24 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .kbtns.zoom button{font-size:18px; font-weight:700; padding:0; width:34px; height:34px;}
 .kbtns.zoom button + button{border-left:none; border-top:1px solid #E2E8F0;}
 #panel{background:#fff; border-left:1.5px solid var(--line); display:flex; flex-direction:column; min-height:0;}
+#panelToggle{display:none;}
+.ltoggle{display:none;}
+@media (min-width: 901px){
+  #panelToggle{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    position:absolute; right:0; top:50%; transform:translateY(-50%);
+    z-index:900; width:22px; padding:10px 0; cursor:pointer;
+    border:1px solid #CBD5E1; border-right:none; border-radius:10px 0 0 10px;
+    background:rgba(255,255,255,.96); color:var(--navy); font-family:inherit;
+    font-weight:800; font-size:14px; line-height:1; box-shadow:-2px 1px 8px rgba(15,23,42,.22);
+  }
+  #panelToggle:hover{background:#F1F5F9;}
+  #panelToggle:focus-visible{outline:2px solid #2563EB; outline-offset:1px;}
+  #panelToggle .ptlbl{font-size:10px; letter-spacing:-.3px; writing-mode:vertical-rl; text-orientation:upright;}
+  main.panel-collapsed{grid-template-columns:minmax(0,1fr) 0;}
+  main.panel-collapsed #panel{display:none;}
+  main.panel-collapsed #panelToggle .ptlbl{display:inline !important;}
+}
 .ph{
   flex:none; padding:9px 13px 7px; border-bottom:1.5px solid var(--line);
   display:flex; align-items:center; justify-content:space-between; gap:8px;
@@ -215,11 +233,16 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   pointer-events:none;
 }
 #legend{
-  position:absolute; left:10px; bottom:46px; z-index:800; background:rgba(255,255,255,.95);
+  position:absolute; left:10px; bottom:14px; top:auto; z-index:800; background:rgba(255,255,255,.95);
   border:1px solid #CBD5E1; border-radius:10px; padding:6px 10px 7px; font-size:11.5px; line-height:1.55;
   box-shadow:0 2px 8px rgba(15,23,42,.16); max-width:258px; color:#1E293B;
+  max-height:calc(100% - 28px); overflow:hidden; display:flex; flex-direction:column;
 }
-#legend summary{cursor:pointer; font-weight:800; color:var(--navy); font-size:12px; padding:1px 0; outline:none;}
+#legend > summary{flex:none; cursor:pointer; font-weight:800; color:var(--navy); font-size:12px; padding:1px 0; outline:none; list-style:none;}
+#legend > summary::-webkit-details-marker{display:none;}
+#legend > summary::before{content:'▸ '; font-weight:800;}
+#legend[open] > summary::before{content:'▾ ';}
+#legend #lgb{overflow-y:auto; min-height:0; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
 #legend .lgrow{display:flex; align-items:flex-start; gap:5px; margin-top:3px;}
 #legend .sw{width:15px; height:10px; border-radius:3px; border:2.5px solid; flex:none; margin-top:2px; box-sizing:border-box;}
 #legend .sw.blue{border-color:#1D4ED8; background:rgba(59,130,246,.25);}
@@ -331,14 +354,20 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .fe,.fl{display:none;}
   .fs{display:inline;}
   main{flex:1; display:flex; flex-direction:column; min-height:0;}
-  #mapwrap{flex:none; height:55vh; height:55dvh; min-height:200px;}
-  #panel{flex:1; min-height:0; display:flex; flex-direction:column; border-left:none; border-top:1.5px solid var(--line);}
+  #mapwrap{flex:1 1 auto; height:auto; min-height:140px;}
+  #panel{flex:none; height:26vh; min-height:190px; max-height:28vh; overflow:hidden; display:flex; flex-direction:column; border-left:none; border-top:1.5px solid var(--line); transition:height .18s ease;}
+  main.list-expanded #panel{height:68vh; max-height:calc(100% - 84px);}
+  main.list-expanded #mapwrap{flex:1 1 0; min-height:84px;}
+  main.list-expanded #mapctrl, main.list-expanded #mapbadge{display:none;}
+  .ltoggle{display:inline-flex; align-items:center; justify-content:center; flex:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:10.5px; line-height:1.1; color:#334155; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:999px; padding:4px 8px; white-space:nowrap; min-height:28px;}
+  .ltoggle:active{background:#E2E8F0;}
+  .ltoggle:focus-visible{outline:2px solid #2563EB; outline-offset:1px;}
   .ph{padding:5px 12px 4px;}
   .ph b{font-size:13px;}
   #list-count{font-size:11px;}
   .vptoggle{min-height:34px; font-size:11.5px;}
   .psub{display:none;}
-  #rows{flex:1; overflow-y:auto; min-height:0;}
+  #rows{flex:1; overflow-y:auto; min-height:0; -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain;}
   .row{padding:7px 12px;}
   .r1{font-size:12.5px;}
   .r2{font-size:12px;}
@@ -354,7 +383,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .kbtn-loc{height:28px; font-size:11.5px; padding:0 8px;}
   #toast{bottom:8px; font-size:11.5px; padding:7px 12px;}
   .kbtns.zoom button{width:30px; height:30px; font-size:16px;}
-  #legend{left:8px; bottom:34px; font-size:11px; max-width:215px;}
+  #legend{left:8px; bottom:34px; font-size:11px; max-width:215px; max-height:calc(100% - 42px); top:auto;}
   .kmap-pop-body{max-height:42vh;}
   #mapwrap.has-popup #mapctrl{display:none;}
   .empty-nodata{padding:8px 12px 8px;}
@@ -422,6 +451,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     </div>
     <div id="bootmsg"><span class="boot-spin" aria-hidden="true"></span><span id="boot-text">지도를 불러오는 중…</span></div>
     <div id="toast" role="status" aria-live="polite"></div>
+    <button type="button" id="panelToggle" aria-controls="panel" aria-expanded="true" title="경매물건 목록 접기"><span id="ptArr" aria-hidden="true">›</span><span class="ptlbl" id="ptLbl" style="display:none" aria-hidden="true">목록</span></button>
     <details id="legend">
       <summary>범례</summary>
       <div id="lgb"></div>
@@ -431,13 +461,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="ph">
       <div class="pht"><b>경매물건 목록</b><span id="list-count"></span></div>
       <label class="vptoggle" title="지도를 움직이면 현재 화면 안 물건만 표시"><input type="checkbox" id="vp-only" checked><span class="vpsw" aria-hidden="true"></span><span>이 화면만</span></label>
+      <button type="button" id="listToggle" class="ltoggle" aria-controls="rows" aria-expanded="false">▲ 펼치기</button>
     </div>
     <div class="psub" id="psub">구역(폴리곤)을 클릭하면 구역 정보가, 핀·숫자 원을 클릭하면 경매물건 정보가 열립니다. 멀리서는 숫자 클러스터로 묶이고, 확대하면 개별 핀으로 풀립니다.<br>매각기일 <b id="psub-window">2027.01.08 ~ 2027.02.23</b> 매각예정물건 기준 · 구역 안·경계 60m 인접 판정은 공개 경계 구역 기준 (경계 미공개 구역은 참고 원, '참고 원 안'은 공식 판정 아님)</div>
     <div id="rows"></div>
     <div class="disc"><span class="disc-full">⚠️ 참고용 정보입니다. 실제 입찰 전 반드시 법원 원문 매각공고·매각물건명세서·현황조사서·등기부등본을 직접 확인하세요.</span><span class="disc-short">⚠️ 참고용 · 입찰 전 법원 원문 공고·명세서·등기부 직접 확인</span></div>
   </aside>
 </main>
-<div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden>출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 248곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div></div>
+<div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden>출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div></div>
 
 <script src="regions.js"></script>
 <script async src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false" onload="window.__KAKAO_SDK_LOADED__=true;(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(true);}catch(e){}});" onerror="window.__KAKAO_SDK_ERR__='SDK 스크립트 로드 실패(HTTP 401/도메인 미등록 또는 네트워크 오류)';(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(false);}catch(e){}});"></script>
@@ -465,6 +496,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   var zoneEntries = [], zoneAddQueue = [], zoneAddRaf = 0, zoneStats = {polygons: 0, circles: 0, built: 0, attached: 0};
   var allBounds = null, curFilter = 'all', curTag = 'all', curYuchal = 'all', vpOnly = true, activeChip = null, lastMarkersKey = '';
   var lastMarkerItems = 0;
+  var svcSummaryText = '';
   var TAG_ANY = ['HUG', '대항력포기', '대위변제', 'SGI', 'HF', 'LH'];
   var YUCHAL_LABELS = {all:'전체', 'new':'신건(0회)', '1':'유찰 1회+', '2':'유찰 2회+', '3':'유찰 3회+'};
   function specialTagAny(it){ var ts = it.specialTags || []; for(var i=0;i<ts.length;i++){ if(TAG_ANY.indexOf(ts[i]) >= 0) return true; } return false; }
@@ -602,10 +634,27 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var title = '🗺️ 정비구역 · 경매지도';
     document.title = title.replace('🗺️ ', '') + ' (' + (MAN.asOf || '').replace(/-/g, '.') + ')';
     document.getElementById('hTitle').textContent = title;
-    document.getElementById('subtitle').textContent =
-      MAN.gus.map(function(g){ return (g.region ? g.region + ' ' : '서울 ') + g.name; }).join(' · ')
-      + ' · 정비사업 구역 ' + totZones + '곳(공개 경계 ' + totPub + (totRef ? ' · 참고 원 ' + totRef : '') + ')'
-      + ' · 법원경매(매각예정) ' + totItems + '건 · 구역 안 ' + totInside + '건 · ' + (MAN.asOf || '') + ' 기준';
+    // 상단 부제: 구 이름을 전부 나열하지 않고 시·도별 개수로 자동 요약 (인천·부산 등 추가 시 자동 확장)
+    var metroCnt = {}, metroSeq = [];
+    MAN.gus.forEach(function(g){
+      var reg = g.region || '서울특별시';
+      var mk = reg.indexOf('경기') >= 0 ? '경기' : (reg.indexOf('인천') >= 0 ? '인천' : (reg.indexOf('서울') >= 0 ? '서울' : reg));
+      if(!metroCnt[mk]) { metroCnt[mk] = {gu:0, si:0}; metroSeq.push(mk); }
+      if(/시$/.test(g.name)) metroCnt[mk].si++; else metroCnt[mk].gu++;
+    });
+    var subParts = metroSeq.map(function(mk){
+      var c = metroCnt[mk], bits = [];
+      if(c.gu) bits.push(c.gu + '개 구');
+      if(c.si) bits.push(c.si + '개 시');
+      return mk + ' ' + bits.join(' · ');
+    });
+    var subSummary = subParts.join(' · ') + ' · 정비구역 ' + comma(totZones) + '곳 · 경매 ' + comma(totItems) + '건';
+    svcSummaryText = subSummary.replace(/ · 정비구역.*$/, '');
+    var subEl = document.getElementById('subtitle');
+    subEl.textContent = subSummary;
+    subEl.title = '서비스 지역: ' + MAN.gus.map(function(g){ return (g.region ? g.region + ' ' : '서울특별시 ') + g.name; }).join(' · ')
+      + ' · 정비사업 구역 ' + comma(totZones) + '곳(공개 경계 ' + comma(totPub) + (totRef ? ' · 참고 원 ' + comma(totRef) : '') + ')'
+      + ' · 법원경매(매각예정) ' + comma(totItems) + '건 · 구역 안 ' + comma(totInside) + '건 · ' + (MAN.asOf || '') + ' 기준';
     document.getElementById('cnt-all').textContent = totItems;
     document.getElementById('cnt-in').textContent = totInside;
     document.getElementById('cnt-out').textContent = totItems - totInside;
@@ -628,11 +677,15 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var asOfTxt = asOfDates.length > 1 ? ' 조회(구별 ' + asOfDates.join('·') + ')' : ' 조회';
     // 하단 출처바: 항상 보이는 1줄 요약 + '출처 안내' 버튼으로 펼치는 전체 출처·라이선스 문구
     document.getElementById('srcShort').textContent = '출처: 대법원 법원경매정보(' + asOfOne + ') · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)';
+    var seoulShorts = MAN.gus.filter(function(g){ return !g.region || g.region.indexOf('서울') >= 0; }).map(function(g){ return g.short || g.name.replace(/구$/, ''); }).join('·');
+    var svcNames = MAN.gus.map(function(g){ return (g.region ? g.region + ' ' : '서울특별시 ') + g.name; }).join('·');
     document.getElementById('srcFull').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + asOfOne + asOfTxt
-      + ' · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동)'
+      + ' · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(' + seoulShorts + ')'
       + (hasBc ? ' · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + totBcPub + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + totBcRef + '곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외)' : '')
       + ' · 배경지도 © Kakao (카카오맵)'
-      + ' · 경계 미공개 ' + totRef + '곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)';
+      + ' · 경계 미공개 ' + comma(totRef) + '곳은 위치 참고 원(판정 제외)'
+      + ' · 서비스 지역: ' + svcNames
+      + ' · 참고용(법적 효력 없음)';
     var srcBtn = document.getElementById('srcMoreBtn'), srcFullEl = document.getElementById('srcFull');
     if(srcBtn && srcFullEl) srcBtn.addEventListener('click', function(){
       var willOpen = srcFullEl.hidden;
@@ -1147,8 +1200,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     });
 
     var lg = document.getElementById('legend');
-    if(window.innerWidth > 900) lg.setAttribute('open', '');
-    else lg.removeAttribute('open');
+    lg.removeAttribute('open');   // PC·모바일 모두 기본 접힘 (▸ 범례)
   }
 
   // ---------- zone overlays: viewport culling + LOD + lazy build ----------
@@ -1840,7 +1892,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         return false;
       }
       if(!inServiceArea(r.lat, r.lon)){
-        if(!auto) toast('현재 위치가 서비스 지역(서울 양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동, 경기 부천) 밖입니다.');
+        if(!auto) toast('현재 위치가 서비스 지역(' + (svcSummaryText || '서비스 지역') + ') 밖입니다.');
         return false;
       }
       var dk = findDongForPoint(r.lat, r.lon);
@@ -1950,6 +2002,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var bl = document.getElementById('btn-loc');
     if(bl) bl.addEventListener('click', function(){ moveToMyLocation(false); });
     document.getElementById('vp-only').addEventListener('change', function(){ vpOnly = this.checked; refreshView(); });
+    var pTg = document.getElementById('panelToggle');
+    if(pTg) pTg.addEventListener('click', function(){ setPanelCollapsed(!document.querySelector('main').classList.contains('panel-collapsed')); });
+    var lTg = document.getElementById('listToggle');
+    if(lTg) lTg.addEventListener('click', function(){ setListExpanded(!document.querySelector('main').classList.contains('list-expanded')); });
     var rowsEl = document.getElementById('rows');
     rowsEl.addEventListener('click', function(e){
       var fitBtn = e.target.closest ? e.target.closest('#empty-fit') : null;
@@ -1970,6 +2026,37 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     Array.prototype.forEach.call(document.querySelectorAll('#mapctrl [data-mtype]'), function(b){
       b.addEventListener('click', function(){ setMapType(b.getAttribute('data-mtype')); });
     });
+  }
+
+  // ---------- layout toggles: PC 사이드바 접기/펼치기 · 모바일 목록 펼치기/접기 ----------
+  function relayoutMapSoon(){
+    function go(){
+      try { if(map && map.relayout) map.relayout(); } catch(e){}
+      try { refreshView(); } catch(e){}
+    }
+    requestAnimationFrame(function(){ requestAnimationFrame(go); });
+    setTimeout(go, 80);
+    setTimeout(go, 240);
+  }
+  function setPanelCollapsed(collapsed){
+    var m = document.querySelector('main'), btn = document.getElementById('panelToggle');
+    if(!m) return;
+    m.classList.toggle('panel-collapsed', !!collapsed);
+    if(btn){
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.title = collapsed ? '경매물건 목록 펼치기' : '경매물건 목록 접기';
+      var arr = document.getElementById('ptArr'), lbl = document.getElementById('ptLbl');
+      if(arr) arr.textContent = collapsed ? '‹' : '›';
+      if(lbl) lbl.style.display = collapsed ? '' : 'none';
+    }
+    relayoutMapSoon();
+  }
+  function setListExpanded(exp){
+    var m = document.querySelector('main'), btn = document.getElementById('listToggle');
+    if(!m) return;
+    m.classList.toggle('list-expanded', !!exp);
+    if(btn){ btn.setAttribute('aria-expanded', exp ? 'true' : 'false'); btn.textContent = exp ? '▼ 접기' : '▲ 펼치기'; }
+    relayoutMapSoon();
   }
 
   function chipFromHash(){
@@ -2105,6 +2192,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         applyFilter: applyFilter, applyTag: applyTag, applyYuchal: applyYuchal, goView: goView, focusItem: focusItem, setMapType: setMapType,
         moveToMyLocation: function(){ return moveToMyLocation(false); },
         loadMoreRows: loadMoreRows,
+        setPanelCollapsed: setPanelCollapsed,
+        setListExpanded: setListExpanded,
         setVpOnly: function(v){ var cb = document.getElementById('vp-only'); cb.checked = !!v; vpOnly = !!v; refreshView(); },
         clusters: function(){ return clusterList.map(function(c){ return {lat:c.lat, lon:c.lon, count:c.count, inside:c.insideCount, groups:c.groups.length}; }); },
         pins: function(){ return Object.keys(markerByGroup).length; },

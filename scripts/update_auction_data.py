@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""양천·강서·부천·은평·서대문·마포·영등포·구로·금천·동작·관악·서초·강남·송파·강동 통합 경매지도 — 법원경매정보(courtauction.go.kr) 매일 자동 갱신.
+"""양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북·부천 통합 경매지도 — 법원경매정보(courtauction.go.kr) 매일 자동 갱신.
 
 순수 Python 표준 라이브러리만 사용 (pip/Playwright 의존성 0, API 키 평문 없음).
 
@@ -308,6 +308,60 @@ GUS = [
                ("seongnae", "성내동", "성내"), ("cheonho", "천호동", "천호"), ("gangil", "강일동", "강일")],
         aliases={},
         zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 4곳(신통기획 재개발 2·역세권 장기전세주택 2)은 서울시 선정 공고·정비사업 정보몽땅 기반 참고 원",
+    ),
+    dict(
+        key="dobong", name="도봉구", short="도봉", file="dobong.json",
+        sido="서울특별시", sd="11", sggs=["320"], court="서울북부지방법원", courtCode="B000213",
+        title="도봉구 정비구역 · 경매물건 지도 (전체 · 4개 법정동)",
+        manifest_title="도봉구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[("ssangmun", "쌍문동", "쌍문"), ("banghak", "방학동", "방학"),
+               ("dobong", "도봉동", "도봉"), ("chang", "창동", "창")],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 2곳(신통기획 재개발 2)은 서울시 선정 공고 기반 참고 원",
+    ),
+    dict(
+        key="gangbuk", name="강북구", short="강북", file="gangbuk.json",
+        sido="서울특별시", sd="11", sggs=["300"], court="서울북부지방법원", courtCode="B000213",
+        title="강북구 정비구역 · 경매물건 지도 (전체 · 4개 법정동)",
+        manifest_title="강북구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[("mia", "미아동", "미아"), ("beon", "번동", "번"),
+               ("suyu", "수유동", "수유"), ("ui", "우이동", "우이")],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 4곳(신통기획 재개발 2·공공재개발 1·모아타운 1)은 서울시 선정 공고·정비사업 정보몽땅 기반 참고 원",
+    ),
+    dict(
+        key="seongbuk", name="성북구", short="성북", file="seongbuk.json",
+        sido="서울특별시", sd="11", sggs=["290"], court="서울북부지방법원", courtCode="B000213",
+        title="성북구 정비구역 · 경매물건 지도 (전체 · 39개 법정동)",
+        manifest_title="성북구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[("seongbuk", "성북동", "성북"), ("seongbuk1", "성북동1가", "성북1"),
+               ("donam", "돈암동", "돈암"),
+               ("dongsomun1", "동소문동1가", "동소문1"), ("dongsomun2", "동소문동2가", "동소문2"),
+               ("dongsomun3", "동소문동3가", "동소문3"), ("dongsomun4", "동소문동4가", "동소문4"),
+               ("dongsomun5", "동소문동5가", "동소문5"), ("dongsomun6", "동소문동6가", "동소문6"),
+               ("dongsomun7", "동소문동7가", "동소문7"),
+               ("samseon1", "삼선동1가", "삼선1"), ("samseon2", "삼선동2가", "삼선2"),
+               ("samseon3", "삼선동3가", "삼선3"), ("samseon4", "삼선동4가", "삼선4"),
+               ("samseon5", "삼선동5가", "삼선5"),
+               ("dongseon1", "동선동1가", "동선1"), ("dongseon2", "동선동2가", "동선2"),
+               ("dongseon3", "동선동3가", "동선3"), ("dongseon4", "동선동4가", "동선4"),
+               ("dongseon5", "동선동5가", "동선5"),
+               ("anam1", "안암동1가", "안암1"), ("anam2", "안암동2가", "안암2"),
+               ("anam3", "안암동3가", "안암3"), ("anam4", "안암동4가", "안암4"),
+               ("anam5", "안암동5가", "안암5"),
+               ("bomun1", "보문동1가", "보문1"), ("bomun2", "보문동2가", "보문2"),
+               ("bomun3", "보문동3가", "보문3"), ("bomun4", "보문동4가", "보문4"),
+               ("bomun5", "보문동5가", "보문5"), ("bomun6", "보문동6가", "보문6"),
+               ("bomun7", "보문동7가", "보문7"),
+               ("jeongneung", "정릉동", "정릉"), ("gireum", "길음동", "길음"),
+               ("jongam", "종암동", "종암"), ("hawolgok", "하월곡동", "하월곡"),
+               ("sangwolgok", "상월곡동", "상월곡"), ("jangwi", "장위동", "장위"),
+               ("seokgwan", "석관동", "석관")],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 최근 선정 구역 9곳(모아타운 7·신통기획 재개발 1·도심공공주택복합 1)은 서울시 선정 공고·정비사업 정보몽땅·국토교통부 공고 기반 참고 원",
     ),
 ]
 
@@ -990,7 +1044,7 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
     if gu_key == "yangcheon":
         # build_data.py: 양천은 물건 좌표만으로(0.03 여유)
         margin = 0.03
-    elif gu_key in ("gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong"):
+    elif gu_key in ("gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk"):
         # build_gangseo_full13.py: dongKeys 에 속한 구역(참고 원·폴리곤)까지(0.04 여유)
         margin = 0.04
         for z in zones:
@@ -1063,7 +1117,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
     elif gu["judge"] == "seoul_new":
         pub_all = []
-        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong"):
+        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk"):
             if gk2 in zones_by_gu:
                 pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
         own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
@@ -1085,7 +1139,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     w_to = d_to.strftime("%Y-%m-%d")
     w_today = today.strftime("%Y-%m-%d")
     w14 = d_to14.strftime("%Y-%m-%d")
-    if gu_key in ("bucheon", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong"):
+    if gu_key in ("bucheon", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk"):
         sched_dates = sorted(it["maeGiil"] for it in items if not it.get("src14") and len(it.get("maeGiil") or "") == 8)
         rng = ""
         if sched_dates:
@@ -1138,14 +1192,14 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
             "나머지 %d곳은 공개 경계 미확보로 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (len(zones), zones_public, zones_ref)
         )
-    elif gu_key in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong"):
+    elif gu_key in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk"):
         meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
         meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
         meta["dongsCount"] = len(gu["dongs"])
         meta["zoneSource"] = gu.get("zoneSource", "")
         meta["boundaryNote"] = (
             "서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP)에서 추출한 실제 정비구역 경계 %d곳(polys, isPublicBoundary=true)을 표시하고 "
-            "경매물건 구역 안/경계 60m 인접 판정에 반영(서울 14개 구 공개 경계 전체 교차 판정) · "
+            "경매물건 구역 안/경계 60m 인접 판정에 반영(서울 17개 구 공개 경계 전체 교차 판정) · "
             "공개 경계가 없는 최근 선정 구역(신통기획 후보지·모아타운·재건축·도심복합 등) %d곳은 서울시 선정 공고·정보몽땅·국토부 공고 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (zones_public, zones_ref)
         )
@@ -1273,9 +1327,9 @@ def self_check(zones_by_gu):
         elif gk == "gangseo":
             judge_gangseo(items, pub(zones_by["gangseo"]), pub(zones_by["yangcheon"]),
                           [z for z in zones_by["gangseo"] if z.get("ref")])
-        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong"):
+        elif gk in ("eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk"):
             pub_all = []
-            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong"):
+            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo", "yeongdeungpo", "guro", "geumcheon", "dongjak", "gwanak", "seocho", "gangnam", "songpa", "gangdong", "dobong", "gangbuk", "seongbuk"):
                 for z in zones_by.get(gk2, []):
                     if z.get("isPublicBoundary") and z.get("polys"):
                         zz = dict(z)
