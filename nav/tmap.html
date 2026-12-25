@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F5EFF">
+<title>티맵 앱 열기</title>
+<style>
+  :root{
+    --ink:#101828; --muted:#475467; --line:#D0D5DD; --bg:#F4F6FB;
+    --tmap:#1F5EFF; --tmap-deep:#0B3FD8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh; min-height:100dvh;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Helvetica Neue", Arial, sans-serif;
+    word-break:keep-all;
+    -webkit-text-size-adjust:100%;
+  }
+  main{
+    width:100%; max-width:420px; background:#fff; border:1px solid var(--line);
+    border-radius:20px; padding:28px 20px 22px;
+    box-shadow:0 18px 45px -24px rgba(16,24,40,.35); text-align:center;
+  }
+  .mark{
+    display:inline-flex; align-items:baseline;
+    font-size:30px; font-weight:900; letter-spacing:-.04em; line-height:1;
+    font-family:"Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+  }
+  .mark .t{color:var(--tmap);}
+  .mark .map{color:var(--ink);}
+  h1{margin:16px 0 0; font-size:20px; font-weight:800; letter-spacing:-.02em;}
+  .sub{margin:8px 0 0; font-size:13.5px; line-height:1.6; color:var(--muted);}
+  .btns{display:grid; gap:9px; margin:22px 0 0;}
+  .btn{
+    appearance:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    width:100%; min-height:52px; padding:0 16px; border-radius:12px;
+    font:inherit; font-size:15px; font-weight:800; letter-spacing:-.01em;
+    text-decoration:none; white-space:nowrap;
+    transition:transform .08s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn.primary{border:0; background:var(--tmap); color:#fff;}
+  .btn.primary:active{filter:brightness(.94);}
+  .btn.play{border:1px solid var(--line); background:#fff; color:var(--ink);}
+  .btn.apple{border:1px solid #101828; background:#101828; color:#fff;}
+  .btn small{font-size:12px; font-weight:700; opacity:.85; margin-left:6px;}
+  .tip{
+    margin:14px 0 0; padding:10px 12px; border-radius:10px;
+    background:#EEF3FF; border:1px solid rgba(31,94,255,.25);
+    font-size:12.5px; line-height:1.55; color:#1D2939;
+  }
+  .tip[hidden]{display:none;}
+  .foot{margin:12px 0 0; font-size:11.5px; line-height:1.5; color:var(--muted);}
+  @media (prefers-color-scheme: dark){
+    :root{--ink:#F2F4F7; --muted:#98A2B3; --line:#344054; --bg:#0C111D;}
+    main{background:#161B26;}
+    .btn.play{background:#161B26; color:#F2F4F7;}
+    .tip{background:#13214A; border-color:rgba(96,140,255,.35); color:#E4E7EC;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-label="T map"><span class="t">T</span><span class="map">map</span></div>
+  <h1>티맵 앱 열기</h1>
+  <p class="sub">버튼을 누르면 설치된 티맵이 바로 실행돼요.<br>매물장에서 복사한 주소를 티맵 검색창에 붙여넣어 주세요.</p>
+
+  <div class="btns">
+    <button type="button" class="btn primary" id="openTmap">티맵 앱 열기</button>
+    <a class="btn play" id="storePlay" href="https://play.google.com/store/apps/details?id=com.skt.tmap.ku&amp;hl=ko">플레이스토어에서 설치</a>
+    <a class="btn apple" id="storeApple" href="https://apps.apple.com/kr/app/id431589174">앱스토어에서 설치</a>
+  </div>
+
+  <p class="tip" id="tip" hidden>티맵이 열리지 않았어요. 앱이 설치돼 있으면 아래 <b>티맵 앱 열기</b>를 한 번 더 눌러 주세요. 설치가 안 돼 있으면 스토어에서 설치할 수 있어요.</p>
+  <p class="foot">티맵이 열린 뒤 검색창을 길게 눌러 복사한 주소를 붙여넣으면 돼요.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  var PLAY = "https://play.google.com/store/apps/details?id=com.skt.tmap.ku&hl=ko";
+  var ANDROID_INTENT = "intent://#Intent;scheme=tmap;package=com.skt.tmap.ku;S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+
+  var btn = document.getElementById("openTmap");
+  var tip = document.getElementById("tip");
+  var tipTimer = null;
+
+  function launch() {
+    try {
+      if (isAndroid) window.location.href = ANDROID_INTENT;
+      else window.location.href = "tmap://";
+    } catch (e) {}
+    if (tipTimer) clearTimeout(tipTimer);
+    tipTimer = setTimeout(function () {
+      if (document.hidden || !tip) return;
+      tip.hidden = false;
+    }, 1600);
+  }
+
+  if (btn) btn.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    launch();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && tipTimer) {
+      clearTimeout(tipTimer);
+      if (tip) tip.hidden = true;
+    }
+  });
+
+  /* 휴대폰이면 들어오자마자 한 번 앱 실행을 시도해요(브라우저가 막으면 아래 버튼으로 실행). */
+  if (isAndroid || isIOS) {
+    setTimeout(function () {
+      if (!document.hidden) launch();
+    }, 120);
+  }
+})();
+</script>
+</body>
+</html>
