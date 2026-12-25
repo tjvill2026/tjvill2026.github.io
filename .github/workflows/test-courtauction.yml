@@ -1,9 +1,1 @@
-name: test-courtauction
-on: workflow_dispatch
-jobs:
-probe:
-runs-on: ubuntu-latest
-timeout-minutes: 10
-steps:
-uses: actions/checkout@v4
-run: python3 scripts/courtauction_probe.py
+{"name":"test-courtauction","on":{"workflow_dispatch":null},"jobs":{"probe":{"runs-on":"ubuntu-latest","timeout-minutes":10,"steps":[{"uses":"actions/checkout@v4"},{"run":"python3 scripts/courtauction_probe.py"}]}}}
