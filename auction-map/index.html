@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://dapi.kakao.com" crossorigin>
 <link rel="preconnect" href="https://t1.kakaocdn.net" crossorigin>
 <link rel="preload" as="script" href="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false">
-<title>정비구역 · 경매지도 (양천·강서·부천 통합)</title>
+<title>정비구역 · 경매지도</title>
 <style>
 :root{
   --navy:#16243D; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --bg:#EEF2F7;
@@ -529,9 +529,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       totItems += s.items || 0; totInside += s.inside || 0; totZones += s.zones || 0;
       totPub += s.zonesPublic || 0; totRef += s.zonesRef || 0;
     });
-    var title = (MAN.gus.length === 1)
-      ? '🗺️ 정비구역 · 경매지도 (' + MAN.gus[0].name + ' 통합)'
-      : '🗺️ 정비구역 · 경매지도 (' + MAN.gus.map(function(g){ return g.name; }).join('·') + ' 통합)';
+    var title = '🗺️ 정비구역 · 경매지도';
     document.title = title.replace('🗺️ ', '') + ' (' + (MAN.asOf || '').replace(/-/g, '.') + ')';
     document.getElementById('hTitle').textContent = title;
     document.getElementById('subtitle').textContent =
