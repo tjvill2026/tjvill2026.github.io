@@ -169,6 +169,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 }
 .disc-short{display:none;}
 #srcbar{flex:none; padding:5px 14px; background:#0E1A2E; color:#8BA2BE; font-size:10.5px; line-height:1.4;}
+#srcbar .srcline{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px;}
+#srcbar #srcMoreBtn{flex:none; cursor:pointer; background:#162A45; color:#BFD3EA; border:1px solid #2B4260; border-radius:6px; padding:1px 7px; font-size:10px; line-height:1.5; font-family:inherit;}
+#srcbar #srcMoreBtn[aria-expanded="true"]{background:#243F63; color:#E6F0FA;}
+#srcbar #srcFull{margin-top:5px; padding-top:5px; border-top:1px solid #243752; color:#8BA2BE; line-height:1.5; word-break:keep-all;}
+#srcbar #srcFull[hidden]{display:none;}
 #bootmsg{
   display:none; position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); z-index:900;
   background:#fff; border:1px solid #CBD5E1; border-radius:12px; padding:12px 16px; font-size:13px; color:#334155;
@@ -432,7 +437,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="disc"><span class="disc-full">⚠️ 참고용 정보입니다. 실제 입찰 전 반드시 법원 원문 매각공고·매각물건명세서·현황조사서·등기부등본을 직접 확인하세요.</span><span class="disc-short">⚠️ 참고용 · 입찰 전 법원 원문 공고·명세서·등기부 직접 확인</span></div>
   </aside>
 </main>
-<div id="srcbar">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-24 조회 · 구역 경계: 서울시 서울플랜+ OA-22712(2026.09) · 배경지도 © Kakao · 경계 미공개 7곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div>
+<div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden>출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 248곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div></div>
 
 <script src="regions.js"></script>
 <script async src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false" onload="window.__KAKAO_SDK_LOADED__=true;(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(true);}catch(e){}});" onerror="window.__KAKAO_SDK_ERR__='SDK 스크립트 로드 실패(HTTP 401/도메인 미등록 또는 네트워크 오류)';(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(false);}catch(e){}});"></script>
@@ -615,12 +620,25 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var hasBc = MAN.gus.some(function(g){ return g.key === 'bucheon'; });
     var bcG = MAN.gus.filter(function(g){ return g.key === 'bucheon'; })[0];
     var totBcPub = bcG ? ((bcG.stats || {}).zonesPublic || 0) : 0, totBcRef = bcG ? ((bcG.stats || {}).zonesRef || 0) : 0;
-    document.getElementById('srcbar').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + (MAN.asOf || '')
-      + ' 조회(구별 ' + MAN.gus.map(function(g){ return g.asOf || ''; }).join('·') + ')'
-      + ' · 구역 경계: 서울시 서울플랜+ OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동)'
+    // 구별 기준일(asOf)은 중복을 제거해 표시 — 모든 구가 같은 날짜면 '(구별 …)' 생략, 날짜가 다를 때만 정렬해 나열
+    var asOfDates = [];
+    MAN.gus.forEach(function(g){ if(g.asOf && asOfDates.indexOf(g.asOf) < 0) asOfDates.push(g.asOf); });
+    asOfDates.sort();
+    var asOfOne = MAN.asOf || asOfDates[asOfDates.length - 1] || '';
+    var asOfTxt = asOfDates.length > 1 ? ' 조회(구별 ' + asOfDates.join('·') + ')' : ' 조회';
+    // 하단 출처바: 항상 보이는 1줄 요약 + '출처 안내' 버튼으로 펼치는 전체 출처·라이선스 문구
+    document.getElementById('srcShort').textContent = '출처: 대법원 법원경매정보(' + asOfOne + ') · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)';
+    document.getElementById('srcFull').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + asOfOne + asOfTxt
+      + ' · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동)'
       + (hasBc ? ' · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + totBcPub + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + totBcRef + '곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외)' : '')
       + ' · 배경지도 © Kakao (카카오맵)'
       + ' · 경계 미공개 ' + totRef + '곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)';
+    var srcBtn = document.getElementById('srcMoreBtn'), srcFullEl = document.getElementById('srcFull');
+    if(srcBtn && srcFullEl) srcBtn.addEventListener('click', function(){
+      var willOpen = srcFullEl.hidden;
+      srcFullEl.hidden = !willOpen;
+      srcBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
 
     buildRegionSelects();
   }
