@@ -253,6 +253,20 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .more-btn:hover{background:#EEF2F7;}
 .more-btn .more-n{font-weight:700; color:#64748B; font-size:12px; margin-left:4px;}
 .empty-msg{padding:24px 16px; text-align:center; color:var(--muted); font-size:13px;}
+.empty-nodata{padding:26px 16px 22px; color:#334155;}
+.empty-nodata .en-ico{font-size:26px; line-height:1; margin-bottom:8px;}
+.empty-nodata .en-t{font-size:14px; font-weight:800; color:var(--navy); margin-bottom:6px; word-break:keep-all;}
+.empty-nodata .en-msg{font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:5px; word-break:keep-all;}
+.empty-nodata .en-sub{font-size:11.5px; color:var(--muted); line-height:1.5; margin-bottom:14px; word-break:keep-all;}
+.empty-nodata .en-btns{display:flex; gap:8px; justify-content:center; flex-wrap:wrap;}
+.empty-nodata .en-btn{
+  appearance:none; border:1.5px solid #CBD5E1; background:#fff; color:var(--navy); font-family:inherit;
+  font-weight:800; font-size:12.5px; line-height:1.2; padding:8px 13px; border-radius:999px; cursor:pointer; white-space:nowrap;
+}
+.empty-nodata .en-btn:hover{background:#F1F5F9;}
+.empty-nodata .en-btn.primary{background:var(--navy); border-color:var(--navy); color:#fff;}
+.empty-nodata .en-btn.primary:hover{background:#24385C;}
+.empty-nodata .en-btn:focus-visible{outline:2px solid #2563EB; outline-offset:2px;}
 #toast{
   position:absolute; left:50%; bottom:14px; transform:translate(-50%, 8px); z-index:880;
   background:rgba(15,23,42,.93); color:#fff; font-size:12.5px; font-weight:700; line-height:1.35;
@@ -317,6 +331,13 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   #legend{left:8px; bottom:34px; font-size:11px; max-width:215px;}
   .kmap-pop-body{max-height:42vh;}
   #mapwrap.has-popup #mapctrl{display:none;}
+  .empty-nodata{padding:8px 12px 8px;}
+  .empty-nodata .en-ico{display:none;}
+  .empty-nodata .en-t{font-size:13px; margin-bottom:1px;}
+  .empty-nodata .en-msg{font-size:12.5px; margin-bottom:2px;}
+  .empty-nodata .en-sub{font-size:10.5px; line-height:1.3; margin-bottom:6px;}
+  .empty-nodata .en-btns{gap:6px;}
+  .empty-nodata .en-btn{font-size:11.5px; padding:6px 11px;}
 }
 </style>
 </head>
@@ -375,6 +396,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 </main>
 <div id="srcbar">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-24 조회 · 구역 경계: 서울시 서울플랜+ OA-22712(2026.09) · 배경지도 © Kakao · 경계 미공개 7곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div>
 
+<script src="regions.js"></script>
 <script async src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false" onload="window.__KAKAO_SDK_LOADED__=true;(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(true);}catch(e){}});" onerror="window.__KAKAO_SDK_ERR__='SDK 스크립트 로드 실패(HTTP 401/도메인 미등록 또는 네트워크 오류)';(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(false);}catch(e){}});"></script>
 <script>
 (function(){
@@ -387,6 +409,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 
   var MAN = null, GU_LIST = [], ZONES = [], ITEMS = [], GROUPS = [], DONG = {}, DONG_KEYS = [], ZONE_OFF = {};
   var ITEM_METRO = {};
+  // 수도권(서울·경기·인천) 법정동 마스터(regions.js) + 경매 데이터 매핑
+  var METRO_DEF = [
+    {key:'seoul', name:'서울특별시'},
+    {key:'gyeonggi', name:'경기도'},
+    {key:'incheon', name:'인천광역시'}
+  ];
+  var MASTER = {}, MGU = {}, MDONG = {}, DATAKEY_TO_MD = {}, DATA_GU_MG = {}, DATA_DONG_META = {}, BUCHEON_SUBS = [];
+  var regionIndexBuilt = false;
   var byId = {}, zoneById = {}, groupByItem = {};
   var map = null, mapEl = null, zoneLayers = {}, markerByGroup = {}, dormantGroupMarkers = {}, clusterList = [], activeClusterMarkers = [], clusterPool = [];
   var zoneEntries = [], zoneAddQueue = [], zoneAddRaf = 0, zoneStats = {polygons: 0, circles: 0, built: 0, attached: 0};
@@ -532,65 +562,249 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     buildRegionSelects();
   }
 
+  // ---------- 수도권(서울·경기·인천 1,370 법정동) 마스터 색인 + 경매 데이터 매핑 ----------
+  function metroName(mk){
+    for(var i=0;i<METRO_DEF.length;i++){ if(METRO_DEF[i].key === mk) return METRO_DEF[i].name; }
+    return mk;
+  }
+  function mdChipOf(mk, guName, dongName){ return 'md:' + mk + ':' + guName + ':' + dongName; }
+  function mgChipOf(mk, guName){ return 'mg:' + mk + ':' + guName; }
+  function findManGu(key){ var r = null; MAN.gus.forEach(function(g){ if(g.key === key) r = g; }); return r; }
+  function ensureMasterGu(mk, guName, dongs){
+    if(!MASTER[mk]) MASTER[mk] = {name: metroName(mk), gus: {}, guNames: []};
+    if(!MASTER[mk].gus[guName]){ MASTER[mk].gus[guName] = dongs.slice(); MASTER[mk].guNames.push(guName); }
+    var mg = mgChipOf(mk, guName);
+    if(!MGU[mg]) MGU[mg] = {chip: mg, metroKey: mk, metroName: metroName(mk), guName: guName, count: 0, covered: false, dataGuKey: null, bcGu: null, mgChip: mg};
+    MASTER[mk].gus[guName].forEach(function(dn){
+      var mc = mdChipOf(mk, guName, dn);
+      if(!MDONG[mc]) MDONG[mc] = {chip: mc, metroKey: mk, metroName: metroName(mk), guName: guName, dongName: dn, count: 0, covered: false, dataGuKey: null, bcGu: null, dataDongKey: null, mgChip: mg};
+    });
+    return mg;
+  }
+  function buildRegionIndex(){
+    if(regionIndexBuilt) return;
+    regionIndexBuilt = true;
+    var raw = window.WK_REGION_MASTER || {};
+    METRO_DEF.forEach(function(md){
+      var gus = raw[md.name];
+      if(!gus) return;
+      MASTER[md.key] = {name: md.name, gus: {}, guNames: []};
+      Object.keys(gus).forEach(function(guName){ ensureMasterGu(md.key, guName, gus[guName]); });
+    });
+    if(MASTER.gyeonggi){
+      MASTER.gyeonggi.guNames.forEach(function(g){
+        if(g.indexOf('부천시 ') === 0) BUCHEON_SUBS.push({bcGu: g.slice(4), guName: g, mgChip: mgChipOf('gyeonggi', g)});
+      });
+    }
+    // 데이터 구·동 → 마스터 구·동 매핑 (부천시는 데이터 동의 bcGu로 일반구 결정)
+    MAN.gus.forEach(function(gu){
+      var mk = guMetroKey(gu);
+      var dongs = gu.dongs || [];
+      var usesSub = dongs.some(function(d){ return !!d.bcGu; });
+      if(!usesSub && !(MASTER[mk] && MASTER[mk].gus && MASTER[mk].gus[gu.name])){
+        ensureMasterGu(mk, gu.name, dongs.map(function(d){ return d.name; }));
+      }
+      if(!usesSub) DATA_GU_MG[gu.key] = mgChipOf(mk, gu.name);
+      dongs.forEach(function(d){
+        var masterGu = usesSub ? (gu.name + ' ' + (d.bcGu || '')) : gu.name;
+        if(!(MASTER[mk] && MASTER[mk].gus && MASTER[mk].gus[masterGu])) ensureMasterGu(mk, masterGu, [d.name]);
+        var mgc = mgChipOf(mk, masterGu), mgu = MGU[mgc];
+        mgu.covered = true; mgu.dataGuKey = gu.key;
+        if(usesSub) mgu.bcGu = d.bcGu || masterGu.slice(gu.name.length + 1);
+        var masterDongs = (MASTER[mk] && MASTER[mk].gus && MASTER[mk].gus[masterGu]) || [];
+        var targets = [];
+        if(masterDongs.indexOf(d.name) >= 0) targets = [d.name];
+        else targets = masterDongs.filter(function(dn){ return dn.indexOf(d.name) >= 0; }); // '발산동' → 내발산동·외발산동
+        var meta = {guKey: gu.key, dongKey: d.key, dataName: d.name, metroKey: mk, masterGu: masterGu, mgChip: mgc, bcGu: mgu.bcGu, masterDongs: masterDongs.slice(), targets: targets};
+        DATA_DONG_META[gu.key + '|' + d.key] = meta;
+        if(targets.length === 1){
+          var mc = mdChipOf(mk, masterGu, targets[0]), mdo = MDONG[mc];
+          if(mdo){
+            mdo.covered = true; mdo.dataGuKey = gu.key; mdo.bcGu = mgu.bcGu; mdo.dataDongKey = d.key;
+            DATAKEY_TO_MD[d.key] = mc;
+          }
+        }
+      });
+    });
+    // 경매물건 → 법정동별 건수 집계
+    ITEMS.forEach(function(it){
+      var meta = DATA_DONG_META[it.guKey + '|' + it.dongKey];
+      if(!meta || !meta.targets.length) return;
+      var target = null;
+      if(meta.targets.length === 1) target = meta.targets[0];
+      else {
+        var addr = String(it.addr || '');
+        for(var ti=0;ti<meta.targets.length;ti++){ if(addr.indexOf(meta.targets[ti]) >= 0){ target = meta.targets[ti]; break; } }
+        if(!target) target = meta.targets[0];
+      }
+      var mc = mdChipOf(meta.metroKey, meta.masterGu, target), md = MDONG[mc];
+      if(!md) return;
+      md.covered = true; md.dataGuKey = meta.guKey; md.bcGu = meta.bcGu;
+      if(meta.targets.length === 1) md.dataDongKey = meta.dongKey;
+      md.count++;
+      it._md = mc;
+    });
+    Object.keys(MDONG).forEach(function(mc){ var d = MDONG[mc], mg = MGU[d.mgChip]; if(mg) mg.count += d.count; });
+  }
+  function normalizeChip(chip){
+    if(!chip || chip === 'all') return 'all';
+    if(chip.indexOf('mg:') === 0){
+      var m = MGU[chip];
+      if(m && m.covered){
+        if(m.bcGu) return 'bc:' + m.bcGu;
+        if(m.dataGuKey) return 'gu:' + m.dataGuKey;
+      }
+      return chip;
+    }
+    if(chip.indexOf('md:') === 0){
+      var d = MDONG[chip];
+      if(d && d.covered && d.dataDongKey) return d.dataDongKey;
+      return chip;
+    }
+    return chip;
+  }
+  function chipExists(chip){
+    if(!chip || chip === 'all') return true;
+    if(DONG[chip]) return true;
+    if(chip.indexOf('metro:') === 0){ var mk = chip.slice(6); return METRO_DEF.some(function(m){ return m.key === mk; }); }
+    if(chip.indexOf('gu:') === 0) return !!findManGu(chip.slice(3));
+    if(chip.indexOf('bc:') === 0){ var bc = chip.slice(3); return BUCHEON_SUBS.some(function(s){ return s.bcGu === bc; }); }
+    if(chip.indexOf('mg:') === 0) return !!MGU[chip];
+    if(chip.indexOf('md:') === 0) return !!MDONG[chip];
+    return false;
+  }
+  function isUncoveredChip(chip){
+    if(!chip || chip === 'all') return false;
+    if(DONG[chip]) return false;
+    if(chip.indexOf('metro:') === 0){
+      var mk = chip.slice(6);
+      return !Object.keys(MGU).some(function(k){ return MGU[k].metroKey === mk && MGU[k].covered; });
+    }
+    if(chip.indexOf('gu:') === 0) return !findManGu(chip.slice(3));
+    if(chip.indexOf('bc:') === 0){ var bc = chip.slice(3); return !BUCHEON_SUBS.some(function(s){ return s.bcGu === bc; }); }
+    if(chip.indexOf('mg:') === 0) return !(MGU[chip] && MGU[chip].covered);
+    if(chip.indexOf('md:') === 0) return !(MDONG[chip] && MDONG[chip].covered);
+    return true;
+  }
+  function regionLabel(chip){
+    if(!chip || chip === 'all') return '전체';
+    if(chip.indexOf('metro:') === 0) return metroName(chip.slice(6));
+    if(chip.indexOf('gu:') === 0){
+      var g = findManGu(chip.slice(3));
+      if(g) return (g.region ? g.region + ' ' : '서울특별시 ') + g.name;
+      return chip;
+    }
+    if(chip.indexOf('bc:') === 0) return '경기도 부천시 ' + chip.slice(3);
+    if(chip.indexOf('mg:') === 0){ var m = MGU[chip]; return m ? (m.metroName + ' ' + m.guName) : chip; }
+    if(chip.indexOf('md:') === 0){ var d = MDONG[chip]; return d ? (d.metroName + ' ' + d.guName + ' ' + d.dongName) : chip; }
+    if(DONG[chip]) return DATAKEY_TO_MD[chip] ? regionLabel(DATAKEY_TO_MD[chip]) : DONG[chip].name;
+    return chip;
+  }
+
   function buildRegionSelects(){
     var sm = document.getElementById('sel-metro');
     if(!sm) return;
-    var metros = [];
-    MAN.gus.forEach(function(g){
-      var mk = guMetroKey(g);
-      var m = null;
-      for(var i=0;i<metros.length;i++){ if(metros[i].key === mk) m = metros[i]; }
-      if(!m){ m = {key: mk, name: mk === 'gyeonggi' ? '경기도' : '서울특별시'}; metros.push(m); }
-    });
     var h = '<option value="all">전체</option>';
-    metros.forEach(function(m){ h += '<option value="' + esc(m.key) + '">' + esc(m.name) + '</option>'; });
+    METRO_DEF.forEach(function(m){ h += '<option value="' + esc(m.key) + '">' + esc(m.name) + '</option>'; });
     sm.innerHTML = h;
     rebuildGuSelect('all');
     rebuildDongSelect('all');
   }
+  function bucheonTotal(){ var n = 0; BUCHEON_SUBS.forEach(function(s){ n += (MGU[s.mgChip] ? MGU[s.mgChip].count : 0); }); return n; }
+  function guOptionHtml(mk, guName){
+    var mgc = mgChipOf(mk, guName), mg = MGU[mgc];
+    var cnt = mg ? mg.count : 0;
+    return '<option value="' + esc(mgc) + '">' + esc(guName) + (cnt > 0 ? ' (' + comma(cnt) + ')' : '') + '</option>';
+  }
   function rebuildGuSelect(keep){
     var sm = document.getElementById('sel-metro'), sg = document.getElementById('sel-gu');
     if(!sg) return;
-    var mv = sm.value;
+    var mv = sm ? sm.value : 'all';
     var h = '<option value="all">전체</option>';
-    MAN.gus.forEach(function(g){
-      if(mv !== 'all' && guMetroKey(g) !== mv) return;
-      h += '<option value="' + esc(g.key) + '">' + esc(g.name) + '</option>';
-    });
+    if(mv === 'all'){
+      METRO_DEF.forEach(function(md){
+        if(!MASTER[md.key]) return;
+        h += '<optgroup label="' + esc(md.name) + '">';
+        if(md.key === 'gyeonggi' && BUCHEON_SUBS.length) h += '<option value="gu:bucheon">부천시 전체 (' + comma(bucheonTotal()) + ')</option>';
+        MASTER[md.key].guNames.forEach(function(guName){ h += guOptionHtml(md.key, guName); });
+        h += '</optgroup>';
+      });
+    } else if(MASTER[mv]){
+      var insertedBc = false;
+      MASTER[mv].guNames.forEach(function(guName){
+        if(mv === 'gyeonggi' && !insertedBc && guName.indexOf('부천시 ') === 0 && BUCHEON_SUBS.length){
+          insertedBc = true;
+          h += '<option value="gu:bucheon">부천시 전체 (' + comma(bucheonTotal()) + ')</option>';
+        }
+        h += guOptionHtml(mv, guName);
+      });
+    }
     sg.innerHTML = h;
-    sg.value = (keep && keep !== 'all') ? keep : 'all';
+    var ok = false;
+    Array.prototype.forEach.call(sg.options, function(o){ if(o.value === keep) ok = true; });
+    sg.value = ok ? keep : 'all';
+  }
+  function dongOptionHtml(mk, guName, dongName){
+    var mc = mdChipOf(mk, guName, dongName), md = MDONG[mc];
+    var cnt = md ? md.count : 0;
+    return '<option value="' + esc(mc) + '">' + esc(dongName) + (cnt > 0 ? ' (' + comma(cnt) + ')' : '') + '</option>';
   }
   function rebuildDongSelect(keep){
     var sg = document.getElementById('sel-gu'), sd = document.getElementById('sel-dong');
     if(!sd) return;
-    var gk = sg ? sg.value : 'all';
+    var gv = sg ? sg.value : 'all';
     var h = '<option value="all">전체</option>';
-    MAN.gus.forEach(function(g){
-      if(gk !== 'all' && g.key !== gk) return;
-      h += '<optgroup label="' + esc(g.name) + '">';
-      (g.dongs || []).forEach(function(d){ h += '<option value="' + esc(d.key) + '">' + esc(d.name) + '</option>'; });
-      h += '</optgroup>';
-    });
+    if(gv === 'gu:bucheon' && MASTER.gyeonggi){
+      BUCHEON_SUBS.forEach(function(s){
+        var dongs = (MASTER.gyeonggi.gus && MASTER.gyeonggi.gus[s.guName]) || [];
+        if(!dongs.length) return;
+        h += '<optgroup label="' + esc(s.guName) + '">';
+        dongs.forEach(function(dn){ h += dongOptionHtml('gyeonggi', s.guName, dn); });
+        h += '</optgroup>';
+      });
+    } else if(gv.indexOf('mg:') === 0 && MGU[gv]){
+      var m = MGU[gv];
+      var dongs2 = (MASTER[m.metroKey] && MASTER[m.metroKey].gus && MASTER[m.metroKey].gus[m.guName]) || [];
+      dongs2.forEach(function(dn){ h += dongOptionHtml(m.metroKey, m.guName, dn); });
+    }
     sd.innerHTML = h;
-    sd.value = (keep && keep !== 'all' && DONG[keep]) ? keep : 'all';
+    var ok = false;
+    Array.prototype.forEach.call(sd.options, function(o){ if(o.value === keep) ok = true; });
+    sd.value = ok ? keep : 'all';
   }
   function syncSelectsFromKey(key){
     var sm = document.getElementById('sel-metro'), sg = document.getElementById('sel-gu'), sd = document.getElementById('sel-dong');
     if(!sm || !sg || !sd) return;
-    if(!key || key === 'all'){ sm.value = 'all'; rebuildGuSelect('all'); rebuildDongSelect('all'); return; }
-    if(key.indexOf('metro:') === 0){ sm.value = key.slice(6); rebuildGuSelect('all'); rebuildDongSelect('all'); return; }
-    if(key.indexOf('gu:') === 0){
-      var gk = key.slice(3), g = null;
-      MAN.gus.forEach(function(x){ if(x.key === gk) g = x; });
-      if(!g) return;
-      sm.value = guMetroKey(g); rebuildGuSelect(gk); rebuildDongSelect('all'); return;
+    key = normalizeChip(key || 'all');
+    var metroKey = 'all', guVal = 'all', dongVal = 'all';
+    if(key === 'all'){
+      // 전체
+    } else if(key.indexOf('metro:') === 0){
+      metroKey = key.slice(6);
+    } else if(key.indexOf('gu:') === 0){
+      var gk = key.slice(3), g = findManGu(gk);
+      if(g){ metroKey = guMetroKey(g); guVal = (gk === 'bucheon') ? 'gu:bucheon' : (DATA_GU_MG[gk] || 'all'); }
+    } else if(key.indexOf('bc:') === 0){
+      metroKey = 'gyeonggi'; guVal = mgChipOf('gyeonggi', '부천시 ' + key.slice(3));
+    } else if(key.indexOf('mg:') === 0){
+      var m = MGU[key]; if(m){ metroKey = m.metroKey; guVal = key; }
+    } else if(key.indexOf('md:') === 0){
+      var d = MDONG[key]; if(d){ metroKey = d.metroKey; guVal = d.mgChip; dongVal = key; }
+    } else if(DONG[key]){
+      var mc = DATAKEY_TO_MD[key];
+      if(mc && MDONG[mc]){
+        var d2 = MDONG[mc]; metroKey = d2.metroKey; guVal = d2.mgChip; dongVal = mc;
+      } else {
+        var meta = null;
+        Object.keys(DATA_DONG_META).forEach(function(k){ if(DATA_DONG_META[k].dongKey === key) meta = DATA_DONG_META[k]; });
+        if(meta){ metroKey = meta.metroKey; guVal = meta.mgChip; dongVal = 'all'; }
+      }
     }
-    if(DONG[key]){
-      var d = DONG[key], gd = null;
-      MAN.gus.forEach(function(x){ if(x.key === d.guKey) gd = x; });
-      if(gd){ sm.value = guMetroKey(gd); rebuildGuSelect(gd.key); }
-      rebuildDongSelect(key); return;
-    }
+    var mok = false;
+    Array.prototype.forEach.call(sm.options, function(o){ if(o.value === metroKey) mok = true; });
+    sm.value = mok ? metroKey : 'all';
+    rebuildGuSelect(guVal);
+    rebuildDongSelect(dongVal);
   }
 
   function legendRow(sw, txt){ return '<div class="lgrow"><span class="sw ' + sw + '"></span><span>' + txt + '</span></div>'; }
@@ -650,9 +864,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     });
   }
   function rowsSigNow(){
-    if(!map || !curView) return curFilter + '|' + (vpOnly ? 1 : 0) + '|nomap';
-    if(!vpOnly) return curFilter + '|0';
-    return curFilter + '|1|' + Math.round(curView.swLat*1e4) + ',' + Math.round(curView.swLng*1e4) + ',' + Math.round(curView.neLat*1e4) + ',' + Math.round(curView.neLng*1e4);
+    var nf = isUncoveredChip(activeChip) ? ('nd:' + activeChip) : '';
+    if(!map || !curView) return curFilter + '|' + (vpOnly ? 1 : 0) + '|nomap|' + nf;
+    if(!vpOnly) return curFilter + '|0|' + nf;
+    return curFilter + '|1|' + Math.round(curView.swLat*1e4) + ',' + Math.round(curView.swLng*1e4) + ',' + Math.round(curView.neLat*1e4) + ',' + Math.round(curView.neLng*1e4) + '|' + nf;
   }
   function renderRows(resetScroll){
     var t0 = performance.now();
@@ -661,7 +876,19 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var rest = filteredItems.length - slice.length;
     var h = slice.map(rowHtml).join('');
     if(rest > 0) h += '<button type="button" class="more-btn" id="more-btn">더보기 <span class="more-n">남은 ' + comma(rest) + '건</span></button>';
-    else if(!slice.length) h = '<div class="empty-msg">조건에 맞는 경매물건이 없습니다.</div>';
+    else if(!slice.length){
+      if(isUncoveredChip(activeChip)){
+        h = '<div class="empty-msg empty-nodata">'
+          + '<div class="en-ico" aria-hidden="true">🗺️</div>'
+          + '<div class="en-t">' + esc(regionLabel(activeChip)) + '</div>'
+          + '<div class="en-msg">해당 지역 경매 데이터는 준비 중입니다.</div>'
+          + '<div class="en-sub">다른 지역을 선택하거나 아래 버튼으로 전체 지역을 볼 수 있어요.</div>'
+          + '<div class="en-btns"><button type="button" class="en-btn primary" id="empty-fit">↗ 전체보기</button><button type="button" class="en-btn" id="empty-reset">필터 초기화</button></div>'
+          + '</div>';
+      } else {
+        h = '<div class="empty-msg">조건에 맞는 경매물건이 없습니다.</div>';
+      }
+    }
     rowsEl.innerHTML = h;
     rowEls = {};
     Array.prototype.forEach.call(rowsEl.querySelectorAll('.row'), function(el){ rowEls[+el.getAttribute('data-id')] = el; });
@@ -873,6 +1100,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function syncZoneLayers(){
     if(!map || !curView || !zoneEntries.length) return;
+    if(isUncoveredChip(activeChip)){
+      for(var z0=0; z0<zoneEntries.length; z0++){ if(zoneEntries[z0].on) detachZone(zoneEntries[z0]); }
+      zoneAddQueue = [];
+      return;
+    }
     var t0 = performance.now();
     var sc = viewScale();
     var padX = (curView.neLng - curView.swLng) * 0.08, padY = (curView.neLat - curView.swLat) * 0.08;
@@ -1196,11 +1428,12 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function refreshView(){
     var t0 = performance.now();
+    var nd = isUncoveredChip(activeChip);
     var nTotal = 0, nList = 0, nListIn = 0;
     if(!map){
       for(var i0=0;i0<ITEMS.length;i0++){
         var it0 = ITEMS[i0];
-        var fm0 = filterMatch(it0);
+        var fm0 = nd ? false : filterMatch(it0);
         it0._vis = fm0; it0._inview = true;
         if(fm0){ nTotal++; nList++; if(it0.status === 'inside') nListIn++; }
       }
@@ -1209,7 +1442,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       var swLat = curView.swLat, neLat = curView.neLat, swLng = curView.swLng, neLng = curView.neLng;
       for(var i=0;i<ITEMS.length;i++){
         var it = ITEMS[i];
-        var fm = filterMatch(it);
+        var fm = nd ? false : filterMatch(it);
         var inv = it.lat >= swLat && it.lat <= neLat && it.lon >= swLng && it.lon <= neLng;
         it._vis = fm; it._inview = inv;
         if(fm){ nTotal++; if(inv){ nList++; if(it.status === 'inside') nListIn++; } }
@@ -1235,14 +1468,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     if(map){
       var lvl = map.getLevel();
-      var mk = (lvl <= CLUSTER_MAX_LEVEL ? 'ind' : String(lvl)) + '|' + curFilter + '|'
+      var mk = (nd ? 'nd|' : '') + (lvl <= CLUSTER_MAX_LEVEL ? 'ind' : String(lvl)) + '|' + curFilter + '|'
         + Math.round(curView.swLat*1e4) + ',' + Math.round(curView.swLng*1e4) + ',' + Math.round(curView.neLat*1e4) + ',' + Math.round(curView.neLng*1e4);
       if(mk !== lastMarkersKey){ lastMarkersKey = mk; rebuildMarkers(); }
       syncZoneLayers();
     }
-    document.getElementById('list-count').textContent = vpOnly
-      ? ('화면 내 ' + nList + '건 / 전체 ' + nTotal + '건')
-      : ('전체 ' + nTotal + '건');
+    document.getElementById('list-count').textContent = nd
+      ? '경매 데이터 준비 중'
+      : (vpOnly ? ('화면 내 ' + nList + '건 / 전체 ' + nTotal + '건') : ('전체 ' + nTotal + '건'));
     updateBadge(nList, nListIn);
     PERF.lastRefreshMs = Math.round(performance.now() - t0);
   }
@@ -1284,19 +1517,37 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     return DEFAULT_CENTER;
   }
   function viewBoundsFor(key){
-    if(key === 'all') return allBounds;
+    if(!key || key === 'all') return allBounds;
     if(DONG[key]){
       var d = DONG[key];
       if(d.view && d.view.sw && d.view.ne) return {sw:[d.view.sw[0], d.view.sw[1]], ne:[d.view.ne[0], d.view.ne[1]]};
-      return boundsOfItems(function(it){ return it.dongKey === key; }) || allBounds;
+      return boundsOfItems(function(it){ return it.dongKey === key; }) || null;
     }
     if(key.indexOf('gu:') === 0){
       var gk = key.slice(3);
-      return boundsOfItems(function(it){ return it.guKey === gk; }) || allBounds;
+      return boundsOfItems(function(it){ return it.guKey === gk; }) || null;
+    }
+    if(key.indexOf('bc:') === 0){
+      var bc = key.slice(3);
+      return boundsOfItems(function(it){ return it._md && MDONG[it._md] && MDONG[it._md].bcGu === bc; }) || null;
     }
     if(key.indexOf('metro:') === 0){
       var mtr = key.slice(6);
-      return boundsOfItems(function(it){ return ITEM_METRO[it.guKey] === mtr; }) || allBounds;
+      return boundsOfItems(function(it){ return it._md && MDONG[it._md] && MDONG[it._md].metroKey === mtr; }) || null;
+    }
+    if(key.indexOf('mg:') === 0){
+      var m = MGU[key];
+      if(!m || !m.covered) return null;
+      return boundsOfItems(function(it){ return it._md && MDONG[it._md] && MDONG[it._md].mgChip === key; }) || null;
+    }
+    if(key.indexOf('md:') === 0){
+      var d2 = MDONG[key];
+      if(!d2 || !d2.covered) return null;
+      if(d2.dataDongKey && DONG[d2.dataDongKey]){
+        var dv = DONG[d2.dataDongKey];
+        if(dv.view && dv.view.sw && dv.view.ne) return {sw:[dv.view.sw[0], dv.view.sw[1]], ne:[dv.view.ne[0], dv.view.ne[1]]};
+      }
+      return boundsOfItems(function(it){ return it._md === key; }) || null;
     }
     return null;
   }
@@ -1307,22 +1558,31 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function updateSelectsForActive(){ syncSelectsFromKey(activeChip || 'all'); }
   function clearActiveChip(){
+    if(isUncoveredChip(activeChip)) return;   // '준비 중' 지역 선택 상태는 지도 드래그로 지우지 않음
     if(activeChip !== null){
       activeChip = null;
       syncSelectsFromKey('all');
     }
   }
   function goView(key, fromUI){
-    if(!map) return;
-    if(key !== 'all' && !DONG[key] && !viewBoundsFor(key)) return;
-    activeChip = key || 'all';
+    key = normalizeChip(key || 'all');
+    if(!chipExists(key)) return;
+    activeChip = key;
     syncSelectsFromKey(activeChip);
     try {
       if(activeChip === 'all') history.replaceState(null, '', location.pathname + location.search);
       else if(activeChip.indexOf('gu:') === 0) history.replaceState(null, '', '#gu=' + activeChip.slice(3));
+      else if(activeChip.indexOf('bc:') === 0) history.replaceState(null, '', '#gu=bucheon&bc=' + encodeURIComponent(activeChip.slice(3)));
       else if(activeChip.indexOf('metro:') === 0) history.replaceState(null, '', '#metro=' + activeChip.slice(6));
+      else if(activeChip.indexOf('mg:') === 0) history.replaceState(null, '', '#gu=' + activeChip);
       else history.replaceState(null, '', '#dong=' + activeChip);
     } catch(e){}
+    if(!map) return;
+    if(isUncoveredChip(activeChip)){
+      // 아직 경매 데이터가 없는 지역: 지도는 그대로 두고 목록에 '준비 중' 안내
+      refreshView();
+      return;
+    }
     if(DONG[activeChip]){
       var c = dongCenter(DONG[activeChip]);
       var pos = ll(c[0], c[1]);
@@ -1330,9 +1590,18 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         map.setLevel(DEFAULT_LEVEL);
         map.setCenter(pos);
       });
+    } else if(activeChip.indexOf('md:') === 0){
+      var bm = viewBoundsFor(activeChip);
+      if(bm){
+        var cm = [(bm.sw[0] + bm.ne[0]) / 2, (bm.sw[1] + bm.ne[1]) / 2];
+        programmaticMove(function(){
+          map.setLevel(DEFAULT_LEVEL);
+          map.setCenter(ll(cm[0], cm[1]));
+        });
+      }
     } else {
       var b = viewBoundsFor(activeChip);
-      programmaticMove(function(){ fitBounds(b); });
+      if(b) programmaticMove(function(){ fitBounds(b); });
     }
   }
   function setMapType(kind){
@@ -1390,9 +1659,26 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       }
       if(dd < bestD){ bestD = dd; best = k; }
     }
-    if(bestIn) return bestIn;
-    if(best && bestD <= 0.03 * 0.03) return best;
+    if(bestIn) return resolvePointDong(bestIn, lat, lon);
+    if(best && bestD <= 0.03 * 0.03) return resolvePointDong(best, lat, lon);
     return null;
+  }
+  // '발산동'처럼 행정동으로 묶인 데이터 동은 위치에 가까운 법정동(내발산동/외발산동) 선택으로 바꿔 준다
+  function resolvePointDong(dongKey, lat, lon){
+    if(DATAKEY_TO_MD[dongKey]) return dongKey;
+    var picked = null, bestD = 1e9;
+    Object.keys(DATA_DONG_META).forEach(function(k){
+      var meta = DATA_DONG_META[k];
+      if(meta.dongKey !== dongKey || meta.targets.length < 2) return;
+      meta.targets.forEach(function(tn){
+        var mc = mdChipOf(meta.metroKey, meta.masterGu, tn), b = viewBoundsFor(mc);
+        if(!b) return;
+        var cx = (b.sw[0] + b.ne[0]) / 2, cy = (b.sw[1] + b.ne[1]) / 2;
+        var dd = (lat - cx) * (lat - cx) + (lon - cy) * (lon - cy);
+        if(dd < bestD){ bestD = dd; picked = mc; }
+      });
+    });
+    return picked || dongKey;
   }
   function moveToMyLocation(auto){
     if(!map || geoBusy) return Promise.resolve(false);
@@ -1421,7 +1707,8 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
         map.setLevel(DEFAULT_LEVEL);
         map.setCenter(pos);
       });
-      if(!auto) toast('현재 위치로 이동했습니다' + (dk ? ' · ' + DONG[dk].name : ''));
+      var dkN = dk ? (DONG[dk] ? DONG[dk].name : (MDONG[dk] ? MDONG[dk].dongName : regionLabel(dk))) : '';
+      if(!auto) toast('현재 위치로 이동했습니다' + (dk ? ' · ' + dkN : ''));
       return true;
     });
   }
@@ -1478,6 +1765,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
 
   // ---------- bind UI ----------
+  function resetRegionAll(withFilter){
+    var sm = document.getElementById('sel-metro');
+    if(sm) sm.value = 'all';
+    rebuildGuSelect('all');
+    rebuildDongSelect('all');
+    if(withFilter) applyFilter('all');
+    goView('all');
+  }
   function bindUI(){
     var sm = document.getElementById('sel-metro'), sg = document.getElementById('sel-gu'), sd = document.getElementById('sel-dong');
     if(sm) sm.addEventListener('change', function(){
@@ -1488,11 +1783,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       rebuildDongSelect('all');
       if(sg.value === 'all'){
         if(sm && sm.value !== 'all') goView('metro:' + sm.value, true); else goView('all', true);
-      } else goView('gu:' + sg.value, true);
+      } else goView(sg.value, true);
     });
     if(sd) sd.addEventListener('change', function(){
       if(sd.value === 'all'){
-        if(sg && sg.value !== 'all') goView('gu:' + sg.value, true);
+        if(sg && sg.value !== 'all') goView(sg.value, true);
         else if(sm && sm.value !== 'all') goView('metro:' + sm.value, true);
         else goView('all', true);
       } else goView(sd.value, true);
@@ -1500,21 +1795,18 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     Array.prototype.forEach.call(document.querySelectorAll('.fbtn[data-f]'), function(b){
       b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-f')); });
     });
-    document.getElementById('btn-fit').addEventListener('click', function(){
-      if(sm) sm.value = 'all'; rebuildGuSelect('all'); rebuildDongSelect('all');
-      goView('all');
-    });
+    document.getElementById('btn-fit').addEventListener('click', function(){ resetRegionAll(false); });
     var br = document.getElementById('btn-reset');
-    if(br) br.addEventListener('click', function(){
-      if(sm) sm.value = 'all'; rebuildGuSelect('all'); rebuildDongSelect('all');
-      applyFilter('all');
-      goView('all');
-    });
+    if(br) br.addEventListener('click', function(){ resetRegionAll(true); });
     var bl = document.getElementById('btn-loc');
     if(bl) bl.addEventListener('click', function(){ moveToMyLocation(false); });
     document.getElementById('vp-only').addEventListener('change', function(){ vpOnly = this.checked; refreshView(); });
     var rowsEl = document.getElementById('rows');
     rowsEl.addEventListener('click', function(e){
+      var fitBtn = e.target.closest ? e.target.closest('#empty-fit') : null;
+      if(fitBtn){ resetRegionAll(false); return; }
+      var rstBtn = e.target.closest ? e.target.closest('#empty-reset') : null;
+      if(rstBtn){ resetRegionAll(true); return; }
       var moreBtn = e.target.closest ? e.target.closest('#more-btn') : null;
       if(moreBtn){ loadMoreRows(); return; }
       var row = e.target.closest ? e.target.closest('.row') : null;
@@ -1531,23 +1823,47 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     });
   }
 
-  function applyInitialView(){
+  function chipFromHash(){
     var h = (location.hash || '').replace(/^#/, '');
     var p = {};
     h.split('&').forEach(function(kv){ var a = kv.split('='); if(a[0]) p[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ''); });
-    var key = null;
-    if(p.dong && DONG[p.dong]) key = p.dong;
-    else if(p.gu && viewBoundsFor('gu:' + p.gu)) key = 'gu:' + p.gu;
-    else if(p.metro && viewBoundsFor('metro:' + p.metro)) key = 'metro:' + p.metro;
+    var chip = null;
+    if(p.dong){
+      if(DONG[p.dong]) chip = p.dong;
+      else if(p.dong.indexOf('md:') === 0 && MDONG[p.dong]) chip = p.dong;
+    }
+    if(!chip && p.gu && p.bc){
+      var tok = mgChipOf('gyeonggi', '부천시 ' + p.bc);
+      if(MGU[tok]) chip = tok;
+    }
+    if(!chip && p.gu){
+      if(findManGu(p.gu)) chip = 'gu:' + p.gu;
+      else if(MGU[p.gu]) chip = p.gu;
+    }
+    if(!chip && p.metro){
+      var mkv = p.metro;
+      METRO_DEF.forEach(function(m){ if(m.name === mkv) mkv = m.key; });
+      if(METRO_DEF.some(function(m){ return m.key === mkv; })) chip = 'metro:' + mkv;
+    }
+    return chip ? normalizeChip(chip) : null;
+  }
+  function applyInitialView(){
+    var key = chipFromHash();
     if(key){
       activeChip = key;
       syncSelectsFromKey(key);
-      if(DONG[key]){
-        var c = dongCenter(DONG[key]);
-        map.setLevel(DEFAULT_LEVEL);
-        map.setCenter(ll(c[0], c[1]));
-      } else {
-        fitBounds(viewBoundsFor(key));
+      if(!isUncoveredChip(key)){
+        if(DONG[key]){
+          var c = dongCenter(DONG[key]);
+          map.setLevel(DEFAULT_LEVEL);
+          map.setCenter(ll(c[0], c[1]));
+        } else if(key.indexOf('md:') === 0){
+          var bm = viewBoundsFor(key);
+          if(bm){ map.setLevel(DEFAULT_LEVEL); map.setCenter(ll((bm.sw[0] + bm.ne[0]) / 2, (bm.sw[1] + bm.ne[1]) / 2)); }
+        } else {
+          var b = viewBoundsFor(key);
+          if(b) fitBounds(b);
+        }
       }
     } else {
       var def = DONG[DEFAULT_DONG] ? dongCenter(DONG[DEFAULT_DONG]) : DEFAULT_CENTER;
@@ -1594,6 +1910,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }).then(function(){
       resolveCrossRefs();
       indexData();
+      buildRegionIndex();
       PERF.boot.data = Math.round(performance.now());
       setBoot('구역·필터 구성 중…');
       return nextFrame();
@@ -1650,6 +1967,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
           return {
             zoom: map ? map.getLevel() : null, level: map ? map.getLevel() : null,
             filter: curFilter, vpOnly: vpOnly, activeChip: activeChip, mapType: curMapType,
+            noData: isUncoveredChip(activeChip), regionLabel: regionLabel(activeChip),
+            selects: (function(){
+              var sm = document.getElementById('sel-metro'), sg = document.getElementById('sel-gu'), sd = document.getElementById('sel-dong');
+              return {metro: sm ? sm.value : null, gu: sg ? sg.value : null, dong: sd ? sd.value : null};
+            })(),
             badge: document.getElementById('mapbadge').textContent.replace(/\s+/g, ' ').trim(),
             listCount: document.getElementById('list-count').textContent,
             visibleRows: vis, filteredTotal: filteredItems.length, renderedRows: Object.keys(rowEls).length, rowLimit: rowLimit,
