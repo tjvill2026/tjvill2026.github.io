@@ -2,7 +2,7 @@
 set -e
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add auction-map/data/yangcheon.json auction-map/data/gangseo.json auction-map/data/bucheon.json auction-map/data/manifest.json
+git add auction-map/data/yangcheon.json auction-map/data/gangseo.json auction-map/data/bucheon.json auction-map/data/eunpyeong.json auction-map/data/seodaemun.json auction-map/data/mapo.json auction-map/data/manifest.json
 if git diff --cached --quiet; then
   echo "no changes"
   exit 0

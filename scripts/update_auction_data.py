@@ -140,6 +140,53 @@ GUS = [
         aliases={},
         zoneSource="부천시 정비사업 통합 홈페이지 표로보기(2026-12-25 조회, 197건) · 부천시 정비사업 추진현황(2026.6.30) · 2035 부천 노후계획도시 정비기본계획",
     ),
+    dict(
+        key="eunpyeong", name="은평구", short="은평", file="eunpyeong.json",
+        sido="서울특별시", sd="11", sggs=["380"], court="서울서부지방법원", courtCode="B000215",
+        title="은평구 정비구역 · 경매물건 지도 (전체 · 11개 법정동)",
+        manifest_title="은평구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[("susaek", "수색동", "수색"), ("nokbeon", "녹번동", "녹번"), ("bulgwang", "불광동", "불광"),
+               ("galhyeon", "갈현동", "갈현"), ("gusan", "구산동", "구산"), ("daejo", "대조동", "대조"),
+               ("eungam", "응암동", "응암"), ("yeokchon", "역촌동", "역촌"), ("sinsa", "신사동", "신사"),
+               ("jeungsan", "증산동", "증산"), ("jingwan", "진관동", "진관")],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 신속통합기획 후보지 5곳은 서울시 선정 공고·정보몽땅 기반 참고 원",
+    ),
+    dict(
+        key="seodaemun", name="서대문구", short="서대문", file="seodaemun.json",
+        sido="서울특별시", sd="11", sggs=["410"], court="서울서부지방법원", courtCode="B000215",
+        title="서대문구 정비구역 · 경매물건 지도 (전체 · 20개 법정동)",
+        manifest_title="서대문구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[("chungjeong2", "충정로2가", "충정2"), ("chungjeong3", "충정로3가", "충정3"),
+               ("hapdong", "합동", "합동"), ("migeun", "미근동", "미근"), ("naengcheon", "냉천동", "냉천"),
+               ("cheonyeon", "천연동", "천연"), ("okcheon", "옥천동", "옥천"), ("yeongcheon", "영천동", "영천"),
+               ("hyeonjeo", "현저동", "현저"), ("bukahyeon", "북아현동", "북아현"), ("hongje", "홍제동", "홍제"),
+               ("daehyeon", "대현동", "대현"), ("daesin", "대신동", "대신"), ("sinchon", "신촌동", "신촌"),
+               ("bongwon", "봉원동", "봉원"), ("changcheon", "창천동", "창천"), ("yeonhui", "연희동", "연희"),
+               ("hongeun", "홍은동", "홍은"), ("bukgajwa", "북가좌동", "북가좌"), ("namgajwa", "남가좌동", "남가좌")],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 신속통합기획 후보지 3곳은 서울시 선정 공고·정보몽땅 기반 참고 원",
+    ),
+    dict(
+        key="mapo", name="마포구", short="마포", file="mapo.json",
+        sido="서울특별시", sd="11", sggs=["440"], court="서울서부지방법원", courtCode="B000215",
+        title="마포구 정비구역 · 경매물건 지도 (전체 · 26개 법정동)",
+        manifest_title="마포구 정비구역 · 경매물건 지도",
+        judge="seoul_new",
+        dongs=[("ahyeon", "아현동", "아현"), ("gongdeok", "공덕동", "공덕"), ("singongdeok", "신공덕동", "신공덕"),
+               ("dohwa", "도화동", "도화"), ("yonggang", "용강동", "용강"), ("tojeong", "토정동", "토정"),
+               ("mapo", "마포동", "마포"), ("daeheung", "대흥동", "대흥"), ("yeomni", "염리동", "염리"),
+               ("nogosan", "노고산동", "노고산"), ("sinsu", "신수동", "신수"), ("hyeonseok", "현석동", "현석"),
+               ("gusu", "구수동", "구수"), ("changjeon", "창전동", "창전"), ("sangsu", "상수동", "상수"),
+               ("hajung", "하중동", "하중"), ("mp_sinjeong", "신정동", "신정"), ("dangin", "당인동", "당인"),
+               ("seogyo", "서교동", "서교"), ("donggyo", "동교동", "동교"), ("hapjeong", "합정동", "합정"),
+               ("mangwon", "망원동", "망원"), ("yeonnam", "연남동", "연남"), ("seongsan", "성산동", "성산"),
+               ("mp_jungdong", "중동", "중동"), ("sangam", "상암동", "상암")],
+        aliases={},
+        zoneSource="서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP) · 공개 경계 없는 신속통합기획 후보지 2곳은 서울시 선정 공고·정보몽땅 기반 참고 원",
+    ),
 ]
 
 # ------------------------------------------------------------------ 기하 유틸 (build_*.py 와 동일)
@@ -740,6 +787,42 @@ def judge_bucheon(items, pub, bc_ref):
             it.pop("nearCross", None)
 
 
+def judge_seoul_new(items, gu_key, pub, ref_zones):
+    """은평·서대문·마포: 서울 5개 구(양천·강서·은평·서대문·마포) 공개 경계 전체로 판정(타 구 구역은 교차 표시), 참고 원은 자기 구 것만."""
+    for it in items:
+        lon, lat = it["lon"], it["lat"]
+        it.pop("zoneCross", None)
+        it.pop("nearCross", None)
+        ev = _zone_hits(lon, lat, pub)
+        hits = [(z, d) for z, (ins, d) in zip(pub, ev) if ins]
+        nearest_z, nearest_d = None, None
+        for z, (ins, d) in zip(pub, ev):
+            if nearest_d is None or d < nearest_d:
+                nearest_z, nearest_d = z, d
+        if hits:
+            hz, hd = hits[0]
+            it["status"] = "inside"
+            it["zoneDepth"] = round(hd, 1)
+            if hz["guKey"] == gu_key:
+                it["zoneId"] = hz["id"]
+            else:
+                it["zoneId"] = None
+                it["zoneCross"] = dict(guKey=hz["guKey"], zoneId=hz["id"])
+        else:
+            it["status"] = "near" if nearest_d <= NEAR_METERS else "outside"
+            it["zoneId"] = None
+            it["zoneDepth"] = None
+        if nearest_z is not None:
+            it["nearDist"] = round(nearest_d, 1)
+            if nearest_z["guKey"] == gu_key:
+                it["nearId"] = nearest_z["id"]
+            else:
+                it["nearId"] = None
+                if it["status"] == "near":
+                    it["nearCross"] = dict(guKey=nearest_z["guKey"], zoneId=nearest_z["id"])
+        it["refIn"], it["refNear"] = _ref_judge(lon, lat, ref_zones)
+
+
 def build_groups(items):
     groups = []
     gmap = {}
@@ -785,7 +868,7 @@ def view_of(dk, dname, items, zones, fallback, gu_key):
     if gu_key == "yangcheon":
         # build_data.py: 양천은 물건 좌표만으로(0.03 여유)
         margin = 0.03
-    elif gu_key == "gangseo":
+    elif gu_key in ("gangseo", "eunpyeong", "seodaemun", "mapo"):
         # build_gangseo_full13.py: dongKeys 에 속한 구역(참고 원·폴리곤)까지(0.04 여유)
         margin = 0.04
         for z in zones:
@@ -856,6 +939,13 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     elif gu["judge"] == "gangseo":
         gs_ref = [z for z in zones_by_gu["gangseo"] if z.get("ref")]
         judge_gangseo(items, with_gu(gs_pub, "gangseo"), with_gu(yc_pub, "yangcheon"), gs_ref)
+    elif gu["judge"] == "seoul_new":
+        pub_all = []
+        for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo"):
+            if gk2 in zones_by_gu:
+                pub_all += with_gu(pub(zones_by_gu[gk2]), gk2)
+        own_ref = [z for z in zones_by_gu[gu_key] if z.get("ref")]
+        judge_seoul_new(items, gu_key, pub_all, own_ref)
     else:  # bucheon
         pub_all = with_gu(gs_pub, "gangseo") + with_gu(yc_pub, "yangcheon") + with_gu(bc_pub, "bucheon")
         bc_ref = [z for z in zones_by_gu["bucheon"] if z.get("ref")]
@@ -873,7 +963,7 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
     w_to = d_to.strftime("%Y-%m-%d")
     w_today = today.strftime("%Y-%m-%d")
     w14 = d_to14.strftime("%Y-%m-%d")
-    if gu_key == "bucheon":
+    if gu_key in ("bucheon", "eunpyeong", "seodaemun", "mapo"):
         sched_dates = sorted(it["maeGiil"] for it in items if not it.get("src14") and len(it.get("maeGiil") or "") == 8)
         rng = ""
         if sched_dates:
@@ -919,11 +1009,23 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
         meta["dongsCount"] = len(gu["dongs"])
         meta["zoneSource"] = gu.get("zoneSource", "")
-        meta["boundaryNote"] = (
+        if gu_key == "bucheon":
+            meta["boundaryNote"] = (
             "부천시 정비구역 %d곳 중 공개 경계가 확인된 %d곳은 국토교통부 브이월드 연속주제 정비구역(LSMD_CONT_UD602, 2026.12 기준 · 라이선스 CC BY-NC-ND) "
             "실제 구역 경계(polys, isPublicBoundary=true)로 표시하고 경매물건 구역 안/인접 판정에 반영 · "
             "나머지 %d곳은 공개 경계 미확보로 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
             % (len(zones), zones_public, zones_ref)
+        )
+    elif gu_key in ("eunpyeong", "seodaemun", "mapo"):
+        meta["crossIn"] = sum(1 for x in items if x["status"] == "inside" and x.get("zoneCross"))
+        meta["crossNear"] = sum(1 for x in items if x["status"] == "near" and x.get("nearCross"))
+        meta["dongsCount"] = len(gu["dongs"])
+        meta["zoneSource"] = gu.get("zoneSource", "")
+        meta["boundaryNote"] = (
+            "서울시 서울플랜+ 도시계획사업 공간정보(OA-22712, 2026.09 배포 SHP)에서 추출한 실제 정비구역 경계 %d곳(polys, isPublicBoundary=true)을 표시하고 "
+            "경매물건 구역 안/경계 60m 인접 판정에 반영(서울 5개 구 공개 경계 전체 교차 판정) · "
+            "공개 경계가 없는 신속통합기획 후보지 %d곳은 서울시 선정 공고·정보몽땅 기반 위치 참고 원(공식 경계 아님, 판정 제외)"
+            % (zones_public, zones_ref)
         )
 
     for d in gu["dongs"]:
@@ -978,9 +1080,12 @@ def build_gu_data(gu, old_data, zones_by_gu, man_gu, today, raw_sched, raw_detai
         elif gu_key == "gangseo":
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
                                                "zones", "zonesPublic", "zonesRef", "zonesCross")}
-        else:
+        elif gu_key == "bucheon":
             by_dong[dk] = {k: st[k] for k in ("dong", "short", "bcGu", "total", "inside", "near", "outside", "cases",
                                                "zones", "zonesPublic", "zonesRef", "zonesCross")}
+        else:
+            by_dong[dk] = {k: st[k] for k in ("dong", "short", "total", "inside", "near", "outside", "cases",
+                                               "zones", "zonesPublic", "zonesRef")}
 
     man_gu_new = dict(key=gu_key, name=gu["name"], short=gu["short"])
     if gu.get("region"):
@@ -1046,6 +1151,15 @@ def self_check(zones_by_gu):
         elif gk == "gangseo":
             judge_gangseo(items, pub(zones_by["gangseo"]), pub(zones_by["yangcheon"]),
                           [z for z in zones_by["gangseo"] if z.get("ref")])
+        elif gk in ("eunpyeong", "seodaemun", "mapo"):
+            pub_all = []
+            for gk2 in ("yangcheon", "gangseo", "eunpyeong", "seodaemun", "mapo"):
+                for z in zones_by.get(gk2, []):
+                    if z.get("isPublicBoundary") and z.get("polys"):
+                        zz = dict(z)
+                        zz["guKey"] = gk2
+                        pub_all.append(zz)
+            judge_seoul_new(items, gk, pub_all, [z for z in zones_by[gk] if z.get("ref")])
         else:
             judge_bucheon(items, pub(zones_by["gangseo"]) + pub(zones_by["yangcheon"]) + pub(zones_by["bucheon"]),
                           [z for z in zones_by["bucheon"] if z.get("ref")])
