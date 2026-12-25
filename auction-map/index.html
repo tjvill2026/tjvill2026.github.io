@@ -6,7 +6,28 @@
 <link rel="preconnect" href="https://dapi.kakao.com" crossorigin>
 <link rel="preconnect" href="https://t1.kakaocdn.net" crossorigin>
 <link rel="preload" as="script" href="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false">
-<title>정비구역 · 경매지도</title>
+<title>집라인 (JIPLINE) — 정비구역 · 경매지도</title>
+<meta name="description" content="집라인 — 서울 17개 구 · 경기 1개 시의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 정비구역 · 경매지도">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집라인 (JIPLINE)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
+<meta property="og:description" content="서울 17개 구 · 경기 1개 시의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서. 구역 안·밖 판정과 HUG·대항력포기 특별매각조건 필터까지.">
+<meta property="og:image" content="https://tjvill2026.github.io/auction-map/assets/og-jipline.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
+<meta property="og:url" content="https://tjvill2026.github.io/auction-map/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="집라인 (JIPLINE) — 정비구역 · 경매지도">
+<meta name="twitter:description" content="서울 17개 구 · 경기 1개 시의 정비구역 경계와 법원경매 매각예정 물건을 한 화면에서.">
+<meta name="twitter:image" content="https://tjvill2026.github.io/auction-map/assets/og-jipline.png">
 <style>
 :root{
   --navy:#16243D; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --bg:#EEF2F7;
@@ -24,9 +45,19 @@ header#top{
   display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px;
   box-shadow:0 2px 10px rgba(15,23,42,.28); position:relative; z-index:1200;
 }
-.topbar{display:flex; align-items:baseline; gap:10px; min-width:0; flex:1 1 100%;}
-.t1{font-size:18px; font-weight:800; letter-spacing:-.4px; white-space:nowrap;}
-.t2{font-size:12px; color:#B9C7DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.topbar{display:flex; align-items:center; gap:6px 12px; min-width:0; flex:1 1 100%;}
+.brand{display:flex; align-items:center; gap:9px; min-width:0; flex:none;}
+.brand-logo{width:32px; height:32px; display:block; flex:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.35));}
+.brand-txt{display:flex; align-items:baseline; gap:7px; min-width:0;}
+.t1{font-size:20px; font-weight:800; letter-spacing:-.4px; white-space:nowrap; line-height:1.15;}
+.t1-en{font-size:10.5px; font-weight:800; letter-spacing:1.3px; color:#D9B95C; white-space:nowrap;}
+.brand-sub{font-size:12.5px; font-weight:700; color:#9FB1C9; letter-spacing:-.1px; white-space:nowrap;}
+.t2{font-size:12px; color:#B9C7DC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1 1 auto; padding-left:12px; border-left:1px solid rgba(185,199,220,.22);}
+.t2:empty{padding-left:0; border-left:none;}
+.pwa-install{display:none; flex:none; margin-left:auto; align-items:center; gap:4px; cursor:pointer; font-family:inherit; font-weight:800; font-size:12px; line-height:1.2; color:#F3E3B4; background:rgba(217,185,92,.14); border:1.5px solid rgba(217,185,92,.75); border-radius:999px; padding:4px 11px; white-space:nowrap;}
+.pwa-install.on{display:inline-flex;}
+.pwa-install:hover{background:rgba(217,185,92,.24);}
+.pwa-install:focus-visible{outline:2px solid #F3E3B4; outline-offset:1px;}
 .regsel{display:flex; align-items:center; gap:5px; min-width:0; flex:0 1 auto;}
 .regsel select{
   appearance:none; -webkit-appearance:none;
@@ -192,6 +223,9 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 #srcbar #srcMoreBtn[aria-expanded="true"]{background:#243F63; color:#E6F0FA;}
 #srcbar #srcFull{margin-top:5px; padding-top:5px; border-top:1px solid #243752; color:#8BA2BE; line-height:1.5; word-break:keep-all;}
 #srcbar #srcFull[hidden]{display:none;}
+#srcbar .install-guide{margin-top:6px; padding-top:5px; border-top:1px dashed #243752; color:#A9BDD6; display:flex; flex-direction:column; gap:2px;}
+#srcbar .install-guide[hidden]{display:none;}
+#srcbar .install-guide b{color:#D6E4F5; font-weight:700;}
 #bootmsg{
   display:none; position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); z-index:900;
   background:#fff; border:1px solid #CBD5E1; border-radius:12px; padding:12px 16px; font-size:13px; color:#334155;
@@ -337,9 +371,15 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   html,body{height:100%;}
   body{height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden;}
   header#top{flex:none; padding:4px 10px 5px; gap:3px; display:flex; flex-direction:column; align-items:stretch;}
-  .topbar{display:flex; align-items:baseline; justify-content:space-between; gap:8px; width:100%; flex:none;}
-  .t1{font-size:14.5px;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; flex:none;}
+  .brand{gap:6px;}
+  .brand-logo{width:26px; height:26px;}
+  .brand-txt{gap:5px;}
+  .t1{font-size:16px;}
+  .t1-en{display:none;}
+  .brand-sub{font-size:10.5px; letter-spacing:-.3px;}
   .t2{display:none;}
+  .pwa-install{font-size:10.5px; padding:3px 8px; gap:3px;}
   .filters{flex:none; width:100%; display:flex; flex-direction:column; align-items:stretch; gap:3px; flex-wrap:nowrap; overflow:visible;}
   .regsel{width:100%; flex:none; gap:4px;}
   .regsel select{flex:1 1 0; width:0; max-width:none; height:28px; font-size:11.5px; padding:0 20px 0 8px; background-position:right 6px center;}
@@ -399,8 +439,14 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 <body>
 <header id="top">
   <div class="topbar">
-    <div class="t1" id="hTitle">🗺️ 정비구역 · 경매지도</div>
+    <div class="brand">
+      <img class="brand-logo" src="assets/logo-header.png" alt="집라인 로고" width="32" height="32">
+      <div class="brand-txt">
+        <span class="t1" id="hTitle">집라인</span><span class="t1-en" aria-hidden="true">JIPLINE</span><span class="brand-sub">정비구역 · 경매지도</span>
+      </div>
+    </div>
     <div class="t2" id="subtitle"></div>
+    <button type="button" id="pwaInstall" class="pwa-install" aria-label="홈 화면에 앱으로 설치">📲 앱 설치</button>
   </div>
   <div class="filters" role="group" aria-label="지역·필터">
     <div class="regsel" role="group" aria-label="지역 선택">
@@ -468,7 +514,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     <div class="disc"><span class="disc-full">⚠️ 참고용 정보입니다. 실제 입찰 전 반드시 법원 원문 매각공고·매각물건명세서·현황조사서·등기부등본을 직접 확인하세요.</span><span class="disc-short">⚠️ 참고용 · 입찰 전 법원 원문 공고·명세서·등기부 직접 확인</span></div>
   </aside>
 </main>
-<div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden>출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div></div>
+<div id="srcbar"><div class="srcline"><span id="srcShort">출처: 대법원 법원경매정보(2026-12-25) · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)</span><button type="button" id="srcMoreBtn" aria-expanded="false" aria-controls="srcFull">출처 안내</button></div><div id="srcFull" hidden><div id="srcFullText">출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 2026-12-25 조회 · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(양천·강서·은평·서대문·마포·영등포·구로·금천·관악·동작·서초·강남·송파·강동·도봉·강북·성북) · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) 16곳(실제 구역 경계, CC BY-NC-ND) · 나머지 181곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외) · 배경지도 © Kakao (카카오맵) · 경계 미공개 263곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)</div><div id="installGuide" class="install-guide" hidden><div><b>📲 홈 화면에 추가</b> · iPhone·iPad Safari는 공유 → <b>홈 화면에 추가</b>, Android Chrome은 메뉴 ⋮ → <b>홈 화면에 추가</b></div><div><b>🔖 북마크(Ctrl+D)</b> · PC에서 <b>Ctrl+D</b>(Mac <b>⌘+D</b>)로 즐겨찾기에 저장</div><div><b>🏠 시작페이지 설정</b> · 브라우저 설정의 <b>시작페이지</b>에 이 주소를 지정하면 열 때마다 바로 열립니다</div></div></div></div>
 
 <script src="regions.js"></script>
 <script async src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b9210bce6b7b32ab78da4b98c5f49624&autoload=false" onload="window.__KAKAO_SDK_LOADED__=true;(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(true);}catch(e){}});" onerror="window.__KAKAO_SDK_ERR__='SDK 스크립트 로드 실패(HTTP 401/도메인 미등록 또는 네트워크 오류)';(window.__KAKAO_SDK_WAITERS__||[]).forEach(function(f){try{f(false);}catch(e){}});"></script>
@@ -631,9 +677,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       totItems += s.items || 0; totInside += s.inside || 0; totZones += s.zones || 0;
       totPub += s.zonesPublic || 0; totRef += s.zonesRef || 0;
     });
-    var title = '🗺️ 정비구역 · 경매지도';
-    document.title = title.replace('🗺️ ', '') + ' (' + (MAN.asOf || '').replace(/-/g, '.') + ')';
-    document.getElementById('hTitle').textContent = title;
+    document.title = '집라인 (JIPLINE) — 정비구역 · 경매지도' + (MAN.asOf ? ' (' + MAN.asOf.replace(/-/g, '.') + ')' : '');
     // 상단 부제: 구 이름을 전부 나열하지 않고 시·도별 개수로 자동 요약 (인천·부산 등 추가 시 자동 확장)
     var metroCnt = {}, metroSeq = [];
     MAN.gus.forEach(function(g){
@@ -679,7 +723,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     document.getElementById('srcShort').textContent = '출처: 대법원 법원경매정보(' + asOfOne + ') · 서울시 서울플랜+ · 국토교통부 브이월드(CC BY-NC-ND) · © Kakao · 참고용(법적 효력 없음)';
     var seoulShorts = MAN.gus.filter(function(g){ return !g.region || g.region.indexOf('서울') >= 0; }).map(function(g){ return g.short || g.name.replace(/구$/, ''); }).join('·');
     var svcNames = MAN.gus.map(function(g){ return (g.region ? g.region + ' ' : '서울특별시 ') + g.name; }).join('·');
-    document.getElementById('srcFull').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + asOfOne + asOfTxt
+    document.getElementById('srcFullText').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + asOfOne + asOfTxt
       + ' · 구역 경계: 서울시 서울플랜+ 도시계획사업 공간정보 OA-22712(2026.09)(' + seoulShorts + ')'
       + (hasBc ? ' · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + totBcPub + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + totBcRef + '곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외)' : '')
       + ' · 배경지도 © Kakao (카카오맵)'
@@ -2243,6 +2287,50 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+<script>
+/* ---------- PWA: 서비스워커 등록 + 홈 화면 추가 UX ---------- */
+(function(){
+  'use strict';
+  // 1) 서비스워커 등록 — 실패해도 페이지 동작에는 영향 없음
+  window.addEventListener('load', function(){
+    try {
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
+    } catch(e) {}
+  });
+
+  // 2) Chrome/Android의 beforeinstallprompt가 잡힐 때만 작은 알약 버튼을 표시 (팝업·자동 노출 없음)
+  var deferredPrompt = null;
+  var btn = document.getElementById('pwaInstall');
+  var guide = document.getElementById('installGuide');
+  var standalone = false;
+  try {
+    standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  } catch(e) {}
+  if (standalone) return; // 이미 앱처럼 열려 있으면 아무것도 표시하지 않음
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    if (btn) btn.classList.add('on');
+    if (guide) guide.hidden = true;
+  });
+  if (btn) btn.addEventListener('click', function(){
+    if (!deferredPrompt) return;
+    var p = deferredPrompt;
+    deferredPrompt = null;
+    try {
+      p.prompt();
+      if (p.userChoice && p.userChoice.then) p.userChoice.then(function(){ btn.classList.remove('on'); }).catch(function(){});
+    } catch(e) { btn.classList.remove('on'); }
+  });
+  window.addEventListener('appinstalled', function(){
+    if (btn) btn.classList.remove('on');
+    if (guide) guide.hidden = true;
+  });
+  // 미지원 환경(iOS Safari 등)에서는 출처 안내 패널 안에 3줄 안내만 조용히 표시
+  if (guide) guide.hidden = false;
 })();
 </script>
 </body>

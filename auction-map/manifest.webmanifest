@@ -1,0 +1,33 @@
+{
+  "name": "집라인 — 정비구역 · 경매지도",
+  "short_name": "집라인",
+  "description": "서울 17개 구 · 경기 1개 시의 정비구역(재개발·재건축·모아타운) 경계와 법원경매 매각예정 물건을 한 화면에서 보는 지도",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
