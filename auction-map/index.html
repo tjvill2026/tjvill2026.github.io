@@ -50,6 +50,19 @@ header#top{
 .fbtn .cnt{font-weight:800; opacity:.85; margin-left:1px; font-size:11.5px;}
 .fbtn.ghost{border-style:dashed; color:#B9C7DC; font-weight:600;}
 .fbtn:focus-visible{outline:2px solid #93C5FD; outline-offset:1px;}
+.fbtn.tbtn[data-t="hug"].on{background:#FDE68A; color:#4A2B00; border-color:#FCD34D;}
+.fbtn.tbtn[data-t="daehang"].on{background:#FDE68A; color:#4A2B00; border-color:#FCD34D;}
+.fsep{display:inline-block; width:1px; height:18px; background:rgba(255,255,255,.25); margin:0 2px; flex:none;}
+.ysel{display:inline-flex; align-items:center; gap:4px; color:#DCE6F5; font-size:11.5px; font-weight:700; white-space:nowrap; flex:none;}
+.ysel select{
+  appearance:none; -webkit-appearance:none;
+  background:#1B2C49 url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23B9C7DC' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 6px center / 9px 5px;
+  border:1.5px solid #4B5E7D; color:#DCE6F5; border-radius:14px; font-family:inherit; font-weight:700; font-size:11.5px; height:26px; padding:0 20px 0 8px; cursor:pointer;
+}
+.ysel select option{color:#0F172A; background:#fff; font-weight:600;}
+.ysel select:focus-visible{outline:2px solid #93C5FD; outline-offset:1px;}
+.stag{display:inline-block; font-size:10px; font-weight:800; padding:1px 5px; border-radius:5px; background:#FEF3C7; color:#92400E; border:1px solid #FCD34D; white-space:nowrap; letter-spacing:-.2px;}
+.stag.hug{background:#FDE68A; border-color:#F59E0B; color:#78350F;}
 .fs{display:none;}
 main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height:0;}
 #mapwrap{position:relative; min-height:0;}
@@ -176,11 +189,15 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
 .ztype.orange{color:#C2410C; background:#FFF7ED; border-color:#FDBA74;}
 
 /* ---------- kakao map popup / tooltip ---------- */
-.kmap-pop-shell{position:relative; padding-bottom:18px;}
-.kmap-pop{position:relative; background:#fff; border-radius:12px; box-shadow:0 6px 24px rgba(15,23,42,.28);}
+.kmap-pop-shell{position:relative; padding-bottom:18px; box-sizing:border-box; max-width:min(350px, 84vw) !important;}
+.kmap-pop{position:relative; background:#fff; border-radius:12px; box-shadow:0 6px 24px rgba(15,23,42,.28); box-sizing:border-box; max-width:min(350px, 84vw) !important;}
 .kmap-pop::after{content:''; position:absolute; left:50%; bottom:-6px; width:14px; height:14px; background:#fff; transform:translateX(-50%) rotate(45deg); box-shadow:3px 3px 6px rgba(15,23,42,.10);}
-.kmap-pop-body{margin:10px 12px; padding-right:14px; font-size:12.5px; line-height:1.45; max-height:74vh; overflow-y:auto; overscroll-behavior:contain;}
+.kmap-pop-body{margin:10px 12px; padding-right:14px; font-size:12.5px; line-height:1.45; max-height:74vh; overflow-y:auto; overscroll-behavior:contain; box-sizing:border-box; max-width:100%;}
 .kmap-pop-body h4{margin:0;}
+/* 팝업 내부 모든 줄 줄바꿈 — 카카오맵 컨테이너의 nowrap 상속을 차단해 긴 주소·특별매각조건이 잘리지 않게 */
+.kmap-pop, .kmap-pop *{box-sizing:border-box; white-space:normal !important; overflow-wrap:anywhere !important; word-break:keep-all !important;}
+.kmap-pop-body .aiwarn{white-space:normal !important; overflow-wrap:anywhere !important; word-break:keep-all !important; line-height:1.5;}
+.kmap-pop .aiusg, .kmap-pop .airow, .kmap-pop .apstat, .kmap-pop .aih, .kmap-pop .aih b, .kmap-pop .ztb td{white-space:normal !important; overflow-wrap:anywhere !important; word-break:keep-all !important;}
 .kmap-pop-x{
   position:absolute; top:5px; right:5px; z-index:2; width:26px; height:26px; border:none; border-radius:50%;
   background:#F1F5F9; color:#475569; font-size:14px; font-weight:800; line-height:1; cursor:pointer;
@@ -301,7 +318,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   .fbtns{width:100%; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; gap:4px;}
   .fbtns::-webkit-scrollbar{display:none;}
   .fbtn{font-size:11px; padding:4px 8px;}
+  .filters.f2 .fbtns{gap:3px;}
+  .filters.f2 .fbtn{font-size:10.5px; padding:3px 6px; letter-spacing:-.3px;}
   .fbtn .cnt{font-size:10.5px;}
+  .ysel{font-size:10.5px; gap:2px;}
+  .ysel select{height:24px; font-size:10.5px; padding:0 16px 0 6px; background-position:right 4px center; letter-spacing:-.3px;}
   .fe,.fl{display:none;}
   .fs{display:inline;}
   main{flex:1; display:flex; flex-direction:column; min-height:0;}
@@ -358,7 +379,24 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       <button type="button" class="fbtn" data-f="in"><span class="fe">🔴 </span>구역 안 <span class="cnt" id="cnt-in"></span></button>
       <button type="button" class="fbtn" data-f="out" title="구역 안을 뺀 나머지 (경계 60m 인접 포함)"><span class="fe">○ </span>구역 밖 <span class="cnt" id="cnt-out"></span></button>
       <button type="button" class="fbtn ghost" id="btn-fit" title="지도 전체 영역으로 이동"><span class="fl">↗ 전체보기</span><span class="fs">↗ 전체</span></button>
-      <button type="button" class="fbtn ghost" id="btn-reset" title="지역·상태 필터 초기화"><span class="fl">필터 초기화</span><span class="fs">초기화</span></button>
+      <button type="button" class="fbtn ghost" id="btn-reset" title="지역·상태·특별조건·유찰 필터 초기화"><span class="fl">필터 초기화</span><span class="fs">초기화</span></button>
+    </div>
+  </div>
+  <div class="filters f2" role="group" aria-label="특별매각조건·유찰 필터">
+    <div class="fbtns" role="group" aria-label="특별매각조건 필터">
+      <button type="button" class="fbtn tbtn on" data-t="all"><span class="fl">특별조건 전체</span><span class="fs">전체</span> <span class="cnt" id="cnt-t-all"></span></button>
+      <button type="button" class="fbtn tbtn" data-t="hug" title="HUG·대항력포기·대위변제·SGI·HF·LH 특별매각조건 태그 물건"><span class="fl">⭐ HUG·대항력포기</span><span class="fs">⭐ HUG 등</span> <span class="cnt" id="cnt-t-hug"></span></button>
+      <button type="button" class="fbtn tbtn" data-t="daehang" title="대항력포기 조건 물건만"><span class="fl">대항력포기만</span><span class="fs">대항력포기</span> <span class="cnt" id="cnt-t-dae"></span></button>
+      <span class="fsep" aria-hidden="true"></span>
+      <label class="ysel" for="sel-yuchal">유찰
+        <select id="sel-yuchal" aria-label="유찰 횟수 필터">
+          <option value="all">전체</option>
+          <option value="new">신건(0회)</option>
+          <option value="1">유찰 1회+</option>
+          <option value="2">유찰 2회+</option>
+          <option value="3">유찰 3회+</option>
+        </select>
+      </label>
     </div>
   </div>
 </header>
@@ -420,7 +458,34 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   var byId = {}, zoneById = {}, groupByItem = {};
   var map = null, mapEl = null, zoneLayers = {}, markerByGroup = {}, dormantGroupMarkers = {}, clusterList = [], activeClusterMarkers = [], clusterPool = [];
   var zoneEntries = [], zoneAddQueue = [], zoneAddRaf = 0, zoneStats = {polygons: 0, circles: 0, built: 0, attached: 0};
-  var allBounds = null, curFilter = 'all', vpOnly = true, activeChip = null, lastMarkersKey = '';
+  var allBounds = null, curFilter = 'all', curTag = 'all', curYuchal = 'all', vpOnly = true, activeChip = null, lastMarkersKey = '';
+  var lastMarkerItems = 0;
+  var TAG_ANY = ['HUG', '대항력포기', '대위변제', 'SGI', 'HF', 'LH'];
+  var YUCHAL_LABELS = {all:'전체', 'new':'신건(0회)', '1':'유찰 1회+', '2':'유찰 2회+', '3':'유찰 3회+'};
+  function specialTagAny(it){ var ts = it.specialTags || []; for(var i=0;i<ts.length;i++){ if(TAG_ANY.indexOf(ts[i]) >= 0) return true; } return false; }
+  function tagMatch2(it, mode){
+    if(mode === 'all') return true;
+    var ts = it.specialTags || [];
+    if(mode === 'daehang') return ts.indexOf('대항력포기') >= 0;
+    return specialTagAny(it);
+  }
+  function yuchalVal(it){ var y = Number(it.yuchal); return (isFinite(y) && y > 0) ? y : 0; }
+  function yuchalMatch2(it, mode){
+    if(mode === 'all') return true;
+    var y = yuchalVal(it);
+    if(mode === 'new') return y === 0;
+    return y >= Number(mode);
+  }
+  function specialBadgeHtml(it){
+    var ts = it.specialTags || [];
+    if(!ts.length) return '';
+    var h = '';
+    for(var i=0;i<ts.length;i++){
+      var t = ts[i];
+      h += '<span class="stag' + (t === 'HUG' ? ' hug' : '') + '">' + esc(t === 'HUG' ? '⭐ HUG' : t) + '</span>';
+    }
+    return h;
+  }
   var curView = null, curMapType = 'road';
   var _flyFlag = false, _noCloseUntil = 0, pendingOpenId = null, pendingTimer = null, activeRowId = null, rowEls = {};
   var sortedItems = [], filteredItems = [], rowLimit = PAGE_SIZE, rowSig = '';
@@ -823,6 +888,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(need.keep) h += legendRow('keep', '존치관리구역 (점선)');
     if(need.ref) h += legendRow('ref', '점선 원 = 공식 경계 미공개 (위치 참고 · 구역 안/인접 판정 제외)');
     if(MAN.gus.some(function(g){ var s = g.stats || {}; return g.key === 'bucheon' && (s.zonesRef || 0) > 0; })) { var bcR = ((MAN.gus.filter(function(g){ return g.key === 'bucheon'; })[0] || {}).stats || {}).zonesRef || 0; h += '<div class="lgrow"><span>ℹ️</span><span>부천시 정비구역 중 공개 경계가 확인되지 않은 ' + bcR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
+    h += '<div class="lgrow"><span>⭐</span><span>금색 배지 = 특별매각조건 태그 물건 (HUG · 대항력포기 · 대위변제 · SGI · HF · LH) — 상단 ⭐ HUG·대항력포기 / 유찰 필터로 모아보기</span></div>';
     h += '<hr>';
     h += '<div class="lgrow"><span class="dot in"></span><span>🔴 구역 안 경매물건</span></div>';
     h += '<div class="lgrow"><span class="dot out"></span><span>⚪ 구역 밖 경매물건</span></div>';
@@ -847,7 +913,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     return '<div class="row' + (it.id === activeRowId ? ' active' : '') + '" data-id="' + it.id + '" data-dong="' + esc(it.dongKey) + '">'
       + '<span class="dot ' + (it.status === 'inside' ? 'in' : 'out') + '"></span>'
       + '<div class="rmain">'
-      + '<div class="r1"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span>' + tag + '</div>'
+      + '<div class="r1"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span>' + specialBadgeHtml(it) + tag + '</div>'
       + '<div class="r2">' + esc(it.usg) + ' · ' + esc(it.addr) + '</div>'
       + '<div class="r3"><b>' + won(it.minPrice) + '</b> · ' + yuchalTxt(it.yuchal) + ' · 매각 ' + ymd(it.maeGiil) + ' (' + dow(it.maeGiil) + ')</div>'
       + '</div></div>';
@@ -863,9 +929,10 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
   }
   function rowsSigNow(){
     var nf = isUncoveredChip(activeChip) ? ('nd:' + activeChip) : '';
-    if(!map || !curView) return curFilter + '|' + (vpOnly ? 1 : 0) + '|nomap|' + nf;
-    if(!vpOnly) return curFilter + '|0|' + nf;
-    return curFilter + '|1|' + Math.round(curView.swLat*1e4) + ',' + Math.round(curView.swLng*1e4) + ',' + Math.round(curView.neLat*1e4) + ',' + Math.round(curView.neLng*1e4) + '|' + nf;
+    var ff = curFilter + '+' + curTag + '+' + curYuchal;
+    if(!map || !curView) return ff + '|' + (vpOnly ? 1 : 0) + '|nomap|' + nf;
+    if(!vpOnly) return ff + '|0|' + nf;
+    return ff + '|1|' + Math.round(curView.swLat*1e4) + ',' + Math.round(curView.swLng*1e4) + ',' + Math.round(curView.neLat*1e4) + ',' + Math.round(curView.neLng*1e4) + '|' + nf;
   }
   function renderRows(resetScroll){
     var t0 = performance.now();
@@ -1293,6 +1360,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var wantGroup = {};
     clusterList = [];
     var newClusterMarkers = [];
+    var mi0 = 0; for(var am=0;am<active.length;am++) mi0 += active[am].vis.length; lastMarkerItems = mi0;
 
     function ensureGroupMarker(g, vis){
       var gid = g.id;
@@ -1377,7 +1445,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     var d = DONG[it.dongKey] || {};
     var h = '<div class="aitem" id="ai-' + it.id + '">'
-      + '<div class="aih"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span><span class="mk">' + esc(it.usg) + '</span></div>'
+      + '<div class="aih"><span class="dbadge ' + esc(it.dongKey) + '">' + esc(d.short || it.dong || '') + '</span><b>' + esc(it.srnSaNo) + '</b><span class="mk">물건 ' + it.mokmulSer + '</span><span class="mk">' + esc(it.usg) + '</span>' + specialBadgeHtml(it) + '</div>'
       + '<div class="aiusg">' + esc(it.addr) + '</div>'
       + '<div class="airows">'
       + '<div class="airow"><b>감정가</b> ' + won(it.gameval) + ' <span class="dim">(' + comma(it.gameval) + '원)</span></div>'
@@ -1414,10 +1482,31 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var sw = b.getSouthWest(), ne = b.getNorthEast();
     return {swLat: sw.getLat(), swLng: sw.getLng(), neLat: ne.getLat(), neLng: ne.getLng()};
   }
-  function filterMatch(it){
+  function statusMatch(it){
     if(curFilter === 'in') return it.status === 'inside';
     if(curFilter === 'out') return it.status !== 'inside';
     return true;
+  }
+  function filterMatch(it){
+    if(!statusMatch(it)) return false;
+    if(!tagMatch2(it, curTag)) return false;
+    if(!yuchalMatch2(it, curYuchal)) return false;
+    return true;
+  }
+  function syncFilterUI(){
+    Array.prototype.forEach.call(document.querySelectorAll('.fbtn[data-f]'), function(b){ b.classList.toggle('on', b.getAttribute('data-f') === curFilter); });
+    Array.prototype.forEach.call(document.querySelectorAll('.fbtn[data-t]'), function(b){ b.classList.toggle('on', b.getAttribute('data-t') === curTag); });
+    var ys = document.getElementById('sel-yuchal');
+    if(ys) ys.value = curYuchal;
+  }
+  function updateFacetUI(cT, cY){
+    var set = function(id, n){ var el = document.getElementById(id); if(el) el.textContent = (n == null ? '' : comma(n)); };
+    set('cnt-t-all', cT.all); set('cnt-t-hug', cT.hug); set('cnt-t-dae', cT.daehang);
+    var ys = document.getElementById('sel-yuchal');
+    if(ys){
+      var keys = ['all', 'new', '1', '2', '3'];
+      Array.prototype.forEach.call(ys.options, function(o){ var k = o.value; if(cY[k] != null) o.textContent = YUCHAL_LABELS[k] + ' (' + comma(cY[k]) + ')'; });
+    }
   }
   function updateBadge(nList, nListIn){
     document.getElementById('mb-n').textContent = nList;
@@ -1428,27 +1517,39 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     var t0 = performance.now();
     var nd = isUncoveredChip(activeChip);
     var nTotal = 0, nList = 0, nListIn = 0;
+    var cT = {all:0, hug:0, daehang:0}, cY = {all:0, 'new':0, '1':0, '2':0, '3':0};
+    var useVp = vpOnly && !!map;
     if(!map){
       for(var i0=0;i0<ITEMS.length;i0++){
         var it0 = ITEMS[i0];
-        var fm0 = nd ? false : filterMatch(it0);
-        it0._vis = fm0; it0._inview = true;
-        if(fm0){ nTotal++; nList++; if(it0.status === 'inside') nListIn++; }
+        var st0 = !nd && statusMatch(it0);
+        it0._inview = true;
+        it0._vis = !nd && filterMatch(it0);
+        if(st0){
+          if(yuchalMatch2(it0, curYuchal)){ cT.all++; if(tagMatch2(it0, 'hug')) cT.hug++; if(tagMatch2(it0, 'daehang')) cT.daehang++; }
+          if(tagMatch2(it0, curTag)){ var y0 = yuchalVal(it0); cY.all++; if(y0 === 0) cY['new']++; if(y0 >= 1) cY['1']++; if(y0 >= 2) cY['2']++; if(y0 >= 3) cY['3']++; }
+        }
+        if(it0._vis){ nTotal++; nList++; if(it0.status === 'inside') nListIn++; }
       }
     } else {
       curView = readBounds();
       var swLat = curView.swLat, neLat = curView.neLat, swLng = curView.swLng, neLng = curView.neLng;
       for(var i=0;i<ITEMS.length;i++){
         var it = ITEMS[i];
-        var fm = nd ? false : filterMatch(it);
         var inv = it.lat >= swLat && it.lat <= neLat && it.lon >= swLng && it.lon <= neLng;
-        it._vis = fm; it._inview = inv;
-        if(fm){ nTotal++; if(inv){ nList++; if(it.status === 'inside') nListIn++; } }
+        var st = !nd && statusMatch(it);
+        it._inview = inv;
+        it._vis = st && tagMatch2(it, curTag) && yuchalMatch2(it, curYuchal);
+        if(st && (!useVp || inv)){
+          if(yuchalMatch2(it, curYuchal)){ cT.all++; if(tagMatch2(it, 'hug')) cT.hug++; if(tagMatch2(it, 'daehang')) cT.daehang++; }
+          if(tagMatch2(it, curTag)){ var yv = yuchalVal(it); cY.all++; if(yv === 0) cY['new']++; if(yv >= 1) cY['1']++; if(yv >= 2) cY['2']++; if(yv >= 3) cY['3']++; }
+        }
+        if(it._vis){ nTotal++; if(inv){ nList++; if(it.status === 'inside') nListIn++; } }
       }
     }
+    updateFacetUI(cT, cY);
     // 화면 내(또는 전체) 목록 → DOM은 PAGE_SIZE건씩 페이징 렌더
     var f = [];
-    var useVp = vpOnly && !!map;
     for(var j=0;j<sortedItems.length;j++){
       var sIt = sortedItems[j];
       if(!sIt._vis) continue;
@@ -1466,7 +1567,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     if(map){
       var lvl = map.getLevel();
-      var mk = (nd ? 'nd|' : '') + (lvl <= CLUSTER_MAX_LEVEL ? 'ind' : String(lvl)) + '|' + curFilter + '|'
+      var mk = (nd ? 'nd|' : '') + (lvl <= CLUSTER_MAX_LEVEL ? 'ind' : String(lvl)) + '|' + curFilter + '|' + curTag + '|' + curYuchal + '|'
         + Math.round(curView.swLat*1e4) + ',' + Math.round(curView.swLng*1e4) + ',' + Math.round(curView.neLat*1e4) + ',' + Math.round(curView.neLng*1e4);
       if(mk !== lastMarkersKey){ lastMarkersKey = mk; rebuildMarkers(); }
       syncZoneLayers();
@@ -1487,10 +1588,44 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     });
   }
   function applyFilter(f){
-    curFilter = f;
-    Array.prototype.forEach.call(document.querySelectorAll('.fbtn[data-f]'), function(b){ b.classList.toggle('on', b.getAttribute('data-f') === f); });
+    curFilter = (f === 'in' || f === 'out') ? f : 'all';
+    syncFilterUI();
     closePopup();
+    writeHash();
     refreshView();
+  }
+  function applyTag(t){
+    curTag = (t === 'hug' || t === 'daehang') ? t : 'all';
+    syncFilterUI();
+    closePopup();
+    writeHash();
+    refreshView();
+  }
+  function applyYuchal(y){
+    curYuchal = (y === 'new' || y === '1' || y === '2' || y === '3') ? y : 'all';
+    syncFilterUI();
+    closePopup();
+    writeHash();
+    refreshView();
+  }
+  function writeHash(){
+    var h = '';
+    if(activeChip && activeChip !== 'all'){
+      if(activeChip.indexOf('gu:') === 0) h = '#gu=' + activeChip.slice(3);
+      else if(activeChip.indexOf('bc:') === 0) h = '#gu=bucheon&bc=' + encodeURIComponent(activeChip.slice(3));
+      else if(activeChip.indexOf('metro:') === 0) h = '#metro=' + activeChip.slice(6);
+      else if(activeChip.indexOf('mg:') === 0) h = '#gu=' + activeChip;
+      else h = '#dong=' + activeChip;
+    }
+    var extra = [];
+    if(curTag !== 'all') extra.push('tag=' + curTag);
+    if(curYuchal !== 'all') extra.push('yuchal=' + curYuchal);
+    if(curFilter !== 'all') extra.push('f=' + curFilter);
+    if(extra.length) h = (h ? h + '&' : '#') + extra.join('&');
+    try {
+      if(h) history.replaceState(null, '', h);
+      else history.replaceState(null, '', location.pathname + location.search);
+    } catch(e){}
   }
   function programmaticMove(fn){
     _flyFlag = true;
@@ -1567,14 +1702,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(!chipExists(key)) return;
     activeChip = key;
     syncSelectsFromKey(activeChip);
-    try {
-      if(activeChip === 'all') history.replaceState(null, '', location.pathname + location.search);
-      else if(activeChip.indexOf('gu:') === 0) history.replaceState(null, '', '#gu=' + activeChip.slice(3));
-      else if(activeChip.indexOf('bc:') === 0) history.replaceState(null, '', '#gu=bucheon&bc=' + encodeURIComponent(activeChip.slice(3)));
-      else if(activeChip.indexOf('metro:') === 0) history.replaceState(null, '', '#metro=' + activeChip.slice(6));
-      else if(activeChip.indexOf('mg:') === 0) history.replaceState(null, '', '#gu=' + activeChip);
-      else history.replaceState(null, '', '#dong=' + activeChip);
-    } catch(e){}
+    writeHash();
     if(!map) return;
     if(isUncoveredChip(activeChip)){
       // 아직 경매 데이터가 없는 지역: 지도는 그대로 두고 목록에 '준비 중' 안내
@@ -1768,7 +1896,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(sm) sm.value = 'all';
     rebuildGuSelect('all');
     rebuildDongSelect('all');
-    if(withFilter) applyFilter('all');
+    if(withFilter){ curTag = 'all'; curYuchal = 'all'; applyFilter('all'); }
     goView('all');
   }
   function bindUI(){
@@ -1793,6 +1921,11 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     Array.prototype.forEach.call(document.querySelectorAll('.fbtn[data-f]'), function(b){
       b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-f')); });
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.fbtn[data-t]'), function(b){
+      b.addEventListener('click', function(){ applyTag(b.getAttribute('data-t')); });
+    });
+    var sy = document.getElementById('sel-yuchal');
+    if(sy) sy.addEventListener('change', function(){ applyYuchal(sy.value); });
     document.getElementById('btn-fit').addEventListener('click', function(){ resetRegionAll(false); });
     var br = document.getElementById('btn-reset');
     if(br) br.addEventListener('click', function(){ resetRegionAll(true); });
@@ -1845,7 +1978,16 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     }
     return chip ? normalizeChip(chip) : null;
   }
+  function filterParamsFromHash(){
+    var h = (location.hash || '').replace(/^#/, ''), p = {};
+    h.split('&').forEach(function(kv){ var a = kv.split('='); if(a[0]) p[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || ''); });
+    curTag = (p.tag === 'hug' || p.tag === 'daehang') ? p.tag : 'all';
+    curYuchal = (p.yuchal === 'new' || p.yuchal === '1' || p.yuchal === '2' || p.yuchal === '3') ? p.yuchal : 'all';
+    curFilter = (p.f === 'in' || p.f === 'out') ? p.f : 'all';
+    syncFilterUI();
+  }
   function applyInitialView(){
+    filterParamsFromHash();
     var key = chipFromHash();
     if(key){
       activeChip = key;
@@ -1942,7 +2084,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       PERF.boot.ready = Math.round(performance.now());
       window.__MAP__ = {
         map: map, zones: ZONES, items: ITEMS, groups: GROUPS, dong: DONG, manifest: MAN, zoneLayers: zoneLayers,
-        applyFilter: applyFilter, goView: goView, focusItem: focusItem, setMapType: setMapType,
+        applyFilter: applyFilter, applyTag: applyTag, applyYuchal: applyYuchal, goView: goView, focusItem: focusItem, setMapType: setMapType,
         moveToMyLocation: function(){ return moveToMyLocation(false); },
         loadMoreRows: loadMoreRows,
         setVpOnly: function(v){ var cb = document.getElementById('vp-only'); cb.checked = !!v; vpOnly = !!v; refreshView(); },
@@ -1964,7 +2106,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
           var c = map ? map.getCenter() : null;
           return {
             zoom: map ? map.getLevel() : null, level: map ? map.getLevel() : null,
-            filter: curFilter, vpOnly: vpOnly, activeChip: activeChip, mapType: curMapType,
+            filter: curFilter, tagFilter: curTag, yuchalFilter: curYuchal, vpOnly: vpOnly, activeChip: activeChip, mapType: curMapType,
             noData: isUncoveredChip(activeChip), regionLabel: regionLabel(activeChip),
             selects: (function(){
               var sm = document.getElementById('sel-metro'), sg = document.getElementById('sel-gu'), sd = document.getElementById('sel-dong');
@@ -1972,7 +2114,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
             })(),
             badge: document.getElementById('mapbadge').textContent.replace(/\s+/g, ' ').trim(),
             listCount: document.getElementById('list-count').textContent,
-            visibleRows: vis, filteredTotal: filteredItems.length, renderedRows: Object.keys(rowEls).length, rowLimit: rowLimit,
+            visibleRows: vis, filteredTotal: filteredItems.length, renderedRows: Object.keys(rowEls).length, rowLimit: rowLimit, markerItems: lastMarkerItems,
             clusterCount: clusterList.length, pinCount: Object.keys(markerByGroup).length,
             popupOpen: !!popState,
             center: c ? {lat: c.getLat(), lng: c.getLng()} : null,
