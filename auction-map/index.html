@@ -464,10 +464,12 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     });
     if(wS.length){ wS.sort(); wE.sort(); document.getElementById('psub-window').textContent = wS[0] + ' ~ ' + wE[wE.length-1]; }
     var hasBc = MAN.gus.some(function(g){ return g.key === 'bucheon'; });
+    var bcG = MAN.gus.filter(function(g){ return g.key === 'bucheon'; })[0];
+    var totBcPub = bcG ? ((bcG.stats || {}).zonesPublic || 0) : 0, totBcRef = bcG ? ((bcG.stats || {}).zonesRef || 0) : 0;
     document.getElementById('srcbar').textContent = '출처: 대법원 법원경매정보(courtauction.go.kr) 매각예정물건 ' + (MAN.asOf || '')
       + ' 조회(구별 ' + MAN.gus.map(function(g){ return g.asOf || ''; }).join('·') + ')'
       + ' · 구역 경계: 서울시 서울플랜+ OA-22712(2026.09)(양천·강서)'
-      + (hasBc ? ' · 부천시 정비사업 통합 홈페이지 표로보기·고시(위치 참고 원)' : '')
+      + (hasBc ? ' · 부천시 정비구역 경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준) ' + totBcPub + '곳(실제 구역 경계, CC BY-NC-ND) · 나머지 ' + totBcRef + '곳은 부천시 정비사업 통합 홈페이지 표로보기·고시 기반 위치 참고 원(판정 제외)' : '')
       + ' · 배경지도 © Kakao (카카오맵)'
       + ' · 경계 미공개 ' + totRef + '곳은 위치 참고 원(판정 제외) · 참고용(법적 효력 없음)';
 
@@ -508,7 +510,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
     if(need.done) h += legendRow('done', '준공 완료 (회색)');
     if(need.keep) h += legendRow('keep', '존치관리구역 (점선)');
     if(need.ref) h += legendRow('ref', '점선 원 = 공식 경계 미공개 (위치 참고 · 구역 안/인접 판정 제외)');
-    if(MAN.gus.some(function(g){ var s = g.stats || {}; return (s.zones || 0) > 0 && !(s.zonesPublic || 0); })) h += '<div class="lgrow"><span>ℹ️</span><span>부천시 정비구역은 공개 경계 GIS 미확보로 전부 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>';
+    if(MAN.gus.some(function(g){ var s = g.stats || {}; return g.key === 'bucheon' && (s.zonesRef || 0) > 0; })) { var bcR = ((MAN.gus.filter(function(g){ return g.key === 'bucheon'; })[0] || {}).stats || {}).zonesRef || 0; h += '<div class="lgrow"><span>ℹ️</span><span>부천시 정비구역 중 공개 경계가 확인되지 않은 ' + bcR + '곳(점선 원)은 위치 참고 원(면적 비례) — 행의 "참고 원 안"은 참고 표시(공식 판정 아님)</span></div>'; }
     h += '<hr>';
     h += '<div class="lgrow"><span class="dot in"></span><span>🔴 구역 안 경매물건</span></div>';
     h += '<div class="lgrow"><span class="dot out"></span><span>⚪ 구역 밖 경매물건</span></div>';
@@ -585,7 +587,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
       + (z.latest ? '<tr><th>최근 동향</th><td>' + esc(z.latest) + '</td></tr>' : '')
       + '<tr><th>토허 여부</th><td>' + esc(z.toheo) + '</td></tr>'
       + '<tr><th>규모</th><td>' + esc(z.detail) + '</td></tr>'
-      + (z.ref ? '<tr><th>경계</th><td class="red">⚠ 공식 경계 미공개 — 대표 지점 기준 면적 비례 원(위치 참고) · 구역 안/인접 판정 제외</td></tr>' : '')
+      + (z.ref ? '<tr><th>경계</th><td class="red">⚠ 공식 경계 미공개 — 대표 지점 기준 면적 비례 원(위치 참고) · 구역 안/인접 판정 제외</td></tr>' : (z.guKey === 'bucheon' ? '<tr><th>경계</th><td>국토교통부 브이월드 연속주제 정비구역(2026.12 기준 · 실제 구역 경계)</td></tr>' : ''))
       + (active.length ? '<tr><th>경매물건</th><td class="red">🔴 구역 안 ' + active.length + '건</td></tr>' : '')
       + (near.length ? '<tr><th>경계 인접</th><td>⚪ 구역 밖 ' + near.length + '건 (약 ' + Math.round(nearMin) + 'm)</td></tr>' : '')
       + (z.ref ? (function(){
@@ -595,7 +597,7 @@ main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height
             + (rnr.length ? '<tr><th>참고 인접</th><td>⚪ ' + rnr.length + '건 (경계 미공개 · 참고)</td></tr>' : '');
         })() : '')
       + '</table>'
-      + '<div class="pclose">' + (z.guKey === 'bucheon' ? '경계: 부천시 정비사업 고시·공개자료 기반 위치 참고 원(공식 경계 미공개) · 구역 정보: 부천시 정비사업 통합 홈페이지(2026.12.25 조회)·정비사업 추진현황(2026.6.30) · 참고용' : '경계: 서울시 서울플랜+ OA-22712 (2026.09) · 참고용') + '</div>'
+      + '<div class="pclose">' + (z.guKey === 'bucheon' ? ((z.isPublicBoundary ? '경계: 국토교통부 브이월드 연속주제 정비구역(2026.12 기준)' : '경계: 부천시 정비사업 고시·공개자료 기반 위치 참고 원(공식 경계 미공개)') + ' · 구역 정보: 부천시 정비사업 통합 홈페이지(2026.12.25 조회)·정비사업 추진현황(2026.6.30) · 참고용') : '경계: 서울시 서울플랜+ OA-22712 (2026.09) · 참고용') + '</div>'
       + '</div>';
     return h;
   }

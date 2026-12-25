@@ -873,13 +873,13 @@
       "stats": {
         "items": 362,
         "cases": 292,
-        "inside": 0,
-        "near": 0,
-        "outside": 362,
-        "insideCases": 0,
+        "inside": 1,
+        "near": 2,
+        "outside": 359,
+        "insideCases": 1,
         "zones": 197,
-        "zonesPublic": 0,
-        "zonesRef": 197,
+        "zonesPublic": 16,
+        "zonesRef": 181,
         "byDong": {
           "wonmi": {
             "dong": "원미동",
@@ -905,8 +905,8 @@
             "outside": 61,
             "cases": 50,
             "zones": 7,
-            "zonesPublic": 0,
-            "zonesRef": 7,
+            "zonesPublic": 1,
+            "zonesRef": 6,
             "zonesCross": 0
           },
           "chunui": {
@@ -933,8 +933,8 @@
             "outside": 10,
             "cases": 7,
             "zones": 2,
-            "zonesPublic": 0,
-            "zonesRef": 2,
+            "zonesPublic": 1,
+            "zonesRef": 1,
             "zonesCross": 0
           },
           "yakdae": {
@@ -961,8 +961,8 @@
             "outside": 5,
             "cases": 4,
             "zones": 3,
-            "zonesPublic": 0,
-            "zonesRef": 3,
+            "zonesPublic": 2,
+            "zonesRef": 1,
             "zonesCross": 0
           },
           "yeokgok": {
@@ -1012,13 +1012,13 @@
             "short": "소사본",
             "bcGu": "소사구",
             "total": 21,
-            "inside": 0,
-            "near": 0,
-            "outside": 21,
+            "inside": 1,
+            "near": 1,
+            "outside": 19,
             "cases": 19,
             "zones": 14,
-            "zonesPublic": 0,
-            "zonesRef": 14,
+            "zonesPublic": 2,
+            "zonesRef": 12,
             "zonesCross": 0
           },
           "simgokbon": {
@@ -1031,8 +1031,8 @@
             "outside": 14,
             "cases": 12,
             "zones": 11,
-            "zonesPublic": 0,
-            "zonesRef": 11,
+            "zonesPublic": 1,
+            "zonesRef": 10,
             "zonesCross": 0
           },
           "beombak": {
@@ -1059,8 +1059,8 @@
             "outside": 10,
             "cases": 10,
             "zones": 24,
-            "zonesPublic": 0,
-            "zonesRef": 24,
+            "zonesPublic": 5,
+            "zonesRef": 19,
             "zonesCross": 0
           },
           "songnae": {
@@ -1073,8 +1073,8 @@
             "outside": 20,
             "cases": 18,
             "zones": 12,
-            "zonesPublic": 0,
-            "zonesRef": 12,
+            "zonesPublic": 1,
+            "zonesRef": 11,
             "zonesCross": 0
           },
           "okgil": {
@@ -1153,12 +1153,12 @@
             "bcGu": "오정구",
             "total": 11,
             "inside": 0,
-            "near": 0,
-            "outside": 11,
+            "near": 1,
+            "outside": 10,
             "cases": 10,
             "zones": 40,
-            "zonesPublic": 0,
-            "zonesRef": 40,
+            "zonesPublic": 3,
+            "zonesRef": 37,
             "zonesCross": 0
           },
           "gogang": {
