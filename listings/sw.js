@@ -1,10 +1,12 @@
 /* 더조은 매물장 공유판 — PWA 서비스워커 (정적 셸만 캐시. Supabase 통신은 캐시하지 않음) */
-const CACHE = 'thejoeun-listings-v3';
+const CACHE = 'thejoeun-listings-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './vendor/supabase.js',
+  './vendor/leaflet/leaflet.js',
+  './vendor/leaflet/leaflet.css',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',

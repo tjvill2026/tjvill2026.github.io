@@ -266,6 +266,36 @@ comment on table public.customers is '향후 고객관리판 통합 대비 고�
 create index if not exists idx_customers_phone on public.customers (phone);
 create index if not exists idx_customers_kind on public.customers (kind);
 
+-- 3-1. 고객관리판(미니앱 3종) 이관용 추가 열 (2026-12-28 · 추가만 함 — 기존 열·데이터 무변경)
+alter table public.customers
+  add column if not exists owner text not null default '',
+  add column if not exists crm_kind text not null default '',
+  add column if not exists gender text not null default '',
+  add column if not exists age_group text not null default '',
+  add column if not exists deal_type text not null default '',
+  add column if not exists property_types jsonb not null default '[]'::jsonb,
+  add column if not exists property_type_etc text not null default '',
+  add column if not exists budget text not null default '',
+  add column if not exists rooms text not null default '',
+  add column if not exists move_in text not null default '',
+  add column if not exists etc text not null default '',
+  add column if not exists next_contact text not null default '',
+  add column if not exists next_contact_time text not null default '',
+  add column if not exists call_status text not null default '',
+  add column if not exists call_checked_at text not null default '',
+  add column if not exists memos jsonb not null default '[]'::jsonb,
+  add column if not exists meetings jsonb not null default '[]'::jsonb,
+  add column if not exists contract jsonb,
+  add column if not exists is_new boolean not null default false,
+  add column if not exists source_app text not null default '',
+  add column if not exists legacy_id text not null default '';
+create unique index if not exists idx_customers_source_legacy on public.customers (source_app, legacy_id) where legacy_id <> '';
+create index if not exists idx_customers_owner on public.customers (owner);
+comment on column public.customers.owner is '담당자(대표·직원)';
+comment on column public.customers.crm_kind is '고객 구분(매수·전세·월세·임대·매도) — kind 는 real_estate 고정';
+comment on column public.customers.stage is '진행 상태(신규·상담중·집보여줌·계약진행·보류·계약완료)';
+comment on column public.customers.source_app is '원본 미니앱(thejoeun_board/crm_cho_jungwoo/crm_lee_taewon/web) — 중복 방지 키';
+
 drop trigger if exists trg_customers_updated_at on public.customers;
 create trigger trg_customers_updated_at
   before update on public.customers
