@@ -653,11 +653,7 @@
 
   /* ---------- 클립보드 도우미 (#clipboard=<encoded text>) ----------
      주소 조각(#)은 서버로 전송되지 않습니다. 이 기기의 브라우저에서만 텍스트를 열어 복사하는 유틸리티. */
-  (function clipHelper() {
-    var m = /^#clipboard=(.*)$/.exec(location.hash || "");
-    if (!m) return false;
-    var text = "";
-    try { text = decodeURIComponent(m[1]); } catch (e) { return false; }
+  function showClipboardHelper(text) {
     var wrap = document.createElement("div");
     wrap.className = "modal-mask";
     wrap.style.zIndex = "120";
@@ -688,10 +684,36 @@
         }
       } catch (e) { report(false); }
     });
-    return true;
+  }
+
+  (function clipHelper() {
+    var h = location.hash || "";
+    var m = /^#clipboard=(.*)$/.exec(h);
+    if (m) {
+      var text = "";
+      try { text = decodeURIComponent(m[1]); } catch (e) { return; }
+      showClipboardHelper(text);
+      return;
+    }
+    var mz = /^#clipboardz=(.*)$/.exec(h);
+    if (mz) {
+      try {
+        var b64 = mz[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (typeof DecompressionStream === "function") {
+          var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+          new Response(stream).text().then(function (t2) { showClipboardHelper(t2); });
+        } else {
+          showClipboardHelper(new TextDecoder().decode(bytes));
+        }
+      } catch (e) {}
+    }
   })();
 
-  if (/^#clipboard=/.test(location.hash || "")) {
+  if (/^#clipboardz?=/.test(location.hash || "")) {
     document.documentElement.setAttribute("data-clipboard-helper", "1");
     return;
   }
