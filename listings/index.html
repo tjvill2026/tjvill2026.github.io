@@ -156,6 +156,9 @@
   .chip.check.on{background:var(--orange);border-color:var(--orange);}
   .chip.done.on{background:var(--slate);border-color:var(--slate);}
   .chip.src-other{border-style:dashed;}
+  .chip.deleted{border-style:dashed;color:var(--muted);}
+  .chip.deleted.on{background:var(--slate);border-color:var(--slate);color:#fff;}
+  .chip.deleted.on b{color:rgba(255,255,255,.85);}
   .resetbtn{min-height:36px;padding:0 11px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;margin-left:auto;white-space:nowrap;}
   .listhead{display:flex;align-items:center;justify-content:space-between;margin:12px 2px 6px;font-size:12.5px;color:var(--muted);}
   .listhead b{color:var(--ink);}
@@ -418,6 +421,7 @@
           </div>
           <span class="fsep" aria-hidden="true"></span>
           <button class="chip check" type="button" id="chipCheck" aria-pressed="false">확인 필요 <b id="cCheckN">0</b></button>
+          <button class="chip deleted" type="button" id="chipDeleted" aria-pressed="false" title="삭제 숨김 보관함 — 기본 숫자 합계에서 제외">🗑️ 삭제됨 <b id="cDeletedN">0</b></button>
           <button class="resetbtn" type="button" id="btnReset">초기화</button>
         </div>
       </div>
@@ -733,7 +737,7 @@
     me: null,
     listings: [],
     staff: [],
-    filter: { status: "active", agent: "전체", source: "all", checkOnly: false, q: "" },
+    filter: { status: "active", agent: "전체", source: "all", checkOnly: false, deletedOnly: false, q: "" },
     open: {},
     signed: {},
     tab: "board",
@@ -1014,13 +1018,21 @@
 
   /* ---------- 필터 / 렌더 ---------- */
   function isDeleted(l) { return l.status === "deleted"; }
+  function liveListings() { return state.listings.filter(function (l) { return l.status !== "deleted"; }); }
+  function deletedListings() { return state.listings.filter(function (l) { return l.status === "deleted"; }); }
 
   function filteredList() {
     var f = state.filter;
     var tokens = s(f.q).toLowerCase().split(/\s+/).filter(Boolean);
     return state.listings.filter(function (l) {
-      if (f.status === "active" && l.status !== "active") return false;
-      if (f.status === "done" && l.status !== "done") return false;
+      if (f.deletedOnly) {
+        // 삭제 숨김 보관함: deleted 건만 별도 조회 (기본 합계와 분리)
+        if (l.status !== "deleted") return false;
+      } else {
+        if (l.status === "deleted") return false;
+        if (f.status === "active" && l.status !== "active") return false;
+        if (f.status === "done" && l.status !== "done") return false;
+      }
       if (f.agent !== "전체" && agentKey(l.agent) !== f.agent) return false;
       if (f.source === "own" && s(l.co_agency)) return false;
       if (f.source === "other" && !s(l.co_agency)) return false;
@@ -1038,18 +1050,17 @@
   }
 
   function renderChipsAndCounts() {
-    var all = state.listings;
-    var base = all.filter(function (l) { return l.status !== "deleted"; });
+    var base = liveListings();
+    var del = deletedListings();
     var nActive = 0, nDone = 0, nCheck = 0, nAd = 0, nOwn = 0, nOther = 0;
     var agentCount = {}, agentOrder = [];
-    all.forEach(function (l) {
+    // 모든 숫자 합계는 삭제 숨김(deleted) 제외 — active + done 기준
+    base.forEach(function (l) {
       if (l.status === "active") nActive++;
       if (l.status === "done") nDone++;
-      if (l.status !== "deleted") {
-        if (l.needs_check) nCheck++;
-        if (l.ad_consent) nAd++;
-        if (s(l.co_agency)) nOther++; else nOwn++;
-      }
+      if (l.needs_check) nCheck++;
+      if (l.ad_consent) nAd++;
+      if (s(l.co_agency)) nOther++; else nOwn++;
       var k = agentKey(l.agent);
       if (!(k in agentCount)) { agentCount[k] = 0; agentOrder.push(k); }
       agentCount[k]++;
@@ -1062,15 +1073,22 @@
 
     $("cActiveN").textContent = nActive;
     $("cDoneN").textContent = nDone;
-    $("cAllN").textContent = all.length;
+    $("cAllN").textContent = base.length;
     $("cSrcAllN").textContent = nOwn + nOther;
     $("cSrcOwnN").textContent = nOwn;
     $("cSrcOtherN").textContent = nOther;
     $("cCheckN").textContent = nCheck;
 
-    // 담당자 칩
+    // 삭제 숨김 보관함: 합계와 섞지 않고 별도 칩으로만 표시
+    $("cDeletedN").textContent = del.length;
+    var cd = $("chipDeleted");
+    cd.hidden = del.length === 0 && !state.filter.deletedOnly;
+    cd.classList.toggle("on", !!state.filter.deletedOnly);
+    cd.setAttribute("aria-pressed", state.filter.deletedOnly ? "true" : "false");
+
+    // 담당자 칩 (삭제 숨김 제외 기준)
     var ac = $("agentChips");
-    var html = '<button class="chip' + (state.filter.agent === "전체" ? " on" : "") + '" type="button" data-agent="전체" aria-pressed="' + (state.filter.agent === "전체") + '">전체 <b>' + all.length + "</b></button>";
+    var html = '<button class="chip' + (state.filter.agent === "전체" ? " on" : "") + '" type="button" data-agent="전체" aria-pressed="' + (state.filter.agent === "전체") + '">전체 <b>' + base.length + "</b></button>";
     agentOrder.forEach(function (k) {
       html += '<button class="chip' + (state.filter.agent === k ? " on" : "") + '" type="button" data-agent="' + esc(k) + '" aria-pressed="' + (state.filter.agent === k) + '">' + esc(k) + " <b>" + agentCount[k] + "</b></button>";
     });
@@ -1079,7 +1097,7 @@
     // 상태/접수 칩 활성 표시
     document.querySelectorAll("[data-status]").forEach(function (b) {
       if (b.classList.contains("chip") && b.getAttribute("data-status")) {
-        var on = b.getAttribute("data-status") === state.filter.status;
+        var on = !state.filter.deletedOnly && b.getAttribute("data-status") === state.filter.status;
         b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
       }
     });
@@ -1098,8 +1116,8 @@
     var list = $("list");
     list.innerHTML = rows.map(cardHTML).join("");
     $("emptyMsg").hidden = rows.length > 0;
-    $("listCount").innerHTML = "<b>" + rows.length + "건</b> 표시 중";
-    $("listSortNote").textContent = state.loadedOnce ? ("최신 " + state.listings.length + "건 기준") : "";
+    $("listCount").innerHTML = (state.filter.deletedOnly ? "🗑️ 삭제됨 " : "") + "<b>" + rows.length + "건</b> 표시 중";
+    $("listSortNote").textContent = state.loadedOnce ? ("최신 " + liveListings().length + "건 기준") : "";
     hydratePhotos();
   }
 
@@ -1260,7 +1278,14 @@
     var t = ev.target;
     var chip;
     if ((chip = t.closest("[data-status].chip"))) {
-      state.filter.status = chip.getAttribute("data-status"); render(); return;
+      state.filter.status = chip.getAttribute("data-status");
+      state.filter.deletedOnly = false;
+      render(); return;
+    }
+    if (t.closest("#chipDeleted")) {
+      // 삭제 숨김 보관함 토글 (기본 합계와 분리된 별도 조회)
+      state.filter.deletedOnly = !state.filter.deletedOnly;
+      render(); return;
     }
     if ((chip = t.closest("[data-agent]"))) {
       state.filter.agent = chip.getAttribute("data-agent"); render(); return;
@@ -1272,7 +1297,7 @@
       state.filter.checkOnly = !state.filter.checkOnly; render(); return;
     }
     if (t.closest("#btnReset")) {
-      state.filter = { status: "active", agent: "전체", source: "all", checkOnly: false, q: "" };
+      state.filter = { status: "active", agent: "전체", source: "all", checkOnly: false, deletedOnly: false, q: "" };
       $("searchInput").value = ""; $("searchClear").hidden = true;
       render(); return;
     }
@@ -1320,8 +1345,12 @@
       var patch = { status: to };
       if (to === "done") patch.deal_done_at = new Date().toISOString();
       if (to === "active") patch.deal_done_at = null;
-      var msg = to === "done" ? "거래완료로 전환했어요. ‘거래완료’ 칩에서 볼 수 있어요." : (to === "deleted" ? "삭제 숨김했어요 — ‘전체’ 칩에서 복구할 수 있어요." : "진행중으로 복구했어요.");
-      setListingPatch(sid, patch, msg).then(render);
+      var fromDeletedView = state.filter.deletedOnly && to === "active";
+      var msg = to === "done" ? "거래완료로 전환했어요. ‘거래완료’ 칩에서 볼 수 있어요." : (to === "deleted" ? "삭제 숨김했어요 — ‘🗑️ 삭제됨’ 칩에서 복구할 수 있어요." : (fromDeletedView ? "진행중으로 복구했어요 — ‘진행중’ 목록으로 돌아갑니다." : "진행중으로 복구했어요."));
+      setListingPatch(sid, patch, msg).then(function () {
+        if (fromDeletedView) { state.filter.deletedOnly = false; state.filter.status = "active"; }
+        render();
+      });
       return;
     }
 
