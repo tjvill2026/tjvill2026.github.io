@@ -2104,21 +2104,23 @@
 
   /* ---------- 🖼️ 사진 올리기 · ✎ 직접 입력 — 사진 등록 대기(⏳) 카드 · 보조 버튼 ---------- */
   .wk-quickfile{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;}
-  .wk-addrow{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px;margin-bottom:11px;}
-  .wk-addrow .addbtn{margin-bottom:0;flex:1 1 150px;min-width:0;min-height:52px;font-size:15px;gap:7px;background:var(--emerald);border-color:var(--emerald);color:#fff;}
-  .wk-addrow .addbtn .cam{font-size:18px;line-height:1;}
+  .wk-addrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:6px;margin-bottom:11px;}
+  .wk-addrow .addbtn{margin-bottom:0;min-width:0;min-height:46px;padding:0 6px;font-size:14px;gap:5px;white-space:nowrap;background:var(--emerald);border-color:var(--emerald);color:#fff;}
+  .wk-addrow .addbtn .cam{font-size:17px;line-height:1;}
   .wk-addrow .addbtn:active{background:#0b5b47;color:#fff;transform:scale(.99);}
   @media (prefers-color-scheme: dark){ .wk-addrow .addbtn{color:#0d1a16;} }
   .wk-manualbtn{
-    flex:0 0 auto;appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
-    min-height:52px;padding:0 11px;border-radius:11px;border:1px dashed var(--line);
-    background:var(--panel);color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-width:0;min-height:46px;padding:0 6px;border-radius:11px;border:1px dashed var(--line);
+    background:var(--panel);color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap;
   }
   .wk-manualbtn:active{transform:scale(.98);background:var(--panel-2);color:var(--ink);}
-  /* 좁은 폰 폭: 윗줄에 🖼️ 사진 올리기를 전체 폭으로, 아랫줄에 ✎ 직접 입력을 보조로 (터치 타깃 44px 이상) */
+  /* 좁은 폰 폭에서도 사진·촬영·직접 입력 3버튼을 한 줄 3등분으로 유지(터치 타깃 44px 이상) */
   @media (max-width:480px){
-    .wk-addrow .addbtn{flex:1 1 100%;}
-    .wk-addrow .wk-manualbtn{flex:1 1 100%;min-height:44px;justify-content:center;}
+    .wk-addrow{gap:5px;}
+    .wk-addrow .addbtn{min-height:44px;padding:0 4px;font-size:13px;gap:4px;}
+    .wk-addrow .addbtn .cam{font-size:16px;}
+    .wk-addrow .wk-manualbtn{min-height:44px;padding:0 4px;font-size:13px;}
   }
   .wk-quickhint{margin:-5px 2px 11px;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all;}
   .wk-quickhint b{color:var(--ink);font-weight:700;}
@@ -2958,9 +2960,9 @@
         </div>
 
         <div class="wk-addrow">
-          <button type="button" class="addbtn" id="openWkForm" aria-label="사진 올리기 — 매물 접수 카드 사진 선택"><span class="cam" aria-hidden="true">🖼️</span> 사진 올리기</button>
-          <button type="button" class="addbtn" id="webCamBtn" aria-label="바로 촬영 — 카메라로 매물 접수 카드 사진 찍기"><span class="cam" aria-hidden="true">📸</span> 바로 촬영</button>
-          <button type="button" class="wk-manualbtn" id="openWkFormManual" aria-expanded="false" aria-controls="wkFormPanel" data-wkmanual="1">✎ 직접 입력</button>
+          <button type="button" class="addbtn" id="openWkForm" aria-label="사진 올리기 — 매물 접수 카드 사진 선택" title="사진 올리기"><span class="cam" aria-hidden="true">🖼️</span> 사진</button>
+          <button type="button" class="addbtn" id="webCamBtn" aria-label="바로 촬영 — 카메라로 매물 접수 카드 사진 찍기" title="바로 촬영"><span class="cam" aria-hidden="true">📸</span> 바로</button>
+          <button type="button" class="wk-manualbtn" id="openWkFormManual" aria-label="직접 입력" aria-expanded="false" aria-controls="wkFormPanel" data-wkmanual="1" title="직접 입력">✎ 직접</button>
         </div>
         <input type="file" id="wkPhotoQuick" class="wk-quickfile" accept="image/*" tabindex="-1" aria-label="매물 접수 카드 사진 선택">
         <input type="file" id="webCamInput" class="wk-quickfile" accept="image/*" capture="environment" tabindex="-1" aria-label="카메라로 매물 접수 카드 사진 바로 촬영">
