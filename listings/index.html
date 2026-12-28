@@ -117,6 +117,9 @@
   .actbtn.cam{background:var(--emerald);border-color:var(--emerald);color:#fff;}
   .actbtn.ghost{background:transparent;}
   .actbtn.warn{color:var(--rose);}
+  .actbtn:disabled{opacity:.55;}
+  .autohint{flex:1 1 100%;margin:0;font-size:11px;line-height:1.45;letter-spacing:-.02em;color:var(--muted);font-weight:600;}
+  .autohint b{color:var(--ink);}
 
   /* ---------- 탭 ---------- */
   .tabs{max-width:1120px;margin:10px auto 0;padding:0 16px;display:flex;gap:8px;}
@@ -169,6 +172,8 @@
   .wcard.is-deal-done{opacity:.92;}
   .wcard.is-deleted{opacity:.72;border-style:dashed;background:var(--panel-2);}
   .wcard.is-open{border-color:var(--emerald);}
+  .wcard.is-pending{border-color:rgba(194,98,10,.55);}
+  .wcard.is-pending.is-open{border-color:var(--orange);}
   .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;}
   .serial{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;padding-top:2px;}
   .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;}
@@ -177,6 +182,7 @@
   .badge.done{color:var(--slate);background:var(--slate-soft);}
   .badge.del{color:var(--muted);background:var(--panel-2);border-color:var(--line);}
   .badge.check{color:var(--orange);background:var(--orange-soft);border-color:rgba(179,78,8,.25);}
+  .badge.pending{color:#fff;background:#c2620a;border-color:#a85305;}
   .badge.vacant{color:#fff;background:#c0392b;}
   .badge.co{color:#5b3fa8;background:#efe9fb;border-color:rgba(91,63,168,.25);}
   .badge.new{color:var(--teal);background:var(--teal-soft);}
@@ -248,6 +254,14 @@
   .cardshot{margin-bottom:6px;}
   .cardshot .thumb{width:100%;height:auto;max-width:260px;aspect-ratio:4/3;}
   .cardshot .cap{font-size:11px;color:var(--muted);margin-bottom:3px;}
+  .pendthumb{position:relative;display:block;width:100%;max-width:280px;aspect-ratio:4/3;margin:8px 0 0;padding:0;border-radius:11px;overflow:hidden;border:1px solid rgba(194,98,10,.4);background:var(--panel-2);}
+  .pendthumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .pendthumb .pendzoom{position:absolute;right:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:rgba(18,26,22,.72);color:#fff;font-size:11px;font-weight:700;}
+  .pendnote{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:600;}
+  .pendnote b{color:var(--orange);}
+  .pendbox{margin:0 0 9px;padding:9px 11px;border:1px solid rgba(194,98,10,.35);border-radius:10px;background:var(--orange-soft);font-size:12.5px;line-height:1.55;}
+  .pendbox b{display:block;color:var(--orange);margin-bottom:2px;}
+  .pendbox p{margin:0;}
 
   .cardfoot{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
   .cardfoot button{border:1px solid var(--line);border-radius:9px;min-height:38px;padding:0 11px;background:var(--panel);font-size:12px;font-weight:800;}
@@ -369,7 +383,8 @@
         <button id="btnLogout" class="actbtn ghost warn" type="button">로그아웃</button>
       </div>
       <input id="camInput" type="file" accept="image/*" capture="environment" hidden aria-label="카메라로 매물 접수 사진 바로 촬영">
-      <input id="pickInput" type="file" accept="image/*" multiple hidden aria-label="앨범에서 매물 접수 사진 선택">
+      <input id="pickInput" type="file" accept="image/*" hidden aria-label="갤러리(사진 앱)에서 매물 접수 사진 한 장 선택">
+      <p class="autohint" id="photoAutoHint">📸🖼️ 사진만 올리면 바로 <b>판독 대기 접수</b> · 갤러리 안 뜨면 <b>크롬</b>으로</p>
     </div>
   </div>
 
@@ -599,7 +614,7 @@
                 <input id="f_card_pick" type="file" accept="image/*" capture="environment" hidden>
               </label>
               <label class="minibtn" style="display:inline-flex;align-items:center;cursor:pointer;">🖼️ 사진 선택
-                <input id="f_photo_pick" type="file" accept="image/*" multiple hidden>
+                <input id="f_photo_pick" type="file" accept="image/*" hidden aria-label="갤러리에서 추가 사진 한 장 선택">
               </label>
               <span id="f_photo_names" style="font-size:12px;color:var(--muted);"></span>
             </div>
@@ -627,6 +642,7 @@
       <ul>
         <li>주소창 오른쪽 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>) → <b>추가</b></li>
         <li>설치하면 아이콘이 생기고, 일반 앱처럼 전체 화면으로 열려요.</li>
+        <li>🖼️ 사진 선택을 눌렀는데 갤러리 대신 <b>카메라 / 내 파일 / 파일</b>이 뜨면, 삼성인터넷 대신 <b>크롬</b>에서 열거나 <b>홈 화면에 추가</b>한 아이콘으로 열어 주세요.</li>
       </ul>
       <h3>iPhone · 사파리</h3>
       <ul>
@@ -910,23 +926,32 @@
     }).catch(function () { return ""; });
   }
 
+  /* 📸 사진만 찍거나 골라 자동 접수된 '판독 대기' 매물인지 (legacy.pendingPhoto === true · 진행중일 때만) */
+  function isPendingPhoto(l) { return !!(l && l.legacy && l.legacy.pendingPhoto === true && (l.status || "active") === "active"); }
+
   function cardHTML(l) {
     var id = l.id;
     var open = !!state.open[id];
     var st = l.status || "active";
     var isDone = st === "done", isDel = st === "deleted";
+    var isPending = isPendingPhoto(l);
     var addr = addrText(l), price = priceText(l), sub = subText(l);
     var nameText = s(l.name) || "미기재";
     var serialBits = [];
+    if (isPending) serialBits.push("사진 접수 " + stamp((l.legacy && l.legacy.uploadedAt) || l.created_at));
     if (s(l.written_date)) serialBits.push("작성 " + dateDot(l.written_date));
     if (s(l.agent)) serialBits.push(s(l.agent));
     var serial = serialBits.length ? serialBits.join(" · ") : "등록 매물";
+    var pendPhoto = isPending && s(l.card_photo)
+      ? '<button type="button" class="pendthumb" data-photo-view="' + esc(l.card_photo) + '" aria-label="판독 대기 접수카드 사진 크게 보기"><img data-photo-path="' + esc(l.card_photo) + '" alt="판독 대기 접수카드 사진"><span class="pendzoom">🔍 눌러서 크게 보기</span></button>'
+      : "";
 
     var badges = [];
     if (isDone) badges.push('<span class="badge done">거래완료</span>');
     else if (isDel) badges.push('<span class="badge del">🗑️ 삭제 숨김</span>');
     else badges.push('<span class="badge active">진행중</span>');
-    if (l.needs_check) badges.push('<span class="badge check">⚠ 확인 필요</span>');
+    if (isPending) badges.push('<span class="badge pending">📸 판독 대기</span>');
+    if (l.needs_check && !isPending) badges.push('<span class="badge check">⚠ 확인 필요</span>');
     if (s(l.current_status).indexOf("공실") >= 0) badges.push('<span class="badge vacant">공실</span>');
     if (s(l.co_agency)) badges.push('<span class="badge co">🤝 타사 · ' + esc(l.co_agency) + '</span>');
     if (l.is_new_build) badges.push('<span class="badge new">신축첫입주</span>');
@@ -989,29 +1014,44 @@
         dealBtns = '<button type="button" class="dealbtn restore" data-status-set="' + esc(id) + '" data-status-to="active">↩️ 복구 (진행중으로)</button>';
       }
 
-      body = '<div class="cardbody" id="wkBody_' + esc(id) + '">' +
-        factsHTML(l) +
-        (s(l.memo) ? '<div class="memobox"><b>여백 손글씨 메모</b>' + esc(l.memo) + "</div>" : "") +
-        officeHTML + checkHTML +
-        '<div class="photobox">' +
+      var photoBoxHTML = '<div class="photobox">' +
           '<div class="photohead"><b>📸 사진 갤러리</b>' +
             '<button type="button" class="minibtn" data-photo-add="' + esc(id) + '">📷 사진 추가</button>' +
           "</div>" + photoThumbs +
-          '<input type="file" accept="image/*" multiple hidden data-photo-file="' + esc(id) + '" aria-label="현장사진 추가">' +
-        "</div>" +
-        '<div class="dealrow">' + dealBtns + "</div>" +
-        '<div class="cardfoot"><button type="button" class="editbtn" data-edit="' + esc(id) + '">✎ 매물 수정</button>' +
-          '<span style="font-size:11px;color:var(--muted);align-self:center;">수정 ' + esc(stamp(l.updated_at || l.created_at)) + "</span></div>" +
+          '<input type="file" accept="image/*" hidden data-photo-file="' + esc(id) + '" aria-label="현장사진 추가">' +
         "</div>";
+
+      if (isPending) {
+        // 📸 사진 자동 접수(판독 대기) 카드: 빈 19칸 대신 판독 안내 + 사진·메모·상태 버튼
+        body = '<div class="cardbody" id="wkBody_' + esc(id) + '">' +
+          '<div class="pendbox"><b>📸 사진 자동 접수 — 봄 판독 대기 중</b><p>아직 판독 전이에요. 봄이에게 “새 매물 판독해 줘”라고 말하면 19칸 접수카드가 자동으로 채워져요.</p></div>' +
+          (s(l.memo) ? '<div class="memobox"><b>여백 손글씨 메모</b>' + esc(l.memo) + "</div>" : "") +
+          officeHTML + photoBoxHTML +
+          '<div class="dealrow">' + dealBtns + "</div>" +
+          '<div class="cardfoot"><button type="button" class="editbtn" data-edit="' + esc(id) + '">✎ 매물 수정</button>' +
+            '<span style="font-size:11px;color:var(--muted);align-self:center;">접수 ' + esc(stamp(l.created_at || (l.legacy && l.legacy.uploadedAt))) + "</span></div>" +
+          "</div>";
+      } else {
+        body = '<div class="cardbody" id="wkBody_' + esc(id) + '">' +
+          factsHTML(l) +
+          (s(l.memo) ? '<div class="memobox"><b>여백 손글씨 메모</b>' + esc(l.memo) + "</div>" : "") +
+          officeHTML + checkHTML + photoBoxHTML +
+          '<div class="dealrow">' + dealBtns + "</div>" +
+          '<div class="cardfoot"><button type="button" class="editbtn" data-edit="' + esc(id) + '">✎ 매물 수정</button>' +
+            '<span style="font-size:11px;color:var(--muted);align-self:center;">수정 ' + esc(stamp(l.updated_at || l.created_at)) + "</span></div>" +
+          "</div>";
+      }
     }
 
-    return '<article class="wcard' + (open ? " is-open" : "") + (isDone ? " is-deal-done" : "") + (isDel ? " is-deleted" : "") + '" data-wid="' + esc(id) + '" data-status="' + esc(st) + '">' +
+    return '<article class="wcard' + (open ? " is-open" : "") + (isDone ? " is-deal-done" : "") + (isDel ? " is-deleted" : "") + (isPending ? " is-pending" : "") + '" data-wid="' + esc(id) + '" data-status="' + esc(st) + '">' +
       '<div class="card-top"><span class="serial">' + esc(serial) + '</span><span class="badges">' + badges.join("") + "</span></div>" +
       '<h3 class="ctitle">' + esc(nameText) + (s(l.owner_relation) ? '<span class="wk-rel">' + esc(l.owner_relation) + "</span>" : "") + "</h3>" +
+      pendPhoto +
+      (isPending ? '<p class="pendnote">📸 사진만 접수된 상태예요 — 봄이에게 <b>“새 매물 판독해 줘”</b>라고 말하면 19칸이 자동으로 채워져요.</p>' : "") +
       (addr ? '<p class="wk-addr">' + esc(addr) + "</p>" : "") +
       (sub ? '<p class="csub">' + esc(sub) + "</p>" : "") +
-      (price ? '<div class="price"><small>희망 금액</small>' + esc(price) + "</div>" : '<div class="price is-none">희망 금액 미기재 · 거래 유형 미체크</div>') +
-      '<div class="quickrow">' + telHTML + navHTML +
+      (isPending ? "" : (price ? '<div class="price"><small>희망 금액</small>' + esc(price) + "</div>" : '<div class="price is-none">희망 금액 미기재 · 거래 유형 미체크</div>')) +
+      '<div class="quickrow">' + (isPending ? "" : (telHTML + navHTML)) +
         '<button type="button" class="qbtn toggle" data-expand="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="wkBody_' + esc(id) + '">' + (open ? '상세 접기 <span aria-hidden="true">▲</span>' : '상세 보기 <span aria-hidden="true">▾</span>') + "</button>" +
       "</div>" + body + "</article>";
   }
@@ -1678,12 +1718,86 @@
   $("btnCam").addEventListener("click", function () { $("camInput").click(); });
   $("btnPick").addEventListener("click", function () { $("pickInput").click(); });
 
+  /* ---------- 📸 사진 즉시 자동 등록 (판독 대기) ----------
+     📸 바로 촬영 · 🖼️ 사진 선택 → 빈 19칸 폼을 열지 않고, 사진을 listing-photos에 올린 뒤
+     public.listings 에 '판독 대기'(legacy.pendingPhoto=true) 매물로 바로 저장한다. */
+  var photoBusy = false;
+
+  function isImageFile(f) {
+    if (!f) return false;
+    if (/^image\//.test(f.type || "")) return true;
+    return !f.type && /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || "");
+  }
+
+  function resetFilterToNewest() {
+    state.filter = { status: "active", agent: "전체", source: "all", checkOnly: false, deletedOnly: false, q: "" };
+    var si = $("searchInput"); if (si) si.value = "";
+    var sc = $("searchClear"); if (sc) sc.hidden = true;
+  }
+
   function startPhotoNew(files) {
-    if (!files || !files.length) return;
-    openForm(null);
-    state.formCardFile = files[0];
-    state.formFiles = files.slice(1);
-    renderFormPhotoNote();
+    var list = Array.prototype.slice.call(files || []).filter(isImageFile);
+    if (!list.length) { toast("사진(이미지) 파일만 올릴 수 있어요.", 3000); return Promise.resolve(); }
+    if (photoBusy) { toast("사진을 올리는 중이에요… 잠시만 기다려 주세요.", 2400); return Promise.resolve(); }
+    if (!state.me) { toast("로그인 후 사진을 올릴 수 있어요.", 3000); return Promise.resolve(); }
+
+    photoBusy = true;
+    $("btnCam").disabled = true; $("btnPick").disabled = true;
+    toast("사진 올리는 중...", 60000);
+
+    var newId = genId();
+    var uploadedAt = new Date().toISOString();
+    var cardPath = "";
+    var extraPhotos = [];
+
+    function release() {
+      photoBusy = false;
+      $("btnCam").disabled = false; $("btnPick").disabled = false;
+    }
+
+    return uploadPhoto(newId, list[0], "card").then(function (item) {
+      cardPath = item.path;
+      var rest = list.slice(1);
+      var chain = Promise.resolve();
+      rest.forEach(function (f) {
+        chain = chain.then(function () {
+          return uploadPhoto(newId, f, "site").then(function (it) { extraPhotos.push(it); });
+        });
+      });
+      return chain;
+    }).then(function () {
+      var meName = state.me ? s(state.me.name || state.me.email) : "";
+      var payload = {
+        id: newId,
+        status: "active",
+        name: "(판독 대기 중)",
+        memo: "사진 자동 등록 · 봄 판독 대기",
+        agent: meName,
+        card_photo: cardPath,
+        photos: extraPhotos,
+        needs_check: true,
+        legacy: { pendingPhoto: true, uploadedAt: uploadedAt }
+      };
+      return sb.from("listings").insert(payload).then(function (r) {
+        if (r.error) throw r.error;
+        var row = Object.assign({}, payload, { created_at: uploadedAt, updated_at: uploadedAt });
+        state.listings = [row].concat(state.listings.filter(function (x) { return x.id !== newId; }));
+        resetFilterToNewest();
+        if (state.tab !== "board") setTab("board");
+        render();
+        toast('사진 올라갔어요! 봄이에게 "새 매물 판독해 줘"라고 말하면 19칸 자동으로 채워 드려요.', 5600);
+        try {
+          var el = document.querySelector('.wcard[data-wid="' + newId + '"]');
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (e) {}
+        // 그사이 도착한 이전 목록 응답에 덮이지 않도록 저장 후 서버 목록으로 한 번 더 맞춘다
+        loadListings();
+      });
+    }).catch(function (err) {
+      if (cardPath) { try { Promise.resolve(sb.storage.from(BUCKET).remove([cardPath])).catch(function () {}); } catch (e) {} }
+      var m = err && err.message ? err.message : String(err || "");
+      toast("사진을 올리지 못했어요: " + m, 4200);
+    }).then(release, release);
   }
   $("camInput").addEventListener("change", function () {
     var f = this.files && this.files[0];
