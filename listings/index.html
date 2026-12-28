@@ -898,6 +898,39 @@
     margin:9px 0 0;font-size:11.5px;color:var(--muted);
   }
   .cnext b{font-family:var(--font-num);font-size:14px;font-weight:600;letter-spacing:.03em;color:var(--ink);}
+  /* 📂 고객 카드 기본 접힘 — 예산·조건 요약 아래 '상세 보기 ▾' 토글과 접히는 상세 본문 (공유 매물장과 동일 스타일) */
+  .ccard .csum{
+    margin:6px 0 0;padding:5px 9px;border:1px solid rgba(14,107,83,.22);background:var(--emerald-soft);
+    border-radius:8px;font-size:12.5px;font-weight:700;color:var(--emerald);line-height:1.45;word-break:keep-all;
+  }
+  .ccard .csum-k{font-size:10.5px;font-weight:700;letter-spacing:.05em;opacity:.72;margin-right:3px;}
+  .ccard .csum b{font-weight:800;font-size:13.5px;}
+  .ccard .csum .csum-dot{font-style:normal;opacity:.55;margin:0 2px;}
+  .ccard .csum .csum-c{font-weight:700;}
+  .ccard .ctoggle{
+    appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;gap:5px;
+    width:100%;min-height:44px;margin:7px 0 0;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--emerald);
+    font-family:var(--font-read);font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s ease,border-color .12s ease;
+  }
+  .ccard .ctoggle:hover{border-color:rgba(14,107,83,.4);background:var(--emerald-soft);}
+  .ccard .ctoggle:active{transform:scale(.99);background:var(--emerald-soft);}
+  .ccard .ctoggle .ctg-caret{font-size:10px;line-height:1;color:var(--muted);}
+  .ccard.is-open .ctoggle{border-style:dashed;color:var(--muted);}
+  .ccard .cdetail[hidden]{display:none !important;}
+  /* 📞 접힘 화면 연락처 — 이름·유입 경로 아래 전화번호 링크 (탭하면 바로 전화) */
+  .ccard .cphone-line{display:flex;margin:6px 0 0;}
+  .ccard .cphone-link{
+    display:inline-flex;align-items:center;gap:5px;min-height:44px;max-width:100%;
+    padding:0 12px;border-radius:9px;border:1px solid var(--emerald);background:var(--emerald-soft);
+    color:var(--emerald);font-family:var(--font-num);font-size:14.5px;font-weight:700;
+    letter-spacing:.02em;line-height:1;text-decoration:none;font-variant-numeric:tabular-nums;
+    word-break:keep-all;-webkit-tap-highlight-color:transparent;transition:transform .1s ease,background .12s ease;
+  }
+  .ccard .cphone-link:active{transform:scale(.97);}
+  .ccard .cphone-link .cphone-ico{font-size:13px;line-height:1;flex:0 0 auto;}
+  .ccard .cphone-link .cphone-num{white-space:nowrap;}
   .cmatchrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
   .cmatch{
     display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:5px;
@@ -1030,6 +1063,109 @@
   .cnextmsg{margin:0;font-size:11.5px;line-height:1.4;color:var(--rose);}
   .cnextmsg:empty{display:none;}
   .cactbox .cmemoadd{margin-top:0;}
+
+  /* ---------- 🤝 미팅 · 📝 계약 (고객 CRM 공통 · 2026-12-25) ---------- */
+  .cflagrow{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 0;}
+  .cflagrow .cbadge{font-size:11.5px;padding:3px 8px;}
+  .cbadge.cb-meet{color:#1d4ed8;background:#e4ecff;border-color:rgba(29,78,216,.3);}
+  .cbadge.cb-signed{color:#fff;background:#5b21b6;border-color:#5b21b6;}
+  .cchip.cq-meet{border-color:rgba(29,78,216,.3);color:#1d4ed8;background:#e4ecff;}
+  .cchip.cq-meet b{color:#1d4ed8;}
+  .cchip.cq-meet.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;}
+  .cchip.cq-meet.on b{color:#fff;}
+  .cchip.cq-signed{border-color:rgba(91,33,182,.3);color:#5b21b6;background:#f1e9fe;}
+  .cchip.cq-signed b{color:#5b21b6;}
+  .cchip.cq-signed.on{background:#5b21b6;border-color:#5b21b6;color:#fff;}
+  .cchip.cq-signed.on b{color:#fff;}
+  .cdealacts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 0;}
+  .cactbtn{
+    appearance:none;cursor:pointer;min-height:46px;padding:0 10px;border-radius:10px;
+    font-family:var(--font-read);font-size:13px;font-weight:800;letter-spacing:.01em;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    white-space:nowrap;transition:.14s ease;
+  }
+  .cactbtn:active{transform:scale(.97);}
+  .cmeetbtn{border:1px solid rgba(29,78,216,.4);background:#e4ecff;color:#1d4ed8;}
+  .ccontractbtn{border:1px solid rgba(91,33,182,.4);background:#f1e9fe;color:#5b21b6;}
+  .ccontractbtn.is-signed{border-color:#5b21b6;background:#5b21b6;color:#fff;}
+  .cmeetbox,.ccontractbox,.ccform{
+    margin:9px 0 0;padding:9px 10px 10px;border-radius:10px;border:1px solid var(--line-soft);
+    background:var(--panel-2);display:grid;gap:7px;min-width:0;
+  }
+  .cmeetbox{border-color:rgba(29,78,216,.28);background:#f3f7ff;}
+  .ccontractbox{border-color:rgba(91,33,182,.28);background:#f8f3ff;}
+  .cmeetbox .cacttitle{margin:0;color:#1d4ed8;}
+  .ccontractbox .cacttitle,.ccform .cacttitle{margin:0;color:#5b21b6;}
+  .cmeetlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+  .cmeetrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;line-height:1.4;min-height:44px;}
+  .cmeetround{
+    flex:0 0 auto;font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;
+    background:#1d4ed8;color:#fff;letter-spacing:.02em;
+  }
+  .cmeetdate{flex:0 0 auto;font-family:var(--font-num);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .cmeetmemo{flex:1 1 80px;min-width:0;color:var(--ink);word-break:keep-all;white-space:pre-line;}
+  .cmeetnomemo{color:var(--muted);font-style:normal;opacity:.75;}
+  .cmeetib{
+    appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    border-radius:8px;min-width:44px;min-height:44px;padding:0 8px;font-size:13px;font-weight:700;flex:0 0 auto;
+  }
+  .cmeetib:active{transform:scale(.97);}
+  .cmeetib.cmeetdel{color:var(--muted);}
+  .cmeetib.is-confirm{background:var(--rose);border-color:var(--rose);color:#fff;font-size:11.5px;}
+  .cmeetform{display:grid;gap:6px;}
+  .cmeetform .cmeetround{justify-self:start;}
+  .cmeetdatein,.cmeetmemoin,.ccfield input{
+    width:100%;min-width:0;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);color:var(--ink);font-family:var(--font-read);font-size:13px;padding:0 9px;
+  }
+  .cmeetdatein:focus,.cmeetmemoin:focus,.ccfield input:focus{outline:none;border-color:#5b21b6;}
+  .cmeetacts,.ccformfoot{display:flex;gap:7px;justify-content:flex-end;}
+  .cmeetacts .btn-add,.cmeetacts .btn-ghost,.ccformfoot .btn-add,.ccformfoot .btn-ghost{min-height:44px;padding:0 13px;font-size:12.5px;}
+  .cmeeterr{margin:0;font-size:11.5px;color:var(--rose);}
+  .cmeeterr:empty{display:none;}
+  .ccontracthead{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .cceditbtn{
+    appearance:none;cursor:pointer;min-height:44px;padding:0 12px;border-radius:9px;
+    border:1px solid #5b21b6;background:var(--panel);color:#5b21b6;font-size:12px;font-weight:800;white-space:nowrap;
+  }
+  .cceditbtn:active{transform:scale(.97);}
+  .ccontractfacts{margin:0;display:grid;gap:4px;}
+  .ccontractfacts > div{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.5;}
+  .ccontractfacts dt{flex:0 0 86px;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.02em;}
+  .ccontractfacts dd{margin:0;flex:1;min-width:0;color:var(--ink);font-weight:600;word-break:keep-all;white-space:pre-line;}
+  .ccblank{color:var(--muted);opacity:.6;font-weight:400;}
+  .ccontractfoot{display:flex;justify-content:flex-end;}
+  .ccdelbtn{
+    appearance:none;cursor:pointer;min-height:44px;padding:0 12px;border-radius:9px;
+    border:1px dashed rgba(165,58,51,.45);background:transparent;color:var(--rose);font-size:11.5px;font-weight:700;
+  }
+  .ccdelbtn.is-confirm{background:var(--rose);border-style:solid;border-color:var(--rose);color:#fff;}
+  .ccgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .ccfield{display:grid;gap:4px;min-width:0;}
+  .ccfield.full{grid-column:1 / -1;}
+  .ccfield label{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--ink);}
+  @media (prefers-color-scheme: dark){
+    .cbadge.cb-meet{color:#a8c4ff;background:#182747;border-color:rgba(120,160,255,.4);}
+    .cbadge.cb-signed{color:#f5ecff;background:#4c1d95;border-color:#6d28d9;}
+    .cchip.cq-meet{color:#a8c4ff;background:#182747;border-color:rgba(120,160,255,.4);}
+    .cchip.cq-meet b{color:#a8c4ff;}
+    .cchip.cq-meet.on{background:#3b6fe0;border-color:#3b6fe0;color:#fff;}
+    .cchip.cq-meet.on b{color:#fff;}
+    .cchip.cq-signed{color:#d8c4ff;background:#2a1d4a;border-color:rgba(160,120,255,.4);}
+    .cchip.cq-signed b{color:#d8c4ff;}
+    .cchip.cq-signed.on{background:#6d28d9;border-color:#6d28d9;color:#fff;}
+    .cchip.cq-signed.on b{color:#fff;}
+    .cmeetbtn{border-color:rgba(120,160,255,.45);background:#182747;color:#a8c4ff;}
+    .ccontractbtn{border-color:rgba(160,120,255,.45);background:#2a1d4a;color:#d8c4ff;}
+    .ccontractbtn.is-signed{background:#6d28d9;border-color:#6d28d9;color:#fff;}
+    .cmeetbox{background:#141d33;border-color:rgba(120,160,255,.3);}
+    .ccontractbox{background:#1e1733;border-color:rgba(160,120,255,.3);}
+    .cmeetround{background:#3b6fe0;color:#fff;}
+    .cmeetbox .cacttitle{color:#a8c4ff;}
+    .ccontractbox .cacttitle,.ccform .cacttitle,.cceditbtn{color:#d8c4ff;}
+    .cceditbtn{border-color:#6d28d9;}
+    .ccdelbtn.is-confirm,.cmeetib.is-confirm{color:#2a0f0d;}
+  }
 
   /* ---------- 📚 교육자료 탭 (정비사업 자료 · 공통 모듈 · 모든 앱 동일) ---------- */
   .rd-root{min-width:0;}
@@ -2535,152 +2671,6 @@
   #webLogin .loginerr {margin:2px 0 0;padding:10px 12px;border-radius:10px;background:var(--rose-soft);color:var(--rose);font-size:13.5px;font-weight:700;line-height:1.45;}
   #webLogin .linkbtn {margin-top:10px;border:0;background:none;color:var(--emerald);font-size:13px;font-weight:700;text-decoration:underline;padding:8px;}
   #webLogin .loginfoot {margin:10px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);}
-#webCustomersView .cbar {border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);padding:10px 11px 11px;}
-  #webCustomersView .searchwrap {position:relative;margin-bottom:9px;}
-  #webCustomersView .searchwrap input {width:100%;min-height:44px;padding:0 40px 0 38px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2);font-size:14px;}
-  #webCustomersView .searchwrap input:focus {outline:none;border-color:var(--emerald);background:var(--panel);}
-  #webCustomersView .searchico {position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.7;}
-  #webCustomersView .searchclear {position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:var(--muted);font-size:15px;}
-  #webCustomersView .fline {display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:3px 0;min-width:0;}
-  #webCustomersView .fgroup {display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;}
-  #webCustomersView .flabel {font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;}
-  #webCustomersView .fsep {display:inline-block;width:1px;height:20px;background:var(--line);margin:0 2px;flex:0 0 auto;}
-  #webCustomersView .chips {display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
-  #webCustomersView .chip {min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink);font-size:12.5px;font-weight:700;white-space:nowrap;}
-  #webCustomersView .chip b {font-size:11px;color:var(--muted);margin-left:3px;font-weight:800;}
-  #webCustomersView .chip.on {background:var(--emerald);border-color:var(--emerald);color:#fff;}
-  #webCustomersView .chip.on b {color:rgba(255,255,255,.85);}
-  #webCustomersView .chip.check.on {background:var(--orange);border-color:var(--orange);}
-  #webCustomersView .chip.done.on {background:var(--slate);border-color:var(--slate);}
-  #webCustomersView .chip.src-other {border-style:dashed;}
-  #webCustomersView .chip.deleted {border-style:dashed;color:var(--muted);}
-  #webCustomersView .chip.deleted.on {background:var(--slate);border-color:var(--slate);color:#fff;}
-  #webCustomersView .chip.deleted.on b {color:rgba(255,255,255,.85);}
-  #webCustomersView .resetbtn {min-height:36px;padding:0 11px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;margin-left:auto;white-space:nowrap;}
-  #webCustomersView .listhead {display:flex;align-items:center;justify-content:space-between;margin:12px 2px 6px;font-size:12.5px;color:var(--muted);}
-  #webCustomersView .listhead b {color:var(--ink);}
-#webCustomersView .list {display:grid;gap:10px;}
-  #webCustomersView .wcard {border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:var(--shadow);padding:12px 13px 13px;min-width:0;overflow-wrap:anywhere;}
-  #webCustomersView .wcard.is-deal-done {opacity:.92;}
-  #webCustomersView .wcard.is-deleted {opacity:.72;border-style:dashed;background:var(--panel-2);}
-  #webCustomersView .wcard.is-open {border-color:var(--emerald);}
-  #webCustomersView .wcard.is-pending {border-color:rgba(194,98,10,.55);}
-  #webCustomersView .wcard.is-pending.is-open {border-color:var(--orange);}
-  #webCustomersView .card-top {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-  #webCustomersView .serial {font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap;padding-top:2px;}
-  #webCustomersView .badges {display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;}
-  #webCustomersView .badge {display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.5;border:1px solid transparent;white-space:nowrap;}
-  #webCustomersView .badge.active {color:var(--emerald);background:var(--emerald-soft);border-color:rgba(14,107,83,.22);}
-  #webCustomersView .badge.done {color:var(--slate);background:var(--slate-soft);}
-  #webCustomersView .badge.del {color:var(--muted);background:var(--panel-2);border-color:var(--line);}
-  #webCustomersView .badge.check {color:var(--orange);background:var(--orange-soft);border-color:rgba(179,78,8,.25);}
-  #webCustomersView .badge.pending {color:#fff;background:#c2620a;border-color:#a85305;}
-  #webCustomersView .badge.vacant {color:#fff;background:#c0392b;}
-  #webCustomersView .badge.co {color:#5b3fa8;background:#efe9fb;border-color:rgba(91,63,168,.25);}
-  #webCustomersView .badge.new {color:var(--teal);background:var(--teal-soft);}
-  #webCustomersView .badge.ad {color:var(--emerald);background:var(--emerald-soft);border-color:rgba(14,107,83,.2);}
-  #webCustomersView .badge.coagree {color:var(--amber);background:var(--amber-soft);}
-  @media (prefers-color-scheme: dark) {#webCustomersView .badge.co {color:#cbb8ff;background:#2b2145;border-color:#4c3a7a;}
-  #webCustomersView .badge.vacant {background:#a83227;}}
-  #webCustomersView .ctitle {margin:5px 0 0;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-  #webCustomersView .wk-rel {font-size:11.5px;font-weight:700;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:1px 7px;}
-  #webCustomersView .wk-addr {margin:3px 0 0;font-size:14px;font-weight:700;line-height:1.4;}
-  #webCustomersView .csub {margin:2px 0 0;font-size:12.5px;color:var(--muted);}
-  #webCustomersView .price {margin:7px 0 0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;}
-  #webCustomersView .price small {font-size:11px;font-weight:700;color:var(--muted);margin-right:5px;}
-  #webCustomersView .price.is-none {color:var(--muted);font-weight:600;font-size:12.5px;}
-  #webCustomersView .quickrow {display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center;}
-  #webCustomersView .qbtn {min-height:42px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);font-size:12.5px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:4px;text-decoration:none;white-space:nowrap;}
-  #webCustomersView .qbtn.tel {background:var(--emerald);border-color:var(--emerald);color:#fff;padding:0 13px;}
-  #webCustomersView .qbtn.tel.is-off {background:var(--panel-2);border-color:var(--line);color:var(--muted);}
-  #webCustomersView .navgrp {display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;}
-  #webCustomersView .navico {font-size:14px;}
-  #webCustomersView .qbtn.nav {padding:0 9px;}
-  #webCustomersView .qbtn.nav.k {border-color:rgba(240,200,0,.7);}
-  #webCustomersView .qbtn.nav.n {border-color:rgba(3,199,90,.65);}
-  #webCustomersView .qbtn.nav.t {border-color:rgba(31,94,255,.55);}
-  #webCustomersView .qbtn.toggle {margin-left:auto;background:transparent;border-style:dashed;color:var(--muted);}
-  #webCustomersView .qbtn.toggle[aria-expanded="true"] {background:var(--emerald-soft);border-style:solid;border-color:var(--emerald);color:var(--emerald);}
-  #webCustomersView .cardbody {margin-top:11px;border-top:1px solid var(--line-soft);padding-top:10px;min-width:0;}
-  #webCustomersView .sfacts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0;}
-  #webCustomersView .wk-fact {display:flex;align-items:baseline;gap:6px;padding:5px 8px;border-top:1px solid var(--line-soft);font-size:12.5px;min-width:0;}
-  #webCustomersView .wk-fact:nth-child(-n+2) {border-top:0;}
-  #webCustomersView .wk-fact:nth-child(odd) {border-right:1px solid var(--line-soft);}
-  #webCustomersView .wk-fact.is-wide {grid-column:1 / -1;border-right:0;border-top:1px solid var(--line-soft);}
-  #webCustomersView .wk-fact dt {flex:0 0 auto;margin:0;color:var(--muted);font-weight:700;font-size:11.5px;white-space:nowrap;}
-  #webCustomersView .wk-fact dd {margin:0;min-width:0;font-weight:600;overflow-wrap:anywhere;}
-  #webCustomersView .wk-blank {display:inline-block;min-width:14px;min-height:14px;vertical-align:middle;}
-  #webCustomersView .wk-badge.wk-vacant {display:inline-block;padding:0 6px;border-radius:999px;background:#c0392b;color:#fff;font-size:11px;font-weight:800;}
-  #webCustomersView .memobox {margin:9px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--panel-2);font-size:12.5px;line-height:1.55;white-space:pre-wrap;}
-  #webCustomersView .memobox b {display:block;font-size:11px;color:var(--muted);margin-bottom:2px;}
-  #webCustomersView .checkbox {margin:9px 0 0;padding:9px 11px;border:1px solid rgba(179,78,8,.3);border-radius:10px;background:var(--orange-soft);font-size:12.5px;}
-  #webCustomersView .checkbox b {color:var(--orange);font-size:12.5px;}
-  #webCustomersView .checkbox ul {margin:4px 0 0;padding-left:18px;line-height:1.55;}
-  #webCustomersView .checkbox .chkdone {margin-top:7px;min-height:38px;padding:0 12px;border:0;border-radius:9px;background:var(--orange);color:#fff;font-size:12.5px;font-weight:800;}
-  #webCustomersView .officememo {margin:9px 0 0;}
-  #webCustomersView .officememo-head {display:flex;align-items:center;gap:8px;margin-bottom:4px;}
-  #webCustomersView .officememo-head b {font-size:12.5px;}
-  #webCustomersView .officememo-stamp {font-size:11px;color:var(--muted);flex:1;min-width:0;}
-  #webCustomersView .memo-save {min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px;font-weight:800;}
-  #webCustomersView .officememo textarea {width:100%;min-height:56px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);font-size:13.5px;resize:vertical;}
-  #webCustomersView .dealrow {display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;}
-  #webCustomersView .dealbtn {min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:800;}
-  #webCustomersView .dealbtn.done {color:var(--emerald);border-color:rgba(14,107,83,.4);}
-  #webCustomersView .dealbtn.del {color:var(--rose);border-color:rgba(165,58,51,.35);}
-  #webCustomersView .dealbtn.restore {color:var(--emerald);}
-  #webCustomersView .dealstamp {font-size:11.5px;color:var(--muted);}
-  #webCustomersView .photobox {margin-top:10px;border:1px solid var(--line);border-radius:11px;padding:9px 10px 10px;background:var(--panel-2);}
-  #webCustomersView .photohead {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
-  #webCustomersView .photohead b {font-size:12.5px;}
-  #webCustomersView .minibtn {min-height:38px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px;font-weight:800;}
-  #webCustomersView .pgrid {display:flex;flex-wrap:wrap;gap:6px;}
-  #webCustomersView .thumb {position:relative;width:74px;height:74px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:var(--panel);padding:0;}
-  #webCustomersView .thumb img {width:100%;height:100%;object-fit:cover;display:block;}
-  #webCustomersView .thumb.empty img {visibility:hidden;}
-  #webCustomersView .cardshot {margin-bottom:6px;}
-  #webCustomersView .cardshot .thumb {width:100%;height:auto;max-width:260px;aspect-ratio:4/3;}
-  #webCustomersView .cardshot .cap {font-size:11px;color:var(--muted);margin-bottom:3px;}
-  #webCustomersView .pendthumb {position:relative;display:block;width:100%;max-width:280px;aspect-ratio:4/3;margin:8px 0 0;padding:0;border-radius:11px;overflow:hidden;border:1px solid rgba(194,98,10,.4);background:var(--panel-2);}
-  #webCustomersView .pendthumb img {width:100%;height:100%;object-fit:cover;display:block;}
-  #webCustomersView .pendthumb .pendzoom {position:absolute;right:6px;bottom:6px;padding:3px 8px;border-radius:999px;background:rgba(18,26,22,.72);color:#fff;font-size:11px;font-weight:700;}
-  #webCustomersView .pendnote {margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:600;}
-  #webCustomersView .pendnote b {color:var(--orange);}
-  #webCustomersView .pendbox {margin:0 0 9px;padding:9px 11px;border:1px solid rgba(194,98,10,.35);border-radius:10px;background:var(--orange-soft);font-size:12.5px;line-height:1.55;}
-  #webCustomersView .pendbox b {display:block;color:var(--orange);margin-bottom:2px;}
-  #webCustomersView .pendbox p {margin:0;}
-  #webCustomersView .cardfoot {display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-  #webCustomersView .cardfoot button {border:1px solid var(--line);border-radius:9px;min-height:38px;padding:0 11px;background:var(--panel);font-size:12px;font-weight:800;}
-  #webCustomersView .cardfoot .editbtn {color:var(--emerald);}
-  #webCustomersView .emptymsg {margin:26px 0;text-align:center;color:var(--muted);font-size:13.5px;}
-#custModal .modal-mask {position:fixed;inset:0;z-index:60;background:rgba(12,18,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:0;}
-  @media (min-width:720px) {#custModal .modal-mask {align-items:center;padding:24px;}}
-  #custModal .modal {width:100%;max-width:760px;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;background:var(--panel);border-radius:18px 18px 0 0;box-shadow:0 -10px 50px rgba(0,0,0,.35);overflow:hidden;}
-  @media (min-width:720px) {#custModal .modal {border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.4);}}
-  #custModal .modal-head {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-soft);}
-  #custModal .modal-head h2 {margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere;}
-  #custModal .modal-x {width:40px;height:40px;border:0;background:transparent;font-size:18px;color:var(--muted);flex:0 0 auto;}
-  #custModal .modal-body {overflow-y:auto;padding:12px 16px 18px;flex:1 1 auto;min-height:0;}
-  #custModal .modal-foot {display:flex;gap:8px;justify-content:flex-end;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);background:var(--panel);}
-  #custModal .mbtn {min-height:46px;padding:0 18px;border-radius:11px;font-size:14.5px;font-weight:800;border:1px solid var(--line);background:var(--panel);}
-  #custModal .mbtn.primary {background:var(--emerald);border-color:var(--emerald);color:#fff;}
-  #custModal .mbtn:disabled {opacity:.55;}
-  #custModal .fsec {margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-  #custModal .fsec > h3 {margin:0;padding:8px 11px;background:var(--panel-2);font-size:12.5px;font-weight:800;color:var(--emerald);border-bottom:1px solid var(--line-soft);}
-  #custModal .fgrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:10px 11px 12px;}
-  @media (min-width:640px) {#custModal .fgrid {grid-template-columns:repeat(3,minmax(0,1fr));}}
-  #custModal .fitem {display:grid;gap:3px;min-width:0;}
-  #custModal .fitem.full {grid-column:1 / -1;}
-  #custModal .fitem > label, #custModal .fitem > .flab {font-size:11.5px;font-weight:700;color:var(--muted);}
-  #custModal .fitem input[type="text"], #custModal .fitem input[type="tel"], #custModal .fitem input[type="date"], #custModal .fitem input[type="password"], #custModal .fitem select, #custModal .fitem textarea {
-    width:100%;min-height:42px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);
-  }
-  #custModal .fitem textarea {min-height:62px;resize:vertical;}
-  #custModal .fitem input:focus, #custModal .fitem select:focus, #custModal .fitem textarea:focus {outline:none;border-color:var(--emerald);background:var(--panel);}
-  #custModal .chkline {display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding-top:2px;}
-  #custModal .chk {display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;}
-  #custModal .chk input {width:18px;height:18px;accent-color:var(--emerald);}
-  #custModal .fphoto-preview {margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;}
-  #custModal .fphoto-preview .thumb {width:64px;height:64px;}
 #webStaffView .staffnote {margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:12.5px;line-height:1.55;color:var(--muted);}
   #webStaffView .staffnote b {color:var(--ink);}
   #webStaffView .staffcard {border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden;}
@@ -2697,37 +2687,6 @@
   #webStaffView .sw input:checked::after {left:19px;}
   #webStaffView .sw input:disabled {opacity:.45;cursor:not-allowed;}
   #webStaffView .staffrole {min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);font-size:13px;font-weight:700;}
-#webCustomersView .ccard {border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:var(--shadow);padding:12px 13px 13px;min-width:0;overflow-wrap:anywhere;}
-  #webCustomersView .ccard.is-open {border-color:var(--emerald);}
-  #webCustomersView .custtop {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:9px;}
-  #webCustomersView .cphone-line {margin:6px 0 0;}
-  #webCustomersView .cphone-link {display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--emerald);background:var(--emerald-soft);color:var(--emerald);font-size:14.5px;font-weight:800;text-decoration:none;letter-spacing:.01em;}
-  #webCustomersView .cphone-link:active {transform:scale(.98);}
-  #webCustomersView .ccard.is-new {border-color:var(--teal);}
-  #webCustomersView .cbadge {display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.5;white-space:nowrap;border:1px solid transparent;}
-  #webCustomersView .cbadge.stage {color:var(--emerald);background:var(--emerald-soft);border-color:rgba(14,107,83,.22);}
-  #webCustomersView .cbadge.stage.st-show {color:var(--teal);background:var(--teal-soft);}
-  #webCustomersView .cbadge.stage.st-contract {color:var(--amber);background:var(--amber-soft);}
-  #webCustomersView .cbadge.stage.st-hold {color:var(--orange);background:var(--orange-soft);}
-  #webCustomersView .cbadge.stage.st-done {color:#5b3fa8;background:#efe9fb;border-color:rgba(91,63,168,.25);}
-  #webCustomersView .cbadge.ckind {color:var(--slate);background:var(--slate-soft);}
-  #webCustomersView .cbadge.cnew {color:#fff;background:var(--teal);}
-  #webCustomersView .ccard .cmeta {margin:6px 0 0;font-size:12.5px;color:var(--muted);font-weight:700;}
-  #webCustomersView .ccard .cmeta b {color:var(--ink);}
-  #webCustomersView .ccard .csum {margin:6px 0 0;font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.5;overflow-wrap:anywhere;}
-  #webCustomersView .ccard .csum span {color:var(--muted);font-weight:700;font-size:11.5px;margin-right:3px;}
-  #webCustomersView .ccard .custacts {display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;}
-  #webCustomersView .ccard .custacts label {font-size:11.5px;font-weight:800;color:var(--muted);}
-  #webCustomersView .ccard select.custstage {min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);font-size:13px;font-weight:700;}
-  #webCustomersView .ccard .custmemo {margin:9px 0 0;}
-  #webCustomersView .ccard .custmemo ul {margin:4px 0 0;padding-left:0;list-style:none;display:grid;gap:5px;}
-  #webCustomersView .ccard .custmemo li {padding:6px 9px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line-soft);font-size:12.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;}
-  #webCustomersView .ccard .custmemo li .at {display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:1px;}
-  #webCustomersView .ccard .custmemo-title {font-size:12.5px;font-weight:800;}
-  #webCustomersView .ccard .custmtg {margin:9px 0 0;font-size:12.5px;}
-  #webCustomersView .ccard .custmtg li {margin:4px 0 0;line-height:1.5;}
-  #webCustomersView .ccard .dealbtn.is-confirm {background:var(--rose);border-color:var(--rose);color:#fff;}
-
   /* ==========================================================================
      웹 전용 추가 CSS — 로그인 게이트 · 상단 바(탭/계정) · 고객관리/직원 화면 · 전화 걸기 링크
      (원본 미니앱 CSS 는 위쪽에 100% 그대로 있고, 여기에는 웹에만 필요한 것만 더한다)
@@ -2798,6 +2757,15 @@
   #webClipHelper textarea{width:100%;height:46vh;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:12.5px;line-height:1.45;white-space:pre;color:var(--ink);}
   #webClipHelper .wch-foot{padding:10px 16px;border-top:1px solid var(--line-soft);display:flex;justify-content:flex-end;}
   #webClipHelper .wch-btn{min-height:46px;padding:0 18px;border-radius:11px;border:0;background:var(--emerald);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;}
+
+
+  /* ---------- 👥 원본 미니앱(더조은부동산 업무판) 고객 탭 — 공유 클래스(.card·.ctitle·.sfacts)를 원본 고객 화면 값으로 고정 ---------- */
+  #customersView .card{padding:13px 14px 12px;}
+  #customersView .ctitle{margin:7px 0 1px;font-size:16.5px;font-weight:700;line-height:1.34;letter-spacing:-.01em;word-break:keep-all;}
+  #customersView .sfacts{margin:10px 0 0;padding:9px 0 0;border:0;border-top:1px dashed var(--line);border-radius:0;display:grid;gap:4px;background:none;overflow:visible;grid-template-columns:none;}
+  #customersView .sfacts > div{display:flex;gap:8px;align-items:baseline;flex-wrap:nowrap;min-width:0;padding:0;background:none;}
+  #customersView .sfacts dt{flex:0 0 72px;font-size:10.5px;line-height:inherit;font-weight:400;letter-spacing:.08em;color:var(--muted);white-space:nowrap;}
+  #customersView .sfacts dd{margin:0;font-size:12.5px;line-height:inherit;font-weight:600;color:inherit;min-width:0;min-height:auto;word-break:keep-all;overflow-wrap:normal;}
 
 </style>
 </head>
@@ -3430,27 +3398,184 @@
       </section>
 
 
-      <!-- ==================== 👥 고객관리 (웹 전용 탭 · public.customers) ==================== -->
-      <section id="webCustomersView" hidden aria-label="고객관리">
-        <div class="custtop">
-          <button id="btnNewCustomer" class="actbtn cam" type="button">＋ 새 고객 등록</button>
+      <!-- ==================== 👥 고객관리 — 원본 미니앱(더조은부동산 업무판) 👥 고객 탭 100% 이식 · public.customers 어댑터 ==================== -->
+      <section id="customersView" hidden>
+        <div class="newbanner" id="custNewBanner" role="status" hidden>
+          <p class="newbanner-text" id="custNewBannerText"></p>
+          <button type="button" class="newbanner-btn" id="custNewAllBtn" data-cnew-all="1">모두 확인</button>
         </div>
+        <p class="snotice"><b>고객 정보·상담 메모는 더조은 공유 DB(public.customers)에 저장돼요.</b> 쇼츠·캡션·외부로는 자동 전달되지 않아요. 전화 걸기 버튼은 실제 연락처가 있을 때만 보여요.</p>
+
         <div class="cbar">
-          <div class="searchwrap">
-            <span class="searchico" aria-hidden="true">🔍</span>
-            <input id="custSearchInput" type="search" placeholder="이름·연락처·지역·메모·담당자 검색" autocomplete="off" aria-label="고객 검색">
-            <button id="custSearchClear" class="searchclear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          <input class="csearch" id="custSearch" type="search" placeholder="검색 — 이름 · 거래 유형 · 희망 지역 · 연락처 · 메모" autocomplete="off" aria-label="고객 검색">
+          <div class="cdealrow">
+            <span class="cdealrow-lbl">미팅·계약</span>
+            <div class="cchips" id="custQuickFilter" role="group" aria-label="미팅·계약 빠른 필터"></div>
           </div>
-          <div class="fline" role="group" aria-label="담당자 필터">
-            <div class="fgroup">
-              <span class="flabel">담당자</span>
-              <div class="chips" id="custOwnerChips" role="group" aria-label="고객 담당자 필터"></div>
+          <div class="cchips" id="custStageChips" role="group" aria-label="진행 단계 필터"></div>
+          <div class="cdealrow">
+            <span class="cdealrow-lbl">거래 유형</span>
+            <div class="cchips" id="custDealFilter" role="group" aria-label="거래 유형 필터"></div>
+          </div>
+          <div class="cdealrow">
+            <span class="cdealrow-lbl">담당자</span>
+            <div class="cchips" id="custOwnerFilter" role="group" aria-label="담당자 필터"></div>
+          </div>
+          <div class="crows">
+            <div class="cchips" role="group" aria-label="재연락 일정">
+              <button type="button" class="cchip cdue-today" id="cDueTodayBtn" data-cdue="today" aria-pressed="false">오늘 연락 <b id="cDueToday">0</b></button>
+              <button type="button" class="cchip cdue-over" id="cDueOverBtn" data-cdue="overdue" aria-pressed="false">기한 지남 <b id="cDueOver">0</b></button>
+            </div>
+            <label class="csort" for="custSort">정렬
+              <select id="custSort">
+                <option value="due">재연락 임박순</option>
+                <option value="recent">최근 등록순</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="addbtn" id="openCustForm" aria-expanded="false" aria-controls="custFormPanel"><span class="plus">+</span> 새 고객 추가</button>
+
+        <section class="formpanel sform" id="custFormPanel" hidden>
+          <h2 id="custFormTitle">새 고객 추가</h2>
+          <div class="fgrid">
+            <div class="field">
+              <label for="custName">이름</label>
+              <input id="custName" type="text" placeholder="예) 홍길동 (비워도 저장돼요)" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="custGender">성별</label>
+              <select id="custGender">
+                <option value="">선택 안 함</option>
+                <option value="남">남</option>
+                <option value="여">여</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custAge">나이</label>
+              <input id="custAge" type="text" placeholder="예) 45 · 40대 · 1980년생" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="custKind">손님 구분</label>
+              <select id="custKind">
+                <option value="매수">매수</option>
+                <option value="임차">임차</option>
+                <option value="전세">전세</option>
+                <option value="월세">월세</option>
+                <option value="임대(집주인)">임대(집주인)</option>
+                <option value="매도(집주인)">매도(집주인)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custOwner">담당자</label>
+              <select id="custOwner">
+                <option value="박흠영">박흠영</option>
+                <option value="이태원">이태원</option>
+                <option value="조정우">조정우</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>거래 유형 (하나 선택)</label>
+              <div class="cdeals" id="custDealChips" role="group" aria-label="거래 유형 (하나 선택)"></div>
+              <p class="fieldhint">매매·전세·월세 중 하나를 고르면 고객 카드에 배지로 표시돼요. 고른 칸을 다시 누르면 해제돼요.</p>
+            </div>
+            <div class="field full">
+              <label>희망 부동산 유형 (복수 선택 가능)</label>
+              <div class="cdeals" id="custPropChips" role="group" aria-label="희망 부동산 유형 (복수 선택 가능)"></div>
+              <p class="fieldhint">희망하는 부동산 종류를 모두 골라 주세요. 다시 누르면 해제되고, 아무것도 안 골라도 저장돼요.</p>
+            </div>
+            <div class="field full" id="custPropEtcWrap" hidden>
+              <label for="custPropEtc">기타 부동산 유형 직접 입력</label>
+              <input id="custPropEtc" type="text" placeholder="예) 토지, 지식산업센터, 창고 등 직접 입력" autocomplete="off">
+              <p class="fieldhint">‘기타’를 골랐을 때만 보여요. 비워 두어도 저장돼요.</p>
+            </div>
+            <div class="field">
+              <label for="custPhone">연락처</label>
+              <input id="custPhone" type="tel" inputmode="tel" placeholder="예) 010-1234-5678" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="custSource">유입 경로</label>
+              <select id="custSource">
+                <option value="">선택</option>
+                <option value="상담폼">상담폼 (웹 상담신청)</option>
+                <option value="유튜브 쇼츠">유튜브 쇼츠</option>
+                <option value="당근부동산">당근부동산</option>
+                <option value="매경이실장">매경이실장</option>
+                <option value="전화">전화</option>
+                <option value="방문">방문</option>
+                <option value="지인">지인</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custRegion">희망 지역</label>
+              <input id="custRegion" type="text" placeholder="예) 화곡동 · 신월동" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="custBudget">예산 (매매가 / 보증금·월세)</label>
+              <input id="custBudget" type="text" placeholder="예) 2억~2억 6천 · 보증금 3천/월 60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="custRooms">방 수 · 구조</label>
+              <input id="custRooms" type="text" placeholder="예) 방 2~3개 / 투룸" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="custMoveIn">입주 희망일</label>
+              <input id="custMoveIn" type="text" placeholder="예) 2027-02 / 즉시입주" autocomplete="off">
+            </div>
+            <div class="field full">
+              <label for="custEtc">기타 (주차·반려동물·대출 등)</label>
+              <input id="custEtc" type="text" placeholder="예) 주차 필요 · 반려동물 불가 · 대출 상담 필요" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="custStage">진행 단계</label>
+              <select id="custStage">
+                <option value="신규">신규</option>
+                <option value="상담중">상담중</option>
+                <option value="집보여줌">집보여줌</option>
+                <option value="계약진행">계약진행</option>
+                <option value="보류">보류</option>
+                <option value="계약완료">계약완료</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custCall">통화 결과</label>
+              <select id="custCall">
+                <option value="pending">미체크</option>
+                <option value="done">통화 완료</option>
+                <option value="missed">못함</option>
+                <option value="no_answer">안 받음</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="custNext">다음 연락 예정일 · 시간</label>
+              <div class="cdatetime">
+                <input id="custNext" type="date" aria-label="다음 연락 예정일 (날짜)">
+                <input id="custNextTime" type="time" aria-label="다음 연락 예정 시간">
+              </div>
+              <p class="fieldhint">시간까지 넣으면 오늘은 ‘오늘 HH:MM’, 지났으면 ‘기한 지남’ 배지가 붙고, 미완료면 설정 시각 + 2시간 뒤 재알림 시각이 표시돼요. 모두 비워도 저장돼요.</p>
+            </div>
+            <div class="field full">
+              <label>상담 메모 이력</label>
+              <div id="custFormMemos"></div>
+              <div class="cmemoadd">
+                <input id="custMemoLine" type="text" placeholder="상담 메모 한 줄 추가 — 예) 주차 가능 매물 재확인 요청" autocomplete="off" aria-label="상담 메모 한 줄">
+                <button type="button" class="btn-add" data-cfmemo-add="1">추가</button>
+              </div>
+              <p class="fieldhint">한 줄 추가하면 [YYYY-MM-DD HH:MM] 내용 으로 누적 저장되고, 수정·삭제할 수 있어요.</p>
             </div>
           </div>
-        </div>
-        <div class="listhead"><span id="custCount"></span></div>
-        <div id="custList" class="list"></div>
-        <p id="custEmpty" class="emptymsg" hidden>조건에 맞는 고객이 없어요.</p>
+          <p class="formmsg" id="custMsg"></p>
+          <div class="formfoot">
+            <button type="button" class="btn-add" data-csave="1">저장</button>
+            <button type="button" class="btn-ghost" data-ccancel="1">취소</button>
+          </div>
+        </section>
+
+        <p class="cnotice" id="custNotice">설정된 시각 + 미완료 시 2시간 뒤 봄이가 채팅으로 알림을 보내 드려요</p>
+
+        <div class="cards" id="custList"></div>
       </section>
 
       <!-- ==================== 👤 직원 관리 (웹 전용 탭 · 대표 admin 만 보임) ==================== -->
@@ -3464,60 +3589,6 @@
 
   <p class="wk-sharefoot">워킹매물 접수 카드는 함께 쓰는 분 모두에게 같은 목록으로 보여요. 손글씨가 애매하거나 비어 있는 항목은 ‘확인필요’로 표시하고, 확인이 끝나면 ‘확인 완료’로 정상 매물로 바꿔 주세요.</p>
 </main>
-
-<!-- ==================== 고객 등록/수정 모달 (웹 전용) ==================== -->
-<div id="custModal" class="modal-mask" hidden role="dialog" aria-modal="true" aria-labelledby="custFormTitle">
-  <div class="modal" style="max-width:620px;">
-    <div class="modal-head">
-      <h2 id="custFormTitle">새 고객 등록</h2>
-      <button id="custFormClose" class="modal-x" type="button" aria-label="닫기">✕</button>
-    </div>
-    <div class="modal-body">
-      <section class="fsec">
-        <h3>1. 고객 기본 정보</h3>
-        <div class="fgrid">
-          <div class="fitem"><label for="c_name">이름</label><input id="c_name" type="text" placeholder="예) 홍길동" autocomplete="off"></div>
-          <div class="fitem"><label for="c_phone">연락처</label><input id="c_phone" type="tel" inputmode="tel" placeholder="예) 010-1234-5678" autocomplete="off"></div>
-          <div class="fitem"><label for="c_owner">담당자</label>
-            <select id="c_owner"><option>박흠영</option><option>이태원</option><option>조정우</option></select>
-          </div>
-          <div class="fitem"><label for="c_stage">상태</label>
-            <select id="c_stage"><option>신규</option><option>상담중</option><option>집보여줌</option><option>계약진행</option><option>보류</option><option>계약완료</option></select>
-          </div>
-          <div class="fitem"><label for="c_source">유입 경로</label><input id="c_source" type="text" list="custSourceList" placeholder="예) 방문 · 당근부동산" autocomplete="off">
-            <datalist id="custSourceList"><option value="상담폼"></option><option value="웹상담폼"></option><option value="유튜브 쇼츠"></option><option value="당근부동산"></option><option value="매경이실장"></option><option value="전화"></option><option value="방문"></option><option value="지인"></option><option value="기타"></option></datalist>
-          </div>
-        </div>
-      </section>
-      <section class="fsec">
-        <h3>2. 희망 조건</h3>
-        <div class="fgrid">
-          <div class="fitem"><label for="c_crm_kind">고객 구분</label>
-            <select id="c_crm_kind"><option>매수</option><option>임차</option><option>전세</option><option>월세</option><option>임대(집주인)</option><option>매도(집주인)</option></select>
-          </div>
-          <div class="fitem"><label for="c_deal_type">거래 유형</label>
-            <select id="c_deal_type"><option value="">선택 안 함</option><option>매매</option><option>전세</option><option>월세</option></select>
-          </div>
-          <div class="fitem"><label for="c_property_types">희망 유형</label><input id="c_property_types" type="text" placeholder="예) 빌라, 다가구 (쉼표 구분)" autocomplete="off"></div>
-          <div class="fitem full"><label for="c_interest">희망 지역 · 관심 물건</label><input id="c_interest" type="text" placeholder="예) 신월동·화곡동 남부순환로 방향" autocomplete="off"></div>
-          <div class="fitem"><label for="c_budget">예산</label><input id="c_budget" type="text" placeholder="예) 2억 5천까지 · 500/45" autocomplete="off"></div>
-          <div class="fitem"><label for="c_rooms">방 · 구조</label><input id="c_rooms" type="text" placeholder="예) 투룸 · 욕실 2개" autocomplete="off"></div>
-          <div class="fitem"><label for="c_move_in">입주 희망</label><input id="c_move_in" type="text" placeholder="예) 2027년 2월 전" autocomplete="off"></div>
-        </div>
-      </section>
-      <section class="fsec">
-        <h3>3. 메모</h3>
-        <div class="fgrid">
-          <div class="fitem full"><label for="c_memo">메모</label><textarea id="c_memo" rows="3" placeholder="상담 내용·특이사항"></textarea></div>
-        </div>
-      </section>
-    </div>
-    <div class="modal-foot">
-      <button id="custFormCancel" class="mbtn" type="button">취소</button>
-      <button id="custFormSave" class="mbtn primary" type="button">저장</button>
-    </div>
-  </div>
-</div>
 
 <div class="wk-lightbox" id="wkLightbox" hidden role="dialog" aria-modal="true" aria-label="원본 접수카드 사진" data-wkbackdrop="1">
   <div class="wk-lightbox-bar">
@@ -8172,8 +8243,7 @@
     started: false,
     hydrating: false,
     tab: "listings",
-    customers: [], custLoaded: false, custOpen: {}, custFilter: { owner: "전체", q: "" },
-    custEditing: null, custDelConfirm: null, custLoading: false,
+    custList: [], custDbIds: {}, custLoaded: false, custLoading: false,
     staff: [], staffLoaded: false
   };
   window.__wkWeb = web;
@@ -9090,177 +9160,1291 @@
     });
   }
 
-  /* ---------- 👥 고객관리 (public.customers — 기존 웹 이관분 8건) ---------- */
-  var CUST_STAGES = ["신규", "상담중", "집보여줌", "계약진행", "보류", "계약완료"];
-  var CUST_OWNERS = ["박흠영", "이태원", "조정우"];
-  var CUST_STAGE_CLS = { "신규": "", "상담중": "st-show", "집보여줌": "st-show", "계약진행": "st-contract", "보류": "st-hold", "계약완료": "st-done" };
+  /* ---------- 👥 고객관리 — 원본 미니앱(더조은부동산 업무판) 👥 고객 탭 100% 이식 + public.customers 어댑터 ---------- */
+  /* ---------- 원본 고객 탭 JS 가 쓰는 공통 도우미 (원본 미니앱과 동일 정의) ---------- */
+  var DAY = 24 * 60 * 60 * 1000;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtDot(d) {
+    return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate());
+  }
+  function fmtYmd(d) {
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function fmtStamp(d) {
+    return fmtYmd(d) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function todayStart() {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  function fval(fid) {
+    var el = document.getElementById(fid);
+    return el ? String(el.value || "").trim() : "";
+  }
+  function custQueue(fn) {
+    if (typeof custQueue._chain !== "object" || !custQueue._chain) custQueue._chain = Promise.resolve();
+    custQueue._chain = custQueue._chain.then(fn).catch(function () {});
+    return custQueue._chain;
+  }
 
-  function custPhoneDigits(p) { return s(p).replace(/[^0-9+]/g, ""); }
-  function custPhoneDisplay(p) {
-    var d = s(p).replace(/[^0-9]/g, "");
-    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
-    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
-    return s(p);
+  // 고객 CRM — 손님 구분·진행 단계·유입 경로
+  var CUSTOMER_KINDS = ["매수", "임차", "전세", "월세", "임대(집주인)", "매도(집주인)"];
+  // 거래 유형 — 단일 선택, 빈 값(미선택) 허용. 기존 kind와 별도 필드(하위 호환)
+  var CUSTOMER_DEAL_TYPES = ["매매", "전세", "월세"];
+  // 희망 부동산 유형 — 복수 선택, 빈 배열 허용
+  var CUSTOMER_PROPERTY_TYPES = ["빌라", "아파트", "다가구", "단독", "원룸", "오피스텔", "상가", "사무실", "기타"];
+  var CUSTOMER_STAGES = ["신규", "상담중", "집보여줌", "계약진행", "보류", "계약완료"];
+  var CUSTOMER_STAGE_BADGE = { "신규": "cb-new", "상담중": "cb-talk", "집보여줌": "cb-show", "계약진행": "cb-contract", "보류": "cb-hold", "계약완료": "cb-done" };
+  var CUSTOMER_SOURCES = ["상담폼", "유튜브 쇼츠", "당근부동산", "매경이실장", "전화", "방문", "지인", "기타"];
+  var CUSTOMER_CALL_STATUS = { pending: "미체크", done: "통화 완료", missed: "못함", no_answer: "안 받음" };
+  var CUSTOMER_CALL_ORDER = ["pending", "done", "missed", "no_answer"];
+  var SAMPLE_CUSTOMER_ID = "cg1";
+  var CUSTOMER_OWNERS = ["박흠영", "이태원", "조정우"]; // 웹 공유 DB(public.customers.owner) 담당자
+
+  /* ---------- customers (고객 CRM) ---------- */
+  // 고객 저장 키: re_customer_items 계열 — 고객별 re_customer_item_<id> / 삭제 표시 re_customer_del_<id>
+  // 매물·쇼츠 키(re_short_item_* 등)와 완전히 분리. 고객 정보·메모는 쇼츠/캡션/외부로 보내지 않는다.
+  function custValidYmd(s) {
+    var v = String(s == null ? "" : s).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    var y = Number(v.slice(0, 4)), m = Number(v.slice(5, 7)), d = Number(v.slice(8, 10));
+    var dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
   }
-  function custActiveList() { return web.customers.filter(function (c) { return c.is_active !== false; }); }
-  function custOwner(c) { return s(c.owner) || "미지정"; }
-  function custStageOf(c) { var st = s(c.stage); return CUST_STAGES.indexOf(st) >= 0 ? st : "신규"; }
-  function custPropsText(c) {
-    return (Array.isArray(c.property_types) ? c.property_types : []).map(function (p) {
-      return (p === "기타" && s(c.property_type_etc)) ? ("기타(" + s(c.property_type_etc) + ")") : s(p);
-    }).filter(Boolean).join(" · ");
+  function custValidHm(s) {
+    var v = String(s == null ? "" : s).trim();
+    if (!/^\d{2}:\d{2}$/.test(v)) return false;
+    var h = Number(v.slice(0, 2)), mi = Number(v.slice(3, 5));
+    return h >= 0 && h <= 23 && mi >= 0 && mi <= 59;
   }
-  function custMemos(c) {
-    var arr = Array.isArray(c.memos) ? c.memos : [];
-    var out = [];
-    arr.forEach(function (m) {
-      if (m == null) return;
-      if (typeof m === "string") { if (s(m)) out.push({ at: "", text: s(m) }); return; }
-      var txt = s(m.text);
-      if (txt) out.push({ at: s(m.at), text: txt });
-    });
-    return out;
+  function normCallStatus(v) {
+    v = String(v == null ? "" : v).trim();
+    return (v === "pending" || v === "done" || v === "missed" || v === "no_answer") ? v : "pending";
   }
-  function custHay(c) {
-    return [
-      c.name, c.phone, c.email, c.owner, c.stage, c.source, c.interest, c.memo, c.crm_kind, c.deal_type,
-      c.budget, c.rooms, c.move_in, c.etc, c.gender, c.age_group, custPropsText(c),
-      custMemos(c).map(function (m) { return m.at + " " + m.text; }).join(" "),
-      (Array.isArray(c.meetings) ? c.meetings : []).map(function (m) { return s(m.date) + " " + s(m.memo); }).join(" ")
-    ].join(" ").toLowerCase();
+  // 예정 시각(날짜+시간) + 2시간 — 통화 완료(done)면 해제(빈 값)
+  function computeFollowupAt(nextContact, nextContactTime, callStatus) {
+    if (callStatus === "done") return "";
+    if (!custValidYmd(nextContact) || !custValidHm(nextContactTime)) return "";
+    var y = Number(nextContact.slice(0, 4)), m = Number(nextContact.slice(5, 7)), d = Number(nextContact.slice(8, 10));
+    var hh = Number(nextContactTime.slice(0, 2)), mi = Number(nextContactTime.slice(3, 5));
+    var at = new Date(y, m - 1, d, hh, mi + 120);
+    return fmtYmd(at) + " " + pad(at.getHours()) + ":" + pad(at.getMinutes());
   }
-  function custFiltered() {
-    var f = web.custFilter;
-    var tokens = s(f.q).toLowerCase().split(/\s+/).filter(Boolean);
-    return custActiveList().filter(function (c) {
-      if (f.owner !== "전체" && custOwner(c) !== f.owner) return false;
-      if (tokens.length) {
-        var hay = custHay(c), hayNd = hay.replace(/-/g, "");
-        for (var i = 0; i < tokens.length; i++) {
-          var t = tokens[i];
-          if (hay.indexOf(t) < 0 && hayNd.indexOf(t.replace(/-/g, "")) < 0) return false;
+  function normalizeCustomer(o) {
+    o = o || {};
+    var memos = [];
+    if (Object.prototype.toString.call(o.memos) === "[object Array]") {
+      o.memos.forEach(function (m) {
+        if (m == null) return;
+        if (typeof m === "string") {
+          var s = String(m).trim();
+          if (s) memos.push({ id: "m" + memos.length, at: "", text: s });
+          return;
         }
+        var txt = String(m.text == null ? "" : m.text).trim();
+        if (!txt) return;
+        memos.push({
+          id: String(m.id == null ? ("m" + memos.length) : m.id),
+          at: String(m.at == null ? "" : m.at),
+          text: txt
+        });
+      });
+    }
+    var matches = [];
+    if (Object.prototype.toString.call(o.matches) === "[object Array]") {
+      o.matches.forEach(function (k) {
+        var s = String(k == null ? "" : k);
+        if (s && matches.indexOf(s) < 0) matches.push(s);
+      });
+    }
+    var ncRaw = (o.nextContact != null && String(o.nextContact).trim() !== "") ? o.nextContact : o.nextContactDate;
+    var nc = String(ncRaw == null ? "" : ncRaw).trim();
+    var nt = String(o.nextContactTime == null ? "" : o.nextContactTime).trim();
+    var dtypeRaw = String(o.dealType == null ? "" : o.dealType).trim();
+    var dealType = CUSTOMER_DEAL_TYPES.indexOf(dtypeRaw) >= 0 ? dtypeRaw : "";
+    var propTypes = [];
+    if (Object.prototype.toString.call(o.propertyTypes) === "[object Array]") {
+      var rawProps = o.propertyTypes.map(function (p) { return String(p == null ? "" : p).trim(); });
+      CUSTOMER_PROPERTY_TYPES.forEach(function (p) {
+        if (rawProps.indexOf(p) >= 0 && propTypes.indexOf(p) < 0) propTypes.push(p);
+      });
+      rawProps.forEach(function (p) { if (p && propTypes.indexOf(p) < 0) propTypes.push(p); });
+    }
+    var gender = String(o.gender == null ? "" : o.gender).trim();
+    var cca = String(o.callCheckedAt == null ? "" : o.callCheckedAt).trim();
+    var callStatus = normCallStatus(o.callStatus);
+    var nextContact = custValidYmd(nc) ? nc : "";
+    var nextContactTime = custValidHm(nt) ? nt : "";
+    var meetings = [];
+    if (Object.prototype.toString.call(o.meetings) === "[object Array]") {
+      var usedRounds = {};
+      o.meetings.forEach(function (mt) {
+        if (mt == null) return;
+        var r = Math.floor(Number(mt.round));
+        if (!(r >= 1)) return;
+        while (usedRounds[r]) r++;
+        usedRounds[r] = true;
+        meetings.push({
+          round: r,
+          date: custValidYmd(mt.date) ? String(mt.date).trim() : "",
+          memo: String(mt.memo == null ? "" : mt.memo).trim()
+        });
+      });
+      meetings.sort(function (a, b) { return a.round - b.round; });
+    }
+    var contract = null;
+    if (o.contract && typeof o.contract === "object" && Object.prototype.toString.call(o.contract) !== "[object Array]") {
+      var csrc = o.contract;
+      var cobj = {
+        name: String(csrc.name == null ? "" : csrc.name).trim(),
+        phone: String(csrc.phone == null ? "" : csrc.phone).trim(),
+        agency: String(csrc.agency == null ? "" : csrc.agency).trim(),
+        address: String(csrc.address == null ? "" : csrc.address).trim(),
+        amount: String(csrc.amount == null ? "" : csrc.amount).trim(),
+        date: custValidYmd(csrc.date) ? String(csrc.date).trim() : "",
+        midPayment: String(csrc.midPayment == null ? "" : csrc.midPayment).trim(),
+        balanceDate: custValidYmd(csrc.balanceDate) ? String(csrc.balanceDate).trim() : "",
+        fee: String(csrc.fee == null ? "" : csrc.fee).trim(),
+        updatedAt: Number(csrc.updatedAt) || 0
+      };
+      var hasContractVal = false;
+      for (var ck in cobj) if (ck !== "updatedAt" && cobj[ck] !== "") hasContractVal = true;
+      if (hasContractVal) contract = cobj;
+    }
+    return {
+      id: String(o.id == null ? "" : o.id),
+      isSample: !!o.isSample,
+      owner: String(o.owner == null ? "" : o.owner).trim(),
+      isNew: o.isNew === true,
+      name: String(o.name == null ? "" : o.name).trim(),
+      gender: (gender === "남" || gender === "여") ? gender : "",
+      age: String(o.age == null ? "" : o.age).trim(),
+      kind: (String(o.kind == null ? "" : o.kind).trim() || "매수"),
+      dealType: dealType,
+      propertyTypes: propTypes,
+      propertyTypeEtc: String(o.propertyTypeEtc == null ? "" : o.propertyTypeEtc).trim(),
+      phone: String(o.phone == null ? "" : o.phone),
+      source: String(o.source == null ? "" : o.source),
+      region: String(o.region == null ? "" : o.region),
+      budget: String(o.budget == null ? "" : o.budget),
+      rooms: String(o.rooms == null ? "" : o.rooms),
+      moveIn: String(o.moveIn == null ? "" : o.moveIn),
+      etc: String(o.etc == null ? "" : o.etc),
+      stage: CUSTOMER_STAGES.indexOf(o.stage) >= 0 ? o.stage : "신규",
+      nextContact: nextContact,
+      nextContactDate: nextContact,
+      nextContactTime: nextContactTime,
+      callStatus: callStatus,
+      callCheckedAt: /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(cca) ? cca : "",
+      followupAt: computeFollowupAt(nextContact, nextContactTime, callStatus),
+      matches: matches,
+      memos: memos,
+      meetings: meetings,
+      meetingCount: meetings.length,
+      contract: contract,
+      ts: Number(o.ts) || 0,
+      updatedAt: Number(o.updatedAt) || 0
+    };
+  }
+
+  /* ---------- public.customers 어댑터 (원본은 localStorage — 여기서만 DB 로 연결) ---------- */
+  function allCustomers() {
+    return web.custList;
+  }
+
+  function findCustomer(id) {
+    var all = allCustomers();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+
+  function custRowToRec(row) {
+    var rec = normalizeCustomer({
+      id: row.id,
+      isSample: false,
+      owner: row.owner,
+      isNew: row.is_new === true,
+      name: row.name, gender: row.gender, age: row.age_group,
+      kind: row.crm_kind, dealType: row.deal_type,
+      propertyTypes: arrOf(row.property_types), propertyTypeEtc: row.property_type_etc,
+      phone: row.phone, source: row.source, region: row.interest,
+      budget: row.budget, rooms: row.rooms, moveIn: row.move_in, etc: row.etc,
+      stage: row.stage,
+      nextContact: row.next_contact, nextContactTime: row.next_contact_time,
+      callStatus: row.call_status, callCheckedAt: row.call_checked_at,
+      matches: [], memos: arrOf(row.memos), meetings: arrOf(row.meetings), contract: row.contract,
+      ts: msFromIso(row.created_at), updatedAt: msFromIso(row.updated_at)
+    });
+    rec.owner = s(row.owner);
+    return rec;
+  }
+
+  function custPayload(rec) {
+    return {
+      name: rec.name, phone: rec.phone, owner: rec.owner || "",
+      crm_kind: rec.kind, stage: rec.stage, source: rec.source, interest: rec.region,
+      memo: rec.memos.length ? rec.memos.map(function (m) { return m.text; }).join("\n") : rec.etc,
+      budget: rec.budget, rooms: rec.rooms, move_in: rec.moveIn, etc: rec.etc,
+      gender: rec.gender, age_group: rec.age, deal_type: rec.dealType,
+      property_types: rec.propertyTypes, property_type_etc: rec.propertyTypeEtc,
+      next_contact: rec.nextContact, next_contact_time: rec.nextContactTime,
+      call_status: rec.callStatus, call_checked_at: rec.callCheckedAt,
+      memos: rec.memos, meetings: rec.meetings, contract: rec.contract,
+      is_new: rec.isNew === true
+    };
+  }
+
+  var custPatchTimers = {}, custPatchPending = {};
+  var custInserting = {};
+
+  function custQueuePatch(rec) {
+    custPatchPending[rec.id] = rec;
+    clearTimeout(custPatchTimers[rec.id]);
+    custPatchTimers[rec.id] = setTimeout(function () {
+      var id = rec.id, cur = custPatchPending[id];
+      if (!cur) return;
+      delete custPatchPending[id];
+      custQueue(function () {
+        return sb.from("customers").update(custPayload(cur)).eq("id", id).then(function (r) {
+          if (r.error) { webToast("고객 저장 실패: " + r.error.message, 3600); loadCustomers(); }
+        });
+      });
+    }, 250);
+  }
+
+  function custInsert(rec) {
+    if (custInserting[rec.id]) return;
+    custInserting[rec.id] = true;
+    var payload = custPayload(rec);
+    payload.kind = "real_estate";
+    payload.is_active = true;
+    payload.source_app = "web";
+    payload.legacy_id = "";
+    payload.ad_consent = false;
+    payload.email = "";
+    sb.from("customers").insert(payload).select().then(function (r) {
+      delete custInserting[rec.id];
+      if (r.error) {
+        webToast("고객 저장 실패: " + r.error.message, 3600);
+        web.custList = web.custList.filter(function (x) { return x.id !== rec.id; });
+        renderCustomers();
+        return;
+      }
+      var row = (r.data && r.data[0]) || null;
+      web.custList = web.custList.filter(function (x) { return x.id !== rec.id; });
+      if (row) { web.custDbIds[row.id] = true; web.custList.unshift(custRowToRec(row)); }
+      renderCustomers();
+    }).catch(function (e) {
+      delete custInserting[rec.id];
+      webToast("고객 저장 실패: " + (e && e.message ? e.message : e), 3600);
+      web.custList = web.custList.filter(function (x) { return x.id !== rec.id; });
+      renderCustomers();
+    });
+  }
+
+  function writeCustomer(c) {
+    var rec = normalizeCustomer(c);
+    rec.updatedAt = Date.now();
+    var idx = -1;
+    for (var i = 0; i < web.custList.length; i++) if (web.custList[i].id === rec.id) { idx = i; break; }
+    if (idx >= 0) web.custList[idx] = rec; else web.custList.push(rec);
+    if (web.custDbIds[rec.id]) custQueuePatch(rec);
+    else custInsert(rec);
+    return rec;
+  }
+
+  function softDeleteCustomer(id) {
+    web.custList = web.custList.filter(function (x) { return x.id !== id; });
+    delete web.custDbIds[id];
+    custQueue(function () {
+      return sb.from("customers").update({ is_active: false }).eq("id", id).then(function (r) {
+        if (r.error) { webToast("고객 삭제 실패: " + r.error.message, 3600); loadCustomers(); }
+      });
+    });
+  }
+
+  function custDue(c) {
+    if (!c) return { state: "none", cls: "", label: "", days: null, at: null };
+    if (c.callStatus === "done") return { state: "done", cls: "cb-done", label: "통화 완료", days: null, at: null };
+    var ymd = c.nextContact || "";
+    if (!custValidYmd(ymd)) return { state: "none", cls: "", label: "", days: null, at: null };
+    var y = Number(ymd.slice(0, 4)), mo = Number(ymd.slice(5, 7)), da = Number(ymd.slice(8, 10));
+    var hasTime = custValidHm(c.nextContactTime);
+    var hh = hasTime ? Number(c.nextContactTime.slice(0, 2)) : 23;
+    var mi = hasTime ? Number(c.nextContactTime.slice(3, 5)) : 59;
+    var at = new Date(y, mo - 1, da, hh, mi);
+    var now = new Date();
+    var days = Math.round((new Date(y, mo - 1, da).getTime() - todayStart().getTime()) / DAY);
+    if (now.getTime() > at.getTime()) {
+      return { state: "overdue", cls: "cb-over", label: "기한 지남", days: days, at: at, time: hasTime ? c.nextContactTime : "" };
+    }
+    if (days === 0) {
+      return { state: "today", cls: "cb-today", label: hasTime ? ("오늘 " + c.nextContactTime) : "오늘 연락", days: 0, at: at, time: hasTime ? c.nextContactTime : "" };
+    }
+    return { state: "future", cls: "cb-soon", label: hasTime ? ("D-" + days + " " + c.nextContactTime) : ("D-" + days), days: days, at: at, time: hasTime ? c.nextContactTime : "" };
+  }
+
+  function custDueRank(du) {
+    if (!du) return 4;
+    if (du.state === "overdue") return 0;
+    if (du.state === "today") return 1;
+    if (du.state === "future") return 2;
+    return 3;
+  }
+
+  function custLastRound(c) {
+    var mx = 0;
+    if (c && c.meetings) for (var i = 0; i < c.meetings.length; i++) if (c.meetings[i].round > mx) mx = c.meetings[i].round;
+    return mx;
+  }
+
+  function contractFact(label, val) {
+    var v = String(val == null ? "" : val).trim();
+    return '<div><dt>' + esc(label) + '</dt><dd>' + (v ? esc(v) : '<span class="ccblank">—</span>') + '</dd></div>';
+  }
+
+  function ccField(cid, key, label, type, value, ph, full) {
+    var id = "ccf_" + key + "_" + cid;
+    return '<div class="ccfield' + (full ? " full" : "") + '">' +
+      '<label for="' + esc(id) + '">' + esc(label) + '</label>' +
+      '<input id="' + esc(id) + '" type="' + type + '" value="' + esc(value || "") + '" placeholder="' + esc(ph || "") + '" autocomplete="off">' +
+      '</div>';
+  }
+
+  function customerPhoneDigits(p) {
+    return String(p == null ? "" : p).replace(/[^0-9]/g, "");
+  }
+
+  function customerPhoneDisplay(p) {
+    var d = customerPhoneDigits(p);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) {
+      if (d.slice(0, 2) === "02") return d.slice(0, 2) + "-" + d.slice(2, 6) + "-" + d.slice(6);
+      return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    }
+    if (d.length === 9) {
+      if (d.slice(0, 2) === "02") return d.slice(0, 2) + "-" + d.slice(2, 5) + "-" + d.slice(5);
+      return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    }
+    if (d.length === 8) return d.slice(0, 4) + "-" + d.slice(4);
+    return String(p == null ? "" : p).trim();
+  }
+
+  function addMemoToRecord(c, text) {
+    text = String(text == null ? "" : text).trim();
+    if (!c || !text) return false;
+    var now = new Date();
+    var ts = Date.now();
+    var id = String(ts);
+    var n = 1;
+    var i;
+    while (true) {
+      var dup = false;
+      for (i = 0; i < c.memos.length; i++) if (String(c.memos[i].id) === id) dup = true;
+      if (!dup) break;
+      id = ts + "-" + (n++);
+    }
+    c.memos.push({ id: id, at: fmtStamp(now), text: text });
+    return true;
+  }
+
+  /* customer UI state (기기 안에서만 유지) */
+  var custStageFilter = "전체";
+  var custOwnerFilter = "전체"; // 웹 공유 DB 담당자 필터 (전체 | 박흠영 | 이태원 | 조정우)
+  var custDealFilter = ""; // "" 전체 | "매매" | "전세" | "월세"
+  var custDueFilter = null; // null | "today" | "overdue"
+  var custQuery = "";
+  var custSort = "due"; // "due" 재연락 임박순 | "recent" 최근 등록순
+  var editingCustId = null;
+  var formDealType = ""; // "" 미선택 | "매매" | "전세" | "월세"
+  var formPropertyTypes = [];
+  var formMatches = [];
+  var formMemos = [];
+  var formMemoEditIdx = -1; // 폼 메모 인라인 수정 중인 인덱스 (-1 이면 없음)
+  var cardMemoEdit = null; // 카드 메모 인라인 수정 중인 { cid, mid }
+
+  // 🤝 미팅 · 📝 계약 (2026-12-25 추가) — UI 입력 중 상태(기기 안에서만 유지)
+  var custQuickFilter = ""; // "" 전체 | "meeting" 미팅 1차 이상 | "contract" 계약 완료
+  var meetEdit = null; // 미팅 이력 인라인 수정 중인 { cid, round }
+  var meetDelConfirm = null; // 미팅 삭제 확인 대기 { cid, round }
+  var contractEditId = null; // 계약 내용 입력·수정 폼이 열린 고객 id
+  var contractDelConfirm = null; // 계약 취소 확인 대기 고객 id
+
+  // 📂 고객 카드 접기/펼치기 — 기본 접힘. 펼침 상태는 이 화면(sessionStorage)에만 두고 localStorage 에는 절대 저장하지 않는다.
+  var CUST_OPEN_SS_KEY = "reb_cust_open_v1";
+  var custOpenMap = (function () {
+    try {
+      var raw = sessionStorage.getItem(CUST_OPEN_SS_KEY);
+      var o = raw ? JSON.parse(raw) : {};
+      return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
+    } catch (e) { return {}; }
+  })();
+  function custIsOpen(id) { return !!(id && custOpenMap[id] === true); }
+  function custSaveOpen() {
+    try {
+      if (Object.keys(custOpenMap).length) sessionStorage.setItem(CUST_OPEN_SS_KEY, JSON.stringify(custOpenMap));
+      else sessionStorage.removeItem(CUST_OPEN_SS_KEY);
+    } catch (e) {}
+  }
+  function setCustCardOpen(id, open) {
+    if (!id) return;
+    var body = document.getElementById("cdetail_" + id);
+    var card = body && body.closest ? body.closest(".ccard") : null;
+    if (body) body.hidden = !open;
+    if (card && card.classList) card.classList.toggle("is-open", !!open);
+    var btn = card && card.querySelector ? card.querySelector("[data-ctoggle]") : null;
+    if (btn) {
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.innerHTML = open ? '상세 접기 <span class="ctg-caret" aria-hidden="true">▲</span>' : '상세 보기 <span class="ctg-caret" aria-hidden="true">▾</span>';
+    }
+    if (open) custOpenMap[id] = true; else delete custOpenMap[id];
+    custSaveOpen();
+  }
+
+  function sortCustomers(list) {
+    var arr = list.slice();
+    if (custSort === "recent") {
+      arr.sort(function (a, b) {
+        if ((a.isNew === true) !== (b.isNew === true)) return a.isNew === true ? -1 : 1;
+        return (b.ts || 0) - (a.ts || 0);
+      });
+    } else {
+      arr.sort(function (a, b) {
+        if ((a.isNew === true) !== (b.isNew === true)) return a.isNew === true ? -1 : 1;
+        var da = custDue(a), db = custDue(b);
+        var ra = custDueRank(da), rb = custDueRank(db);
+        if (ra !== rb) return ra - rb;
+        if (ra <= 2 && da.at && db.at) {
+          var ta = da.at.getTime(), tb = db.at.getTime();
+          if (ta !== tb) return ta - tb;
+        }
+        return (b.ts || 0) - (a.ts || 0);
+      });
+    }
+    return arr;
+  }
+
+  function visibleCustomers() {
+    var q = String(custQuery || "").trim().toLowerCase();
+    var qd = q.replace(/[^0-9]/g, "");
+    return sortCustomers(allCustomers().filter(function (c) {
+      if (custStageFilter !== "전체" && c.stage !== custStageFilter) return false;
+      if (custOwnerFilter !== "전체" && (c.owner || "") !== custOwnerFilter) return false;
+      if (custDealFilter && c.dealType !== custDealFilter) return false;
+      if (custQuickFilter === "meeting" && !(c.meetings && c.meetings.length)) return false;
+      if (custQuickFilter === "contract" && !c.contract) return false;
+      if (custDueFilter) {
+        var du = custDue(c);
+        if (custDueFilter === "today" && du.state !== "today") return false;
+        if (custDueFilter === "overdue" && du.state !== "overdue") return false;
+      }
+      if (q) {
+        var hay = [c.name, c.region, c.phone, c.gender, c.age, c.dealType, c.propertyTypes.join(" "), c.propertyTypeEtc].join(" ");
+        var memoText = c.memos.map(function (m) { return m.text; }).join(" ");
+        hay = (hay + " " + memoText).toLowerCase();
+        var pd = customerPhoneDigits(c.phone);
+        var hit = hay.indexOf(q) >= 0 || (qd.length >= 3 && pd.indexOf(qd) >= 0);
+        if (!hit) return false;
       }
       return true;
-    });
+    }));
   }
-  function custStamp(ts) {
-    if (!ts) return "";
-    var d = new Date(ts);
-    if (isNaN(d)) return "";
-    var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    return d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
-  }
+
   function customerCardHTML(c) {
-    var id = c.id;
-    var open = !!web.custOpen[id];
-    var st = custStageOf(c);
-    var owner = custOwner(c);
-    var phoneD = custPhoneDigits(c.phone);
-    var phoneDisp = custPhoneDisplay(c.phone);
-    var telHTML = phoneD.replace(/\+/g, "").length >= 8
-      ? '<p class="cphone-line"><a class="cphone-link" href="tel:' + esc(phoneD) + '" data-cust-tel="' + esc(id) + '" aria-label="' + esc((s(c.name) || "고객") + "님 전화 걸기 " + phoneDisp) + '"><span aria-hidden="true">📞</span> <span>' + esc(phoneDisp) + '</span></a></p>'
-      : "";
-    var badges = [];
-    badges.push('<span class="cbadge stage ' + esc(CUST_STAGE_CLS[st] || "") + '">' + esc(st) + '</span>');
-    if (s(c.crm_kind)) badges.push('<span class="cbadge ckind">' + esc(c.crm_kind) + '</span>');
-    if (c.is_new === true) badges.push('<span class="cbadge cnew">NEW</span>');
-    var subBits = [];
-    if (s(c.source)) subBits.push("유입 경로 · " + s(c.source));
-    if (s(c.deal_type)) subBits.push(s(c.deal_type));
-    var props = custPropsText(c);
-    var sb2 = [];
-    if (s(c.budget)) sb2.push('<span>예산</span><b>' + esc(c.budget) + '</b>');
-    if (s(c.interest)) sb2.push('<span>지역</span>' + esc(c.interest));
-    if (props) sb2.push('<span>유형</span>' + esc(props));
-    if (s(c.rooms)) sb2.push('<span>방</span>' + esc(c.rooms));
-    var sumHTML = sb2.length ? '<p class="csum">' + sb2.join(" · ") + '</p>' : "";
-    var serial = "고객 " + (custStamp(c.created_at).slice(0, 10) || "");
+    var du = custDue(c);
+    var dueHTML = "";
+    if (du.state === "done") dueHTML = '<span class="cbadge cb-done">통화 완료</span>';
+    else if (du.state !== "none") dueHTML = '<span class="cbadge ' + esc(du.cls) + '">' + esc(du.label) + '</span>';
+    var nextText = c.nextContact ? (c.nextContact + (c.nextContactTime ? " " + c.nextContactTime : "")) : "미정";
+    var callBtns = CUSTOMER_CALL_ORDER.map(function (v) {
+      var on = c.callStatus === v;
+      return '<button type="button" class="cst cst-' + v + (on ? " on" : "") + '" data-ccall="' + esc(c.id) + '" data-cval="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(CUSTOMER_CALL_STATUS[v]) + '</button>';
+    }).join("");
+    var callHTML = '<div class="cactitem cactcall">' +
+      '<span class="cactlbl">통화 결과</span>' +
+      '<div class="callrow" role="group" aria-label="통화 결과 체크">' + callBtns + '</div>' +
+      (c.callCheckedAt ? '<p class="ccheckat">마지막 체크 ' + esc(c.callCheckedAt) + '</p>' : "") +
+      '</div>';
+    var nextHTML = '<div class="cactitem cactnext">' +
+      '<span class="cactlbl">다음 연락 잡기</span>' +
+      '<div class="cdatetime">' +
+        '<input id="cnextd_' + esc(c.id) + '" data-cnext-date="' + esc(c.id) + '" type="date" value="' + esc(c.nextContact || "") + '" aria-label="다음 연락 예정일 (날짜)">' +
+        '<input id="cnextt_' + esc(c.id) + '" data-cnext-time="' + esc(c.id) + '" type="time" value="' + esc(c.nextContactTime || "") + '" aria-label="다음 연락 예정 시간">' +
+        '<button type="button" class="btn-add cnextsave" data-cnext-save="' + esc(c.id) + '">일정 저장</button>' +
+      '</div>' +
+      '<div class="cquickrow" role="group" aria-label="다음 연락 단축">' +
+        '<button type="button" class="cquick" data-cnext-plus2="' + esc(c.id) + '">+2시간 뒤</button>' +
+        '<button type="button" class="cquick" data-cnext-t10="' + esc(c.id) + '">내일 10:00</button>' +
+      '</div>' +
+      '<p class="cnextmsg" id="cnextmsg_' + esc(c.id) + '" aria-live="polite"></p>' +
+      '</div>';
+    var memoAddHTML = '<div class="cactitem cactmemo">' +
+      '<span class="cactlbl">상담 메모 추가</span>' +
+      '<div class="cmemoadd">' +
+        '<input id="cmemo_' + esc(c.id) + '" data-cmemo-input="' + esc(c.id) + '" type="text" placeholder="상담 메모 한 줄 추가" autocomplete="off" aria-label="상담 메모 한 줄 추가">' +
+        '<button type="button" class="btn-add" data-cmemo-add="' + esc(c.id) + '">추가</button>' +
+      '</div>' +
+      '</div>';
+    var actionBox = '<div class="cactbox" data-cactbox="' + esc(c.id) + '" role="group" aria-label="📞 통화 · 메모 · 다음 연락">' +
+      '<p class="cacttitle">📞 통화 · 메모 · 다음 연락</p>' +
+      callHTML + nextHTML + memoAddHTML +
+      '</div>';
+    var fuHTML = "";
+    if (c.followupAt && c.callStatus !== "done") {
+      var fuShort = c.followupAt.slice(5, 7) + "/" + c.followupAt.slice(8, 10) + " " + c.followupAt.slice(11, 16);
+      fuHTML = '<p class="cfollowup">🔁 2시간 뒤 재알림: ' + esc(fuShort) + '</p>';
+    }
+    var facts = "";
+    var ga = [];
+    if (c.gender) ga.push(c.gender);
+    if (c.age) ga.push(c.age);
+    if (c.phone) facts += '<div><dt>연락처</dt><dd>' + esc(c.phone) + '</dd></div>';
+    if (c.owner) facts += '<div><dt>담당자</dt><dd>' + esc(c.owner) + '</dd></div>';
+    if (ga.length) facts += '<div><dt>성별·나이</dt><dd>' + esc(ga.join(" · ")) + '</dd></div>';
+    if (c.propertyTypes && c.propertyTypes.length) {
+      var propLabels = c.propertyTypes.map(function (p) { return (p === "기타" && c.propertyTypeEtc) ? ("기타(" + c.propertyTypeEtc + ")") : p; });
+      facts += '<div><dt>희망 유형</dt><dd>' + esc(propLabels.join(" · ")) + '</dd></div>';
+    }
+    if (c.region) facts += '<div><dt>희망 지역</dt><dd>' + esc(c.region) + '</dd></div>';
+    if (c.budget) facts += '<div><dt>예산</dt><dd>' + esc(c.budget) + '</dd></div>';
+    if (c.rooms) facts += '<div><dt>방·구조</dt><dd>' + esc(c.rooms) + '</dd></div>';
+    if (c.moveIn) facts += '<div><dt>입주 희망</dt><dd>' + esc(c.moveIn) + '</dd></div>';
+    if (c.etc) facts += '<div><dt>기타</dt><dd>' + esc(c.etc) + '</dd></div>';
 
-    var body = "";
-    if (open) {
-      var facts = [];
-      function cf(label, val, wide) {
-        val = s(val);
-        if (!val) return;
-        facts.push('<div class="wk-fact' + (wide ? " is-wide" : "") + '"><dt>' + esc(label) + '</dt><dd>' + esc(val) + '</dd></div>');
-      }
-      cf("담당자", owner);
-      cf("연락처", phoneDisp);
-      cf("구분", c.crm_kind);
-      cf("거래 유형", c.deal_type);
-      cf("희망 유형", props);
-      cf("희망 지역", c.interest, true);
-      cf("예산", c.budget);
-      cf("방·구조", c.rooms);
-      cf("입주 희망", c.move_in);
-      cf("성별·나이", [s(c.gender), s(c.age_group)].filter(Boolean).join(" · "));
-      cf("다음 연락", s(c.next_contact) ? (s(c.next_contact) + (s(c.next_contact_time) ? " " + s(c.next_contact_time) : "")) : "");
-      cf("기타", c.etc, true);
-      var factsHTML = '<dl class="sfacts custfacts">' + (facts.join("") || '<div class="wk-fact is-wide"><dt>정보</dt><dd>—</dd></div>') + '</dl>';
-
-      var memos = custMemos(c);
-      var joined = memos.map(function (m) { return m.text; }).join("\n");
-      var memoDiff = s(c.memo) && s(c.memo) !== joined;
-      var memoHTML = "";
-      if (memos.length) {
-        memoHTML += '<div class="custmemo"><b class="custmemo-title">📝 상담 메모 ' + memos.length + '건</b><ul>' + memos.map(function (m) {
-          return '<li>' + (m.at ? '<span class="at">' + esc(m.at) + '</span>' : '') + esc(m.text) + '</li>';
-        }).join("") + '</ul></div>';
-      }
-      if (memoDiff) memoHTML += '<div class="memobox"><b>📝 메모</b>' + esc(c.memo) + '</div>';
-
-      var mtgs = Array.isArray(c.meetings) ? c.meetings.filter(function (m) { return m && (s(m.date) || s(m.memo)); }) : [];
-      var mtgHTML = mtgs.length ? '<div class="custmtg"><b>🤝 미팅 이력 ' + mtgs.length + '차</b><ul>' + mtgs.map(function (m) {
-        return '<li><b>' + esc(s(m.round) || "") + '차' + (s(m.date) ? ' · ' + esc(m.date) : '') + '</b> ' + esc(s(m.memo)) + '</li>';
-      }).join("") + '</ul></div>' : "";
-
-      var ct = (c.contract && typeof c.contract === "object") ? c.contract : null;
-      var ctBits = [];
-      if (ct) {
-        ["name", "phone", "agency", "address", "amount", "date", "midPayment", "balanceDate", "fee"].forEach(function (k) { if (s(ct[k])) ctBits.push(s(ct[k])); });
-      }
-      var ctHTML = ctBits.length ? '<div class="memobox"><b>📝 계약 정보</b>' + esc(ctBits.join(" · ")) + '</div>' : "";
-
-      var delBtn = web.custDelConfirm === id
-        ? '<button type="button" class="dealbtn del is-confirm" data-cust-del-yes="' + esc(id) + '">삭제 확인</button>' +
-          '<button type="button" class="dealbtn" data-cust-del-no="' + esc(id) + '">취소</button>'
-        : '<button type="button" class="dealbtn del" data-cust-del="' + esc(id) + '">🗑️ 삭제</button>';
-      var stageOpts = CUST_STAGES.map(function (x) { return '<option' + (x === st ? " selected" : "") + '>' + esc(x) + '</option>'; }).join("");
-
-      body = '<div class="cardbody" id="custBody_' + esc(id) + '">' + factsHTML + memoHTML + mtgHTML + ctHTML +
-        '<div class="custacts"><label for="custStage_' + esc(id) + '">상태 변경</label>' +
-        '<select class="custstage" id="custStage_' + esc(id) + '" data-cust-stage="' + esc(id) + '" aria-label="' + esc((s(c.name) || "고객") + " 상태 변경") + '">' + stageOpts + '</select>' +
-        '<button type="button" class="dealbtn" data-cust-edit="' + esc(id) + '">✏️ 수정</button>' + delBtn + '</div>' +
-        '</div>';
+    var memosHTML = "";
+    if (c.memos.length) {
+      memosHTML = '<ul class="cmemos">' + c.memos.map(function (m) {
+        var mid = String(m.id);
+        if (cardMemoEdit && cardMemoEdit.cid === c.id && cardMemoEdit.mid === mid) {
+          var taId = "cmemoedit_" + c.id + "_" + mid;
+          var errId = "cmemoerr_" + c.id + "_" + mid;
+          return '<li class="is-editing" data-memo-id="' + esc(mid) + '"><span class="cat">[' + esc(m.at) + ']</span>' +
+            '<textarea id="' + esc(taId) + '" class="cmemotextarea" data-cmemo-text="' + esc(c.id) + '" data-cmemo-mid="' + esc(mid) + '" rows="3" aria-label="상담 메모 수정">' + esc(m.text) + '</textarea>' +
+            '<p class="cmemoerr" id="' + esc(errId) + '" aria-live="polite"></p>' +
+            '<div class="cmemoeditacts">' +
+              '<button type="button" class="btn-add" data-cmemo-save="' + esc(c.id) + '" data-cmemo-id="' + esc(mid) + '">저장</button>' +
+              '<button type="button" class="btn-ghost" data-cmemo-cancel="' + esc(c.id) + '" data-cmemo-id="' + esc(mid) + '">취소</button>' +
+            '</div></li>';
+        }
+        return '<li data-memo-id="' + esc(mid) + '"><span class="cat">[' + esc(m.at) + ']</span><span class="ctxt">' + esc(m.text) + '</span>' +
+          '<button type="button" class="cmemo-edit" data-cmemo-edit="' + esc(c.id) + '" data-cmemo-id="' + esc(mid) + '" aria-label="메모 수정">수정</button>' +
+          '<button type="button" data-cmemo-del="' + esc(c.id) + '" data-cmemo-id="' + esc(mid) + '" aria-label="메모 삭제">×</button></li>';
+      }).join("") + '</ul>';
     }
 
-    return '<article class="ccard' + (open ? " is-open" : "") + (c.is_new === true ? " is-new" : "") + '" data-cid="' + esc(id) + '" data-cowner="' + esc(owner) + '" data-cstage="' + esc(st) + '">' +
-      '<div class="card-top"><span class="serial">' + esc(serial) + '</span><span class="badges">' + badges.join("") + '</span></div>' +
-      '<h3 class="ctitle">' + esc(s(c.name) || "이름 미입력") + '</h3>' +
-      (subBits.length ? '<p class="csub">' + esc(subBits.join(" · ")) + '</p>' : "") +
-      telHTML + sumHTML +
-      '<div class="quickrow"><button type="button" class="qbtn toggle" data-cust-expand="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="custBody_' + esc(id) + '">' + (open ? '상세 접기 <span aria-hidden="true">▲</span>' : '상세 보기 <span aria-hidden="true">▾</span>') + '</button></div>' +
-      body + '</article>';
+    var dg = customerPhoneDigits(c.phone);
+    var telHTML = "";
+    if (!c.isSample && dg.length >= 9) {
+      telHTML = '<a class="cphone" href="tel:' + esc(dg) + '">📞 전화 걸기</a>';
+    }
+    var phoneLineHTML = "";
+    if (!c.isSample && dg.length >= 9) {
+      var phDisp = customerPhoneDisplay(c.phone);
+      phoneLineHTML = '<p class="cphone-line"><a class="cphone-link" href="tel:' + esc(dg) + '" aria-label="' + esc((c.name || "고객") + "님 전화 걸기 " + phDisp) + '"><span class="cphone-ico" aria-hidden="true">📞</span><span class="cphone-num">' + esc(phDisp) + '</span></a></p>';
+    }
+
+    var lastRound = custLastRound(c);
+    var meetBadge = lastRound > 0 ? '<span class="cbadge cb-meet">🤝 미팅 ' + esc(lastRound) + '차</span>' : "";
+    var signBadge = c.contract ? '<span class="cbadge cb-signed">✅ 계약 완료</span>' : "";
+    var flagRowHTML = (meetBadge || signBadge) ? '<div class="cflagrow">' + meetBadge + signBadge + '</div>' : "";
+    var dealActsHTML = '<div class="cdealacts" role="group" aria-label="🤝 미팅 · 📝 계약">' +
+      '<button type="button" class="cactbtn cmeetbtn" data-cmeet-add="' + esc(c.id) + '">🤝 ' + (lastRound + 1) + '차 미팅</button>' +
+      (c.contract
+        ? '<button type="button" class="cactbtn ccontractbtn is-signed" data-ccontract-open="' + esc(c.id) + '">✏️ 계약 수정</button>'
+        : '<button type="button" class="cactbtn ccontractbtn" data-ccontract-open="' + esc(c.id) + '">📝 계약</button>') +
+      '</div>';
+    var meetBoxHTML = "";
+    if (c.meetings.length) {
+      meetBoxHTML = '<div class="cmeetbox" data-cmeetbox="' + esc(c.id) + '">' +
+        '<p class="cacttitle">🤝 미팅 이력</p>' +
+        '<ul class="cmeetlist">' + c.meetings.slice().sort(function (a, b) { return b.round - a.round; }).map(function (mt) {
+          var mr = mt.round;
+          if (meetEdit && meetEdit.cid === c.id && meetEdit.round === mr) {
+            return '<li class="is-editing"><div class="cmeetform">' +
+              '<span class="cmeetround">' + mr + '차</span>' +
+              '<input id="cmeetdate_' + esc(c.id) + '_' + mr + '" class="cmeetdatein" type="date" value="' + esc(mt.date || "") + '" aria-label="' + mr + '차 미팅 날짜">' +
+              '<input id="cmeetmemo_' + esc(c.id) + '_' + mr + '" class="cmeetmemoin" type="text" value="' + esc(mt.memo || "") + '" placeholder="미팅 메모 (예: 매물 2건 확인, 조건 조정)" autocomplete="off" aria-label="' + mr + '차 미팅 메모">' +
+              '<p class="cmeeterr" id="cmeeterr_' + esc(c.id) + '_' + mr + '" aria-live="polite"></p>' +
+              '<div class="cmeetacts">' +
+                '<button type="button" class="btn-add" data-cmeet-save="' + esc(c.id) + '" data-cmeet-round="' + mr + '">저장</button>' +
+                '<button type="button" class="btn-ghost" data-cmeet-cancel="' + esc(c.id) + '">취소</button>' +
+              '</div>' +
+            '</div></li>';
+          }
+          var delWait = meetDelConfirm && meetDelConfirm.cid === c.id && meetDelConfirm.round === mr;
+          return '<li><div class="cmeetrow">' +
+            '<span class="cmeetround">' + mr + '차</span>' +
+            '<span class="cmeetdate">' + esc(mt.date || "날짜 없음") + '</span>' +
+            '<span class="cmeetmemo">' + (mt.memo ? esc(mt.memo) : '<em class="cmeetnomemo">메모 없음</em>') + '</span>' +
+            '<button type="button" class="cmeetib" data-cmeet-edit="' + esc(c.id) + '" data-cmeet-round="' + mr + '" aria-label="' + mr + '차 미팅 수정">✏️</button>' +
+            '<button type="button" class="cmeetib cmeetdel' + (delWait ? " is-confirm" : "") + '" data-cmeet-del="' + esc(c.id) + '" data-cmeet-round="' + mr + '" aria-label="' + mr + '차 미팅 삭제">' + (delWait ? "정말 삭제?" : "×") + '</button>' +
+            '</div></li>';
+        }).join("") + '</ul></div>';
+    }
+    var contractFormHTML = "";
+    if (contractEditId === c.id) {
+      var cfc = c.contract || { name: c.name || "", phone: c.phone || "", agency: "", address: "", amount: "", date: "", midPayment: "", balanceDate: "", fee: "" };
+      var cfcEdit = !!c.contract;
+      contractFormHTML = '<div class="ccform" data-ccform="' + esc(c.id) + '" role="group" aria-label="계약 내용 입력·수정">' +
+        '<p class="cacttitle">' + (cfcEdit ? "✏️ 계약 내용 수정" : "📝 계약 내용 입력") + '</p>' +
+        '<div class="ccgrid">' +
+          ccField(c.id, "name", "이름", "text", cfc.name, "예) 홍길동", false) +
+          ccField(c.id, "phone", "연락처", "tel", cfc.phone, "예) 010-1234-5678", false) +
+          ccField(c.id, "agency", "계약한 부동산", "text", cfc.agency, "예) 더조은부동산 · 공동중개 상호", true) +
+          ccField(c.id, "address", "주소지", "text", cfc.address, "예) 서울 양천구 신월동 123-4 301호", true) +
+          ccField(c.id, "amount", "계약금액", "text", cfc.amount, "예) 매매 2억 2,500만 · 보증금 3,000/월 60", true) +
+          ccField(c.id, "date", "계약일", "date", cfc.date, "", false) +
+          ccField(c.id, "balanceDate", "잔금일", "date", cfc.balanceDate, "", false) +
+          ccField(c.id, "midPayment", "중도금", "text", cfc.midPayment, "예) 5,000만 (2027-01-15)", true) +
+          ccField(c.id, "fee", "수수료", "text", cfc.fee, "예) 250만 원 (직접 입력)", true) +
+        '</div>' +
+        '<p class="cmeeterr" id="ccerr_' + esc(c.id) + '" aria-live="polite"></p>' +
+        '<div class="ccformfoot">' +
+          '<button type="button" class="btn-add" data-ccontract-save="' + esc(c.id) + '">' + (cfcEdit ? "수정 저장" : "계약 저장") + '</button>' +
+          '<button type="button" class="btn-ghost" data-ccontract-cancel="' + esc(c.id) + '">취소</button>' +
+        '</div>' +
+        '</div>';
+    }
+    var contractBoxHTML = "";
+    if (c.contract && contractEditId !== c.id) {
+      var ct = c.contract;
+      var cdelWait = contractDelConfirm === c.id;
+      contractBoxHTML = '<div class="ccontractbox" data-ccontractbox="' + esc(c.id) + '">' +
+        '<div class="ccontracthead"><p class="cacttitle">📝 계약 정보</p>' +
+          '<button type="button" class="cceditbtn" data-ccontract-open="' + esc(c.id) + '">✏️ 수정</button></div>' +
+        '<dl class="ccontractfacts">' +
+          contractFact("이름", ct.name) +
+          contractFact("연락처", ct.phone) +
+          contractFact("계약한 부동산", ct.agency) +
+          contractFact("주소지", ct.address) +
+          contractFact("계약금액", ct.amount) +
+          contractFact("계약일", ct.date) +
+          contractFact("중도금", ct.midPayment) +
+          contractFact("잔금일", ct.balanceDate) +
+          contractFact("수수료", ct.fee) +
+        '</dl>' +
+        '<div class="ccontractfoot"><button type="button" class="ccdelbtn' + (cdelWait ? " is-confirm" : "") + '" data-ccontract-del="' + esc(c.id) + '">' + (cdelWait ? "정말 계약 취소할까요? 다시 누르면 취소돼요" : "계약 취소") + '</button></div>' +
+        '</div>';
+    }
+    var dealBadge = c.dealType ? ' <span class="cbadge cb-deal">' + esc(c.dealType) + '</span>' : "";
+    var newRowHTML = c.isNew === true
+      ? '<div class="cnewrow"><span class="cnew-badge">NEW</span><button type="button" class="cnewok" data-cnew-ok="' + esc(c.id) + '">✓ 확인</button></div>'
+      : "";
+    // 📂 접힘 요약 — 예산·희망 조건 핵심 1~2줄 (공유 매물장 카드의 '희망 금액' 박스와 같은 자리)
+    var sumCond = "";
+    if (c.propertyTypes && c.propertyTypes.length) {
+      var sumProps = c.propertyTypes.map(function (p) { return (p === "기타" && c.propertyTypeEtc) ? ("기타(" + c.propertyTypeEtc + ")") : p; });
+      sumCond += '<span class="csum-k">유형</span>' + esc(sumProps.join(" · "));
+    }
+    if (c.region) sumCond += (sumCond ? ' <i class="csum-dot">·</i> ' : '') + '<span class="csum-k">지역</span>' + esc(c.region);
+    if (c.rooms) sumCond += (sumCond ? ' <i class="csum-dot">·</i> ' : '') + '<span class="csum-k">방</span>' + esc(c.rooms);
+    var sumHTML = "";
+    if (c.budget || sumCond) {
+      sumHTML = '<p class="csum">' +
+        (c.budget ? '<span class="csum-b"><span class="csum-k">예산</span><b>' + esc(c.budget) + '</b></span>' : '') +
+        (c.budget && sumCond ? ' <i class="csum-dot">·</i> ' : '') +
+        (sumCond ? '<span class="csum-c">' + sumCond + '</span>' : '') + '</p>';
+    }
+    var isOpen = custIsOpen(c.id);
+    var toggleHTML = '<button type="button" class="ctoggle" data-ctoggle="' + esc(c.id) + '" aria-expanded="' + (isOpen ? "true" : "false") + '" aria-controls="cdetail_' + esc(c.id) + '">' +
+      (isOpen ? '상세 접기 <span class="ctg-caret" aria-hidden="true">▲</span>' : '상세 보기 <span class="ctg-caret" aria-hidden="true">▾</span>') + '</button>';
+    var detailHTML = '<div class="cdetail" id="cdetail_' + esc(c.id) + '"' + (isOpen ? '' : ' hidden') + '>' +
+      dealActsHTML +
+      contractFormHTML +
+      meetBoxHTML +
+      contractBoxHTML +
+      (facts ? '<dl class="sfacts">' + facts + '</dl>' : "") +
+      memosHTML +
+      actionBox +
+      '<div class="cacts">' + telHTML +
+        '<button type="button" class="btn-ghost" data-cedit="' + esc(c.id) + '">수정</button>' +
+        '<button type="button" class="btn-del" data-cdel="' + esc(c.id) + '">삭제</button>' +
+      '</div>' +
+      '</div>';
+    return '<article class="card ccard' + (c.isNew === true ? " is-new" : "") + (isOpen ? " is-open" : "") + '" data-cid="' + esc(c.id) + '" data-cust-stage="' + esc(c.stage) + '" data-call-status="' + esc(c.callStatus) + '" data-cust-deal="' + esc(c.dealType) + '">' +
+      newRowHTML +
+      '<div class="card-top"><span class="serial">' + (c.isSample ? "샘플 고객" : "고객 " + fmtDot(new Date(c.ts || Date.now()))) + '</span>' +
+        '<span><span class="cbadge cb-kind">' + esc(c.kind) + '</span>' + dealBadge + ' <span class="cbadge ' + (CUSTOMER_STAGE_BADGE[c.stage] || "cb-new") + '">' + esc(c.stage) + '</span></span></div>' +
+      flagRowHTML +
+      '<h3 class="ctitle' + (c.name ? "" : " is-noname") + '">' + esc(c.name || "(이름 미입력)") + '</h3>' +
+      ((c.source || c.owner) ? '<p class="csub">' + (c.source ? '유입 경로 · ' + esc(c.source) : '') + (c.source && c.owner ? ' · ' : '') + (c.owner ? '담당 · ' + esc(c.owner) : '') + '</p>' : "") +
+      phoneLineHTML +
+      '<p class="cnext"><span>다음 연락</span> <b>' + esc(nextText) + '</b> ' + dueHTML + '</p>' +
+      fuHTML +
+      sumHTML +
+      toggleHTML +
+      detailHTML +
+    '</article>';
   }
+
   function renderCustomers() {
-    var active = custActiveList();
-    var nEl = $("webTabCustN"); if (nEl) nEl.textContent = active.length;
-    var f = web.custFilter;
-    var owners = CUST_OWNERS.slice();
-    active.forEach(function (c) { var o = custOwner(c); if (owners.indexOf(o) < 0) owners.push(o); });
-    var counts = {}; owners.forEach(function (o) { counts[o] = 0; });
-    active.forEach(function (c) { var o = custOwner(c); counts[o] = (counts[o] || 0) + 1; });
-    var chips = '<button class="chip' + (f.owner === "전체" ? " on" : "") + '" type="button" data-cust-owner="전체" aria-pressed="' + (f.owner === "전체") + '">전체 <b>' + active.length + '</b></button>';
-    owners.forEach(function (o) {
-      chips += '<button class="chip' + (f.owner === o ? " on" : "") + '" type="button" data-cust-owner="' + esc(o) + '" aria-pressed="' + (f.owner === o) + '">' + esc(o) + ' <b>' + (counts[o] || 0) + '</b></button>';
+    var all = allCustomers();
+    var webTabN = document.getElementById("webTabCustN");
+    if (webTabN) webTabN.textContent = all.length;
+    var custListBox = document.getElementById("custList");
+    if (!web.custLoaded) { if (custListBox) custListBox.innerHTML = '<p class="empty">고객을 불러오는 중…</p>'; return; }
+    var tabCount = document.getElementById("cCust");
+    if (tabCount) tabCount.textContent = all.length;
+    var newN = 0;
+    for (var ni = 0; ni < all.length; ni++) if (all[ni].isNew === true) newN++;
+    var newBadgeEl = document.getElementById("cCustNew");
+    if (newBadgeEl) {
+      newBadgeEl.hidden = newN <= 0;
+      newBadgeEl.textContent = newN > 99 ? "99+" : String(newN);
+    }
+    var newBannerEl = document.getElementById("custNewBanner");
+    if (newBannerEl) newBannerEl.hidden = newN <= 0;
+    var newBannerTextEl = document.getElementById("custNewBannerText");
+    if (newBannerTextEl) newBannerTextEl.textContent = "🔔 새로운 문의가 " + newN + "건 왔어요!";
+
+    var stageCounts = {};
+    CUSTOMER_STAGES.forEach(function (s) { stageCounts[s] = 0; });
+    var dealCounts = {};
+    CUSTOMER_DEAL_TYPES.forEach(function (d) { dealCounts[d] = 0; });
+    var todayN = 0, overN = 0, meetN = 0, contractN = 0;
+    all.forEach(function (c) {
+      if (stageCounts[c.stage] != null) stageCounts[c.stage]++;
+      if (c.dealType && dealCounts[c.dealType] != null) dealCounts[c.dealType]++;
+      if (c.meetings && c.meetings.length) meetN++;
+      if (c.contract) contractN++;
+      var du = custDue(c);
+      if (du.state === "today") todayN++;
+      else if (du.state === "overdue") overN++;
     });
-    $("custOwnerChips").innerHTML = chips;
-    var rows = custFiltered();
-    $("custList").innerHTML = rows.map(customerCardHTML).join("");
-    $("custEmpty").hidden = rows.length > 0;
-    $("custCount").innerHTML = "<b>" + rows.length + "건</b> 표시 중" + (f.owner !== "전체" ? " · 담당 " + esc(f.owner) : "") + (s(f.q) ? " · 검색 ‘" + esc(f.q) + "’" : "");
+
+    var chips = document.getElementById("custStageChips");
+    if (chips) {
+      var html = '<button type="button" class="cchip' + (custStageFilter === "전체" ? " on" : "") + '" data-cstage="전체" aria-pressed="' + (custStageFilter === "전체" ? "true" : "false") + '">전체 <b>' + all.length + '</b></button>';
+      html += CUSTOMER_STAGES.map(function (s) {
+        var on = custStageFilter === s;
+        return '<button type="button" class="cchip' + (on ? " on" : "") + '" data-cstage="' + esc(s) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(s) + ' <b>' + stageCounts[s] + '</b></button>';
+      }).join("");
+      chips.innerHTML = html;
+    }
+    var dchips = document.getElementById("custDealFilter");
+    if (dchips) {
+      var dhtml = '<button type="button" class="cchip' + (custDealFilter === "" ? " on" : "") + '" data-cdeal-filter="" aria-pressed="' + (custDealFilter === "" ? "true" : "false") + '">전체 <b>' + all.length + '</b></button>';
+      dhtml += CUSTOMER_DEAL_TYPES.map(function (d) {
+        var on = custDealFilter === d;
+        return '<button type="button" class="cchip' + (on ? " on" : "") + '" data-cdeal-filter="' + esc(d) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(d) + ' <b>' + dealCounts[d] + '</b></button>';
+      }).join("");
+      dchips.innerHTML = dhtml;
+    }
+    var qchips = document.getElementById("custQuickFilter");
+    if (qchips) {
+      var qhtml = '<button type="button" class="cchip' + (custQuickFilter === "" ? " on" : "") + '" data-cquick="" aria-pressed="' + (custQuickFilter === "" ? "true" : "false") + '">전체 <b>' + all.length + '</b></button>';
+      qhtml += '<button type="button" class="cchip cq-meet' + (custQuickFilter === "meeting" ? " on" : "") + '" data-cquick="meeting" aria-pressed="' + (custQuickFilter === "meeting" ? "true" : "false") + '">🤝 미팅 <b>' + meetN + '</b></button>';
+      qhtml += '<button type="button" class="cchip cq-signed' + (custQuickFilter === "contract" ? " on" : "") + '" data-cquick="contract" aria-pressed="' + (custQuickFilter === "contract" ? "true" : "false") + '">✅ 계약 <b>' + contractN + '</b></button>';
+      qchips.innerHTML = qhtml;
+    }
+    var ochips = document.getElementById("custOwnerFilter");
+    if (ochips) {
+      var ownerCounts = {}, ownerList = CUSTOMER_OWNERS.slice();
+      all.forEach(function (c) {
+        var ow = c.owner || "미지정";
+        if (ownerList.indexOf(ow) < 0) ownerList.push(ow);
+        ownerCounts[ow] = (ownerCounts[ow] || 0) + 1;
+      });
+      var ohtml = '<button type="button" class="cchip' + (custOwnerFilter === "전체" ? " on" : "") + '" data-cowner="전체" aria-pressed="' + (custOwnerFilter === "전체" ? "true" : "false") + '">전체 <b>' + all.length + '</b></button>';
+      ohtml += ownerList.map(function (ow) {
+        var on = custOwnerFilter === ow;
+        return '<button type="button" class="cchip' + (on ? " on" : "") + '" data-cowner="' + esc(ow) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(ow) + ' <b>' + (ownerCounts[ow] || 0) + '</b></button>';
+      }).join("");
+      ochips.innerHTML = ohtml;
+    }
+    var td = document.getElementById("cDueToday");
+    if (td) td.textContent = todayN;
+    var od = document.getElementById("cDueOver");
+    if (od) od.textContent = overN;
+    var tdb = document.getElementById("cDueTodayBtn");
+    if (tdb) {
+      tdb.setAttribute("aria-pressed", custDueFilter === "today" ? "true" : "false");
+      if (tdb.classList) tdb.classList.toggle("on", custDueFilter === "today");
+    }
+    var odb = document.getElementById("cDueOverBtn");
+    if (odb) {
+      odb.setAttribute("aria-pressed", custDueFilter === "overdue" ? "true" : "false");
+      if (odb.classList) odb.classList.toggle("on", custDueFilter === "overdue");
+    }
+
+    var list = document.getElementById("custList");
+    if (!list) return;
+    var items = visibleCustomers();
+    if (!items.length) {
+      list.innerHTML = '<p class="empty">' + (all.length === 0
+        ? "등록된 고객이 없습니다. 위의 “새 고객 추가”로 고객을 등록해 보세요."
+        : "조건에 맞는 고객이 없습니다. 검색어나 필터를 바꿔 보세요.") + '</p>';
+      return;
+    }
+    list.innerHTML = items.map(customerCardHTML).join("");
   }
+
+  /* ---------- customer form ---------- */
+  function renderCustomerFormMemos() {
+    var box = document.getElementById("custFormMemos");
+    if (!box) return;
+    if (!formMemos.length) {
+      box.innerHTML = '<p class="fieldhint">아직 상담 메모가 없습니다.</p>';
+      return;
+    }
+    box.innerHTML = '<ul class="cmemos">' + formMemos.map(function (m, i) {
+      if (formMemoEditIdx === i) {
+        return '<li class="is-editing" data-memo-id="' + esc(m.id) + '"><span class="cat">[' + esc(m.at) + ']</span>' +
+          '<textarea id="cfmemoedit_' + i + '" class="cmemotextarea" data-cfmemo-text="' + i + '" rows="3" aria-label="상담 메모 수정">' + esc(m.text) + '</textarea>' +
+          '<p class="cmemoerr" id="cfmemoerr_' + i + '" aria-live="polite"></p>' +
+          '<div class="cmemoeditacts">' +
+            '<button type="button" class="btn-add" data-cfmemo-save="' + i + '">적용</button>' +
+            '<button type="button" class="btn-ghost" data-cfmemo-cancel="' + i + '">취소</button>' +
+          '</div></li>';
+      }
+      return '<li data-memo-id="' + esc(m.id) + '"><span class="cat">[' + esc(m.at) + ']</span><span class="ctxt">' + esc(m.text) + '</span>' +
+        '<button type="button" class="cmemo-edit" data-cfmemo-edit="' + i + '" aria-label="메모 수정">수정</button>' +
+        '<button type="button" data-cfmemo-del="' + i + '" aria-label="메모 삭제">×</button></li>';
+    }).join("") + '</ul>';
+  }
+
+  function renderCustomerDealChips() {
+    var box = document.getElementById("custDealChips");
+    if (!box) return;
+    var html = '<button type="button" class="cdeal cdeal-none' + (formDealType === "" ? " on" : "") + '" data-cdeal="" aria-pressed="' + (formDealType === "" ? "true" : "false") + '">미선택</button>';
+    html += CUSTOMER_DEAL_TYPES.map(function (d) {
+      var on = formDealType === d;
+      return '<button type="button" class="cdeal' + (on ? " on" : "") + '" data-cdeal="' + esc(d) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(d) + '</button>';
+    }).join("");
+    box.innerHTML = html;
+  }
+
+  function renderCustomerPropChips() {
+    var box = document.getElementById("custPropChips");
+    if (!box) return;
+    var propList = CUSTOMER_PROPERTY_TYPES.slice();
+    formPropertyTypes.forEach(function (p) { if (propList.indexOf(p) < 0) propList.push(p); });
+    box.innerHTML = propList.map(function (p) {
+      var on = formPropertyTypes.indexOf(p) >= 0;
+      return '<button type="button" class="cdeal' + (on ? " on" : "") + '" data-cprop="' + esc(p) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(p) + '</button>';
+    }).join("");
+    syncCustomerPropEtcVisibility();
+  }
+
+  // ‘기타’ 선택 시에만 직접 입력칸 표시
+  function syncCustomerPropEtcVisibility() {
+    var wrap = document.getElementById("custPropEtcWrap");
+    if (wrap) wrap.hidden = formPropertyTypes.indexOf("기타") < 0;
+  }
+
+  // 유입 경로 select 값 설정 — 저장된 값(예: '웹상담폼')이 목록에 없으면 임시 옵션으로 넣어, 수정·저장 때 유입 경로가 지워지지 않게 함
+  function setCustSourceSelect(src) {
+    var sel = document.getElementById("custSource");
+    if (!sel) return;
+    var v = String(src == null ? "" : src);
+    var old = sel.querySelector('option[data-cust-dyn="1"]');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (v) {
+      var found = false;
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) { found = true; break; }
+      if (!found) {
+        var op = document.createElement("option");
+        op.value = v;
+        op.textContent = v;
+        op.setAttribute("data-cust-dyn", "1");
+        sel.appendChild(op);
+      }
+    }
+    sel.value = v;
+  }
+
+  function setCustSelectDyn(selId, rawValue, fallback) {
+    var sel = document.getElementById(selId);
+    if (!sel) return;
+    var old = sel.querySelector('option[data-cust-dyn="1"]');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var v = String(rawValue == null ? "" : rawValue) || (fallback || "");
+    if (v) {
+      var found = false;
+      for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) { found = true; break; }
+      if (!found) {
+        var op = document.createElement("option");
+        op.value = v;
+        op.textContent = v;
+        op.setAttribute("data-cust-dyn", "1");
+        sel.appendChild(op);
+      }
+    }
+    sel.value = v;
+  }
+
+  function openCustomerForm(cust) {
+    var panel = document.getElementById("custFormPanel");
+    var btn = document.getElementById("openCustForm");
+    if (!panel) return;
+    editingCustId = cust ? cust.id : null;
+    document.getElementById("custFormTitle").textContent = cust ? "고객 수정" : "새 고객 추가";
+    document.getElementById("custName").value = cust ? cust.name : "";
+    document.getElementById("custGender").value = cust ? (cust.gender || "") : "";
+    document.getElementById("custAge").value = cust ? (cust.age || "") : "";
+    setCustSelectDyn("custKind", cust ? cust.kind : "매수", "매수");
+    setCustSelectDyn("custOwner", cust ? (cust.owner || "") : "", (web.me && CUSTOMER_OWNERS.indexOf(s(web.me.name)) >= 0) ? s(web.me.name) : CUSTOMER_OWNERS[0]);
+    formDealType = cust ? (cust.dealType || "") : "";
+    formPropertyTypes = cust && cust.propertyTypes ? cust.propertyTypes.slice() : [];
+    document.getElementById("custPropEtc").value = cust ? (cust.propertyTypeEtc || "") : "";
+    renderCustomerDealChips();
+    renderCustomerPropChips();
+    document.getElementById("custPhone").value = cust ? cust.phone : "";
+    setCustSourceSelect(cust ? cust.source : "");
+    document.getElementById("custRegion").value = cust ? cust.region : "";
+    document.getElementById("custBudget").value = cust ? cust.budget : "";
+    document.getElementById("custRooms").value = cust ? cust.rooms : "";
+    document.getElementById("custMoveIn").value = cust ? cust.moveIn : "";
+    document.getElementById("custEtc").value = cust ? cust.etc : "";
+    document.getElementById("custStage").value = cust ? cust.stage : "신규";
+    document.getElementById("custCall").value = cust ? cust.callStatus : "pending";
+    document.getElementById("custNext").value = cust ? cust.nextContact : "";
+    document.getElementById("custNextTime").value = cust ? (cust.nextContactTime || "") : "";
+    document.getElementById("custMemoLine").value = "";
+    document.getElementById("custMsg").textContent = "";
+    formMatches = [];
+    formMemos = cust ? cust.memos.map(function (m) { return { id: m.id, at: m.at, text: m.text }; }) : [];
+    formMemoEditIdx = -1;
+    renderCustomerFormMemos();
+    panel.hidden = false;
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    document.getElementById("custName").focus();
+    try { if (panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  }
+
+  function closeCustomerForm() {
+    var panel = document.getElementById("custFormPanel");
+    var btn = document.getElementById("openCustForm");
+    if (panel) panel.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    editingCustId = null;
+    formDealType = "";
+    formPropertyTypes = [];
+    var petc = document.getElementById("custPropEtc");
+    if (petc) petc.value = "";
+    var petcWrap = document.getElementById("custPropEtcWrap");
+    if (petcWrap) petcWrap.hidden = true;
+    formMatches = [];
+    formMemos = [];
+    formMemoEditIdx = -1;
+    var m = document.getElementById("custMsg");
+    if (m) m.textContent = "";
+  }
+
+  function addFormMemo() {
+    var line = document.getElementById("custMemoLine");
+    var txt = line ? String(line.value || "").trim() : "";
+    if (!txt) return;
+    var now = new Date();
+    var ts = Date.now();
+    var mid = String(ts);
+    var n = 1;
+    while (true) {
+      var dup = false;
+      for (var i = 0; i < formMemos.length; i++) if (String(formMemos[i].id) === mid) dup = true;
+      if (!dup) break;
+      mid = ts + "-" + (n++);
+    }
+    formMemos.push({ id: mid, at: fmtStamp(now), text: txt });
+    if (line) line.value = "";
+    formMemoEditIdx = -1;
+    renderCustomerFormMemos();
+  }
+
+  // 폼 안 메모 인라인 수정: 적용(타임스탬프 보존) / 취소 / 빈 문자열 방지
+  function saveFormMemoEdit(i) {
+    if (i < 0 || i >= formMemos.length) return false;
+    var ta = document.getElementById("cfmemoedit_" + i);
+    if (!ta) return false;
+    var txt = String(ta.value == null ? "" : ta.value).trim();
+    if (!txt) {
+      var errEl = document.getElementById("cfmemoerr_" + i);
+      if (errEl) errEl.textContent = "메모 내용을 비울 수 없어요. 지우려면 × 를 눌러 주세요.";
+      return false;
+    }
+    formMemos[i].text = txt;
+    formMemoEditIdx = -1;
+    renderCustomerFormMemos();
+    return true;
+  }
+
+  // 카드 안 메모 인라인 수정: 저장(즉시 저장, 타임스탬프 보존) / 취소 / 빈 문자열 방지
+  function saveCardMemoEdit(cid, mid) {
+    var c = findCustomer(cid);
+    var midv = String(mid == null ? "" : mid);
+    var memo = null;
+    if (c) {
+      for (var i = 0; i < c.memos.length; i++) {
+        if (String(c.memos[i].id) === midv) { memo = c.memos[i]; break; }
+      }
+    }
+    if (!c || !memo) {
+      cardMemoEdit = null;
+      renderCustomers();
+      return false;
+    }
+    var ta = document.getElementById("cmemoedit_" + cid + "_" + midv);
+    if (!ta) return false;
+    var txt = String(ta.value == null ? "" : ta.value).trim();
+    if (!txt) {
+      var errEl = document.getElementById("cmemoerr_" + cid + "_" + midv);
+      if (errEl) errEl.textContent = "메모 내용을 비울 수 없어요. 지우려면 × 를 눌러 주세요.";
+      return false;
+    }
+    memo.text = txt;
+    cardMemoEdit = null;
+    writeCustomer(c);
+    renderCustomers();
+    return true;
+  }
+
+  function addQuickMemo(cid, text) {
+    var c = findCustomer(cid);
+    var txt = String(text == null ? "" : text).trim();
+    if (!c || !txt) return;
+    addMemoToRecord(c, txt);
+    writeCustomer(c);
+    renderCustomers();
+    var inp = document.getElementById("cmemo_" + cid);
+    if (inp) inp.value = "";
+  }
+
+  // 카드 안 ‘다음 연락 잡기’ 인라인 저장 — 날짜/시간 비어 있어도 각각 저장 허용
+  function saveInlineNext(cid, dateStr, timeStr) {
+    var c = findCustomer(cid);
+    if (!c) return false;
+    var dv = String(dateStr == null ? "" : dateStr).trim();
+    var tv = String(timeStr == null ? "" : timeStr).trim();
+    var msgEl = document.getElementById("cnextmsg_" + cid);
+    if (dv && !custValidYmd(dv)) {
+      if (msgEl) msgEl.textContent = "날짜는 YYYY-MM-DD 형식으로 넣어 주세요.";
+      return false;
+    }
+    if (tv && !custValidHm(tv)) {
+      if (msgEl) msgEl.textContent = "시간은 HH:MM 형식으로 넣어 주세요.";
+      return false;
+    }
+    if (msgEl) msgEl.textContent = "";
+    c.nextContact = dv;
+    c.nextContactDate = dv;
+    c.nextContactTime = tv;
+    writeCustomer(c);
+    renderCustomers();
+    return true;
+  }
+
+  // 원탭 단축: +2시간 뒤(지금+2시간) / 내일 10:00 — 즉시 저장(미완료면 followupAt +2시간 자동)
+  function applyQuickNext(cid, kind) {
+    var c = findCustomer(cid);
+    if (!c) return;
+    var dateStr = "";
+    var timeStr = "";
+    if (kind === "plus2") {
+      var d = new Date(Date.now() + 2 * 60 * 60 * 1000);
+      dateStr = fmtYmd(d);
+      timeStr = pad(d.getHours()) + ":" + pad(d.getMinutes());
+    } else if (kind === "t10") {
+      var t = new Date();
+      t.setDate(t.getDate() + 1);
+      dateStr = fmtYmd(t);
+      timeStr = "10:00";
+    } else {
+      return;
+    }
+    c.nextContact = dateStr;
+    c.nextContactDate = dateStr;
+    c.nextContactTime = timeStr;
+    writeCustomer(c);
+    renderCustomers();
+  }
+
+  function saveCustomer() {
+    var msg = document.getElementById("custMsg");
+    var name = fval("custName");
+    var next = fval("custNext");
+    if (next && !custValidYmd(next)) {
+      msg.textContent = "다음 연락 예정일은 YYYY-MM-DD 형식으로 넣어 주세요.";
+      document.getElementById("custNext").focus();
+      return;
+    }
+    var nextTime = fval("custNextTime");
+    if (nextTime && !custValidHm(nextTime)) {
+      msg.textContent = "다음 연락 시간은 HH:MM 형식으로 넣어 주세요.";
+      document.getElementById("custNextTime").focus();
+      return;
+    }
+    var genderRaw = fval("custGender");
+    var gender = (genderRaw === "남" || genderRaw === "여") ? genderRaw : "";
+    var age = fval("custAge");
+    var newCall = normCallStatus(fval("custCall"));
+    var existing = editingCustId ? findCustomer(editingCustId) : null;
+    var checkedAt = "";
+    if (existing) {
+      checkedAt = existing.callCheckedAt || "";
+      if (newCall !== existing.callStatus) checkedAt = fmtStamp(new Date());
+    } else if (newCall !== "pending") {
+      checkedAt = fmtStamp(new Date());
+    }
+    // 수정 중인 폼 메모 textarea 가 열려 있으면 ‘적용’을 누르지 않아도 저장 시 자동 반영
+    if (formMemoEditIdx >= 0 && formMemoEditIdx < formMemos.length) {
+      var mta = document.getElementById("cfmemoedit_" + formMemoEditIdx);
+      if (mta) {
+        var mtxt = String(mta.value == null ? "" : mta.value).trim();
+        if (!mtxt) {
+          msg.textContent = "수정 중인 상담 메모 내용을 입력해 주세요. 지우려면 × 를 눌러 주세요.";
+          if (mta.focus) mta.focus();
+          return;
+        }
+        formMemos[formMemoEditIdx].text = mtxt;
+      }
+    }
+    var id = editingCustId || String(Date.now());
+    if (!editingCustId) {
+      var all = allCustomers();
+      var k = 1;
+      var baseId = id;
+      while (true) {
+        var clash = false;
+        for (var i = 0; i < all.length; i++) if (all[i].id === id) clash = true;
+        if (!clash) break;
+        id = baseId + "-" + (k++);
+      }
+    }
+    var memos = formMemos.map(function (m) { return { id: m.id, at: m.at, text: m.text }; });
+    var rec = normalizeCustomer({
+      id: id,
+      isSample: id === SAMPLE_CUSTOMER_ID,
+      owner: fval("custOwner") || (existing ? existing.owner : ""),
+      isNew: existing ? existing.isNew === true : false,
+      name: name,
+      gender: gender,
+      age: age,
+      kind: fval("custKind"),
+      dealType: formDealType,
+      propertyTypes: formPropertyTypes.slice(),
+      propertyTypeEtc: formPropertyTypes.indexOf("기타") >= 0 ? fval("custPropEtc") : "",
+      phone: fval("custPhone"),
+      source: fval("custSource"),
+      region: fval("custRegion"),
+      budget: fval("custBudget"),
+      rooms: fval("custRooms"),
+      moveIn: fval("custMoveIn"),
+      etc: fval("custEtc"),
+      stage: fval("custStage"),
+      nextContact: next,
+      nextContactTime: nextTime,
+      callStatus: newCall,
+      callCheckedAt: checkedAt,
+      matches: formMatches.slice(),
+      meetings: existing && existing.meetings ? existing.meetings : [],
+      contract: existing && existing.contract ? existing.contract : null,
+      memos: memos,
+      ts: existing ? existing.ts : Date.now()
+    });
+    writeCustomer(rec);
+    closeCustomerForm();
+    renderCustomers();
+  }
+
+  /* ---------- 🤝 미팅 · 📝 계약 동작 (2026-12-25) ---------- */
+  function addMeeting(cid) {
+    var c = findCustomer(cid);
+    if (!c) return false;
+    var r = custLastRound(c) + 1;
+    c.meetings.push({ round: r, date: fmtYmd(new Date()), memo: "" });
+    meetEdit = null;
+    meetDelConfirm = null;
+    writeCustomer(c);
+    renderCustomers();
+    return true;
+  }
+
+  function saveMeetingEdit(cid, round) {
+    var c = findCustomer(cid);
+    var r = Number(round);
+    if (!c) return false;
+    var mt = null;
+    for (var i = 0; i < c.meetings.length; i++) if (c.meetings[i].round === r) { mt = c.meetings[i]; break; }
+    if (!mt) { meetEdit = null; renderCustomers(); return false; }
+    var dEl = document.getElementById("cmeetdate_" + cid + "_" + r);
+    var mEl = document.getElementById("cmeetmemo_" + cid + "_" + r);
+    var errEl = document.getElementById("cmeeterr_" + cid + "_" + r);
+    var dv = dEl ? String(dEl.value || "").trim() : "";
+    if (dv && !custValidYmd(dv)) { if (errEl) errEl.textContent = "날짜는 YYYY-MM-DD 형식으로 넣어 주세요."; return false; }
+    mt.date = dv;
+    mt.memo = mEl ? String(mEl.value || "").trim() : "";
+    meetEdit = null;
+    meetDelConfirm = null;
+    writeCustomer(c);
+    renderCustomers();
+    return true;
+  }
+
+  function deleteMeeting(cid, round) {
+    var c = findCustomer(cid);
+    var r = Number(round);
+    if (!c) return;
+    if (!(meetDelConfirm && meetDelConfirm.cid === cid && meetDelConfirm.round === r)) {
+      meetDelConfirm = { cid: cid, round: r };
+      meetEdit = null;
+      renderCustomers();
+      return;
+    }
+    c.meetings = c.meetings.filter(function (m) { return m.round !== r; });
+    meetDelConfirm = null;
+    if (meetEdit && meetEdit.cid === cid && meetEdit.round === r) meetEdit = null;
+    writeCustomer(c);
+    renderCustomers();
+  }
+
+  function saveContract(cid) {
+    var c = findCustomer(cid);
+    if (!c) return false;
+    var errEl = document.getElementById("ccerr_" + cid);
+    function v(key) { var el = document.getElementById("ccf_" + key + "_" + cid); return el ? String(el.value || "").trim() : ""; }
+    var next = {
+      name: v("name"),
+      phone: v("phone"),
+      agency: v("agency"),
+      address: v("address"),
+      amount: v("amount"),
+      date: v("date"),
+      balanceDate: v("balanceDate"),
+      midPayment: v("midPayment"),
+      fee: v("fee")
+    };
+    if (next.date && !custValidYmd(next.date)) { if (errEl) errEl.textContent = "계약일은 YYYY-MM-DD 형식으로 넣어 주세요."; return false; }
+    if (next.balanceDate && !custValidYmd(next.balanceDate)) { if (errEl) errEl.textContent = "잔금일은 YYYY-MM-DD 형식으로 넣어 주세요."; return false; }
+    var hasAny = false;
+    for (var k in next) if (next[k] !== "") hasAny = true;
+    if (!hasAny) { if (errEl) errEl.textContent = "계약 내용을 하나 이상 입력해 주세요."; return false; }
+    next.updatedAt = Date.now();
+    c.contract = next;
+    contractEditId = null;
+    contractDelConfirm = null;
+    writeCustomer(c);
+    renderCustomers();
+    return true;
+  }
+
+  function deleteContract(cid) {
+    var c = findCustomer(cid);
+    if (!c || !c.contract) return;
+    if (contractDelConfirm !== cid) {
+      contractDelConfirm = cid;
+      contractEditId = null;
+      renderCustomers();
+      return;
+    }
+    c.contract = null;
+    contractDelConfirm = null;
+    writeCustomer(c);
+    renderCustomers();
+  }
+
+
+
   function loadCustomers() {
     if (!web.me) return Promise.resolve();
     if (web.custLoading) return Promise.resolve();
@@ -9268,147 +10452,354 @@
     return sb.from("customers").select("*").order("created_at", { ascending: false }).then(function (r) {
       web.custLoading = false;
       if (r.error) { webToast("고객을 불러오지 못했어요: " + r.error.message, 3600); return; }
-      web.customers = r.data || [];
+      var rows = r.data || [];
+      var list = [], ids = {};
+      rows.forEach(function (row) {
+        if (row.is_active === false) return;
+        if (row.kind && row.kind !== "real_estate") return;
+        var rec = custRowToRec(row);
+        list.push(rec);
+        ids[rec.id] = true;
+      });
+      web.custList = list;
+      web.custDbIds = ids;
       web.custLoaded = true;
       renderCustomers();
     }).catch(function (e) { web.custLoading = false; webToast("고객을 불러오지 못했어요: " + (e && e.message ? e.message : e), 3600); });
   }
-  function updateCustomer(id, patch, okMsg) {
-    return sb.from("customers").update(patch).eq("id", id).then(function (r) {
-      if (r.error) { webToast("고객 저장 실패: " + r.error.message, 3600); return { ok: false }; }
-      web.customers = web.customers.map(function (c) { return c.id === id ? Object.assign({}, c, patch) : c; });
-      if (okMsg) webToast(okMsg);
-      return { ok: true };
-    }).catch(function (e) { webToast("고객 저장 실패: " + (e && e.message ? e.message : e), 3600); return { ok: false }; });
-  }
-  function openCustForm(rec) {
-    web.custEditing = rec ? Object.assign({}, rec) : null;
-    var r = rec || {};
-    $("c_name").value = s(r.name);
-    $("c_phone").value = s(r.phone);
-    var own = s(r.owner) || ((web.me && CUST_OWNERS.indexOf(s(web.me.name)) >= 0) ? s(web.me.name) : "박흠영");
-    $("c_owner").value = CUST_OWNERS.indexOf(own) >= 0 ? own : "박흠영";
-    $("c_stage").value = custStageOf(r);
-    var ck = s(r.crm_kind) || "매수";
-    $("c_crm_kind").value = ["매수", "임차", "전세", "월세", "임대(집주인)", "매도(집주인)"].indexOf(ck) >= 0 ? ck : "매수";
-    var dt = s(r.deal_type);
-    $("c_deal_type").value = ["매매", "전세", "월세"].indexOf(dt) >= 0 ? dt : "";
-    $("c_source").value = s(r.source);
-    $("c_interest").value = s(r.interest);
-    $("c_budget").value = s(r.budget);
-    $("c_rooms").value = s(r.rooms);
-    $("c_move_in").value = s(r.move_in);
-    $("c_property_types").value = (Array.isArray(r.property_types) ? r.property_types : []).join(", ");
-    $("c_memo").value = s(r.memo);
-    $("custFormTitle").textContent = rec ? ("고객 수정 — " + (s(rec.name) || "이름 미입력")) : "새 고객 등록";
-    $("custFormSave").disabled = false; $("custFormSave").textContent = "저장";
-    $("custModal").hidden = false;
-    try { $("c_name").focus(); } catch (e) {}
-  }
-  function closeCustForm() { $("custModal").hidden = true; web.custEditing = null; }
-  function saveCustForm() {
-    var btn = $("custFormSave");
-    if (btn.disabled) return;
-    var name = s($("c_name").value);
-    if (!name) { webToast("고객 이름을 입력해 주세요."); try { $("c_name").focus(); } catch (e) {} return; }
-    var editing = web.custEditing;
-    var pts = s($("c_property_types").value).split(/[,·\/]/).map(function (x) { return x.trim(); }).filter(Boolean);
-    var payload = {
-      name: name,
-      phone: s($("c_phone").value),
-      owner: s($("c_owner").value),
-      stage: s($("c_stage").value) || "신규",
-      crm_kind: s($("c_crm_kind").value) || "매수",
-      deal_type: s($("c_deal_type").value),
-      source: s($("c_source").value),
-      interest: s($("c_interest").value),
-      budget: s($("c_budget").value),
-      rooms: s($("c_rooms").value),
-      move_in: s($("c_move_in").value),
-      property_types: pts,
-      memo: s($("c_memo").value)
-    };
-    btn.disabled = true; btn.textContent = "저장 중…";
-    var req;
-    if (editing) {
-      payload.is_new = false;
-      req = sb.from("customers").update(payload).eq("id", editing.id);
-    } else {
-      payload.kind = "real_estate";
-      payload.is_active = true;
-      payload.is_new = false;
-      payload.memos = [];
-      payload.meetings = [];
-      req = sb.from("customers").insert(payload).select();
+
+  /* ---------- 고객 탭 클릭 처리 — 원본 미니앱 위임 핸들러 그대로 ---------- */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest("[data-cowner],[data-cstage],[data-cquick],[data-ctoggle],[data-cmeet-add],[data-cmeet-edit],[data-cmeet-save],[data-cmeet-cancel],[data-cmeet-del],[data-ccontract-open],[data-ccontract-save],[data-ccontract-cancel],[data-ccontract-del],[data-cdeal-filter],[data-cdeal],[data-cprop],[data-cdue],[data-ccall],[data-cnext-save],[data-cnext-plus2],[data-cnext-t10],[data-cedit],[data-cdel],[data-cmemo-add],[data-cmemo-del],[data-cmemo-edit],[data-cmemo-save],[data-cmemo-cancel],[data-cfmemo-add],[data-cfmemo-del],[data-cfmemo-edit],[data-cfmemo-save],[data-cfmemo-cancel],[data-cnew-all],[data-cnew-ok],[data-csave],[data-ccancel]") : null;
+    if (!t) return;
+    if (t.hasAttribute("data-cnew-all")) {
+      var nAll = allCustomers();
+      for (var nai = 0; nai < nAll.length; nai++) {
+        if (nAll[nai].isNew === true) { nAll[nai].isNew = false; writeCustomer(nAll[nai]); }
+      }
+      renderCustomers();
+      return;
     }
-    req.then(function (r) {
-      if (r.error) {
-        webToast("고객 저장 실패: " + r.error.message, 3600);
-        btn.disabled = false; btn.textContent = "저장";
-        return;
+
+    if (t.hasAttribute("data-cnew-ok")) {
+      var okId = t.getAttribute("data-cnew-ok");
+      var okC = findCustomer(okId);
+      if (okC && okC.isNew === true) {
+        okC.isNew = false;
+        writeCustomer(okC);
       }
-      if (editing) {
-        web.customers = web.customers.map(function (c) { return c.id === editing.id ? Object.assign({}, c, payload) : c; });
-        webToast("고객 정보를 수정했어요.");
+      renderCustomers();
+      return;
+    }
+
+    /* ---------- customers (고객 CRM) ---------- */
+    if (t.hasAttribute("data-ctoggle")) {
+      var ctgid = t.getAttribute("data-ctoggle");
+      setCustCardOpen(ctgid, !custIsOpen(ctgid));
+      return;
+    }
+
+    if (t.hasAttribute("data-cstage")) {
+      var cs = t.getAttribute("data-cstage");
+      custStageFilter = (cs === "전체" || CUSTOMER_STAGES.indexOf(cs) >= 0) ? cs : "전체";
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-cowner")) {
+      var cow = t.getAttribute("data-cowner");
+      custOwnerFilter = cow || "전체";
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-cquick")) {
+      var cq = t.getAttribute("data-cquick");
+      custQuickFilter = (cq === "meeting" || cq === "contract") ? cq : "";
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-cmeet-add")) {
+      addMeeting(t.getAttribute("data-cmeet-add"));
+      return;
+    }
+
+    if (t.hasAttribute("data-cmeet-edit")) {
+      var mecid = t.getAttribute("data-cmeet-edit");
+      var meround = Number(t.getAttribute("data-cmeet-round"));
+      meetEdit = { cid: mecid, round: meround };
+      meetDelConfirm = null;
+      renderCustomers();
+      var mdateEl = document.getElementById("cmeetdate_" + mecid + "_" + meround);
+      if (mdateEl && mdateEl.focus) mdateEl.focus();
+      return;
+    }
+
+    if (t.hasAttribute("data-cmeet-save")) {
+      saveMeetingEdit(t.getAttribute("data-cmeet-save"), t.getAttribute("data-cmeet-round"));
+      return;
+    }
+
+    if (t.hasAttribute("data-cmeet-cancel")) {
+      meetEdit = null;
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-cmeet-del")) {
+      deleteMeeting(t.getAttribute("data-cmeet-del"), t.getAttribute("data-cmeet-round"));
+      return;
+    }
+
+    if (t.hasAttribute("data-ccontract-open")) {
+      var coid = t.getAttribute("data-ccontract-open");
+      contractEditId = coid;
+      contractDelConfirm = null;
+      meetEdit = null;
+      renderCustomers();
+      var cff = document.getElementById("ccf_name_" + coid);
+      if (cff && cff.scrollIntoView) { try { cff.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+      if (cff && cff.focus) cff.focus();
+      return;
+    }
+
+    if (t.hasAttribute("data-ccontract-save")) {
+      saveContract(t.getAttribute("data-ccontract-save"));
+      return;
+    }
+
+    if (t.hasAttribute("data-ccontract-cancel")) {
+      contractEditId = null;
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-ccontract-del")) {
+      deleteContract(t.getAttribute("data-ccontract-del"));
+      return;
+    }
+
+
+    if (t.hasAttribute("data-cdue")) {
+      var cd = t.getAttribute("data-cdue");
+      custDueFilter = (custDueFilter === cd) ? null : cd;
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-cdeal-filter")) {
+      var cdf = t.getAttribute("data-cdeal-filter");
+      custDealFilter = (cdf === "" || CUSTOMER_DEAL_TYPES.indexOf(cdf) >= 0) ? cdf : "";
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-cdeal")) {
+      var cdt = t.getAttribute("data-cdeal");
+      if (cdt === "") formDealType = "";
+      else if (CUSTOMER_DEAL_TYPES.indexOf(cdt) >= 0) formDealType = (formDealType === cdt) ? "" : cdt;
+      renderCustomerDealChips();
+      return;
+    }
+
+    if (t.hasAttribute("data-cprop")) {
+      var cpt = t.getAttribute("data-cprop");
+      if (CUSTOMER_PROPERTY_TYPES.indexOf(cpt) >= 0) {
+        var cpi = formPropertyTypes.indexOf(cpt);
+        if (cpi >= 0) formPropertyTypes.splice(cpi, 1); else formPropertyTypes.push(cpt);
+      }
+      renderCustomerPropChips();
+      return;
+    }
+
+    if (t.hasAttribute("data-ccall")) {
+      var ccid = t.getAttribute("data-ccall");
+      var cval = normCallStatus(t.getAttribute("data-cval"));
+      var cc = findCustomer(ccid);
+      if (cc) {
+        cc.callStatus = cval;
+        cc.callCheckedAt = fmtStamp(new Date());
+        writeCustomer(cc);
+        renderCustomers();
+      }
+      return;
+    }
+
+    if (t.hasAttribute("data-cnext-save")) {
+      var nsid = t.getAttribute("data-cnext-save");
+      var ndEl = document.getElementById("cnextd_" + nsid);
+      var ntEl = document.getElementById("cnextt_" + nsid);
+      saveInlineNext(nsid, ndEl ? ndEl.value : "", ntEl ? ntEl.value : "");
+      return;
+    }
+
+    if (t.hasAttribute("data-cnext-plus2")) {
+      applyQuickNext(t.getAttribute("data-cnext-plus2"), "plus2");
+      return;
+    }
+
+    if (t.hasAttribute("data-cnext-t10")) {
+      applyQuickNext(t.getAttribute("data-cnext-t10"), "t10");
+      return;
+    }
+
+    if (t.hasAttribute("data-cedit")) {
+      var eid = t.getAttribute("data-cedit");
+      var ec = findCustomer(eid);
+      if (ec) openCustomerForm(ec);
+      return;
+    }
+
+    if (t.hasAttribute("data-csave")) {
+      saveCustomer();
+      return;
+    }
+
+    if (t.hasAttribute("data-ccancel")) {
+      closeCustomerForm();
+      return;
+    }
+
+    if (t.hasAttribute("data-cdel")) {
+      var did = t.getAttribute("data-cdel");
+      if (t.getAttribute("data-confirm") === "1") {
+        softDeleteCustomer(did);
+        if (editingCustId === did) closeCustomerForm();
+        if (cardMemoEdit && cardMemoEdit.cid === did) cardMemoEdit = null;
+        renderCustomers();
       } else {
-        var row = (r.data && r.data[0]) ? r.data[0] : Object.assign({ id: "tmp" + Date.now(), created_at: new Date().toISOString(), is_active: true }, payload);
-        web.customers = [row].concat(web.customers.filter(function (c) { return c.id !== row.id; }));
-        webToast("새 고객을 등록했어요.");
+        t.setAttribute("data-confirm", "1");
+        t.textContent = "정말 삭제?";
+        setTimeout(function () {
+          if (t && t.isConnected) {
+            t.removeAttribute("data-confirm");
+            t.textContent = "삭제";
+          }
+        }, 4000);
       }
-      closeCustForm();
+      return;
+    }
+
+    if (t.hasAttribute("data-cmemo-add")) {
+      var cmid = t.getAttribute("data-cmemo-add");
+      var cinput = document.getElementById("cmemo_" + cmid);
+      addQuickMemo(cmid, cinput ? cinput.value : "");
+      return;
+    }
+
+    if (t.hasAttribute("data-cmemo-del")) {
+      var dcid = t.getAttribute("data-cmemo-del");
+      var dmid = t.getAttribute("data-cmemo-id");
+      var dc = findCustomer(dcid);
+      if (dc) {
+        if (cardMemoEdit && cardMemoEdit.cid === dcid && cardMemoEdit.mid === String(dmid)) cardMemoEdit = null;
+        dc.memos = dc.memos.filter(function (m) { return String(m.id) !== String(dmid); });
+        writeCustomer(dc);
+        renderCustomers();
+      }
+      return;
+    }
+
+    if (t.hasAttribute("data-cmemo-edit")) {
+      var emcid = t.getAttribute("data-cmemo-edit");
+      var emmid = t.getAttribute("data-cmemo-id");
+      cardMemoEdit = { cid: emcid, mid: String(emmid == null ? "" : emmid) };
       renderCustomers();
-    }).catch(function (e) {
-      webToast("고객 저장 실패: " + (e && e.message ? e.message : e), 3600);
-      btn.disabled = false; btn.textContent = "저장";
-    });
-  }
-  function initCustomers() {
-    document.addEventListener("click", function (ev) {
-      var t = ev.target; if (!t || !t.closest) return;
-      var el;
-      if (t.closest("#btnNewCustomer")) { openCustForm(null); return; }
-      if (t.closest("#custFormClose") || t.closest("#custFormCancel")) { closeCustForm(); return; }
-      if ((el = t.closest("[data-cust-owner]"))) { web.custFilter.owner = el.getAttribute("data-cust-owner"); renderCustomers(); return; }
-      if ((el = t.closest("[data-cust-expand]"))) {
-        var ceid = el.getAttribute("data-cust-expand");
-        if (web.custOpen[ceid]) delete web.custOpen[ceid]; else web.custOpen[ceid] = true;
-        renderCustomers(); return;
+      var emta = document.getElementById("cmemoedit_" + emcid + "_" + cardMemoEdit.mid);
+      if (emta && emta.focus) emta.focus();
+      return;
+    }
+
+    if (t.hasAttribute("data-cmemo-save")) {
+      saveCardMemoEdit(t.getAttribute("data-cmemo-save"), t.getAttribute("data-cmemo-id"));
+      return;
+    }
+
+    if (t.hasAttribute("data-cmemo-cancel")) {
+      cardMemoEdit = null;
+      renderCustomers();
+      return;
+    }
+
+    if (t.hasAttribute("data-cfmemo-add")) {
+      addFormMemo();
+      return;
+    }
+
+    if (t.hasAttribute("data-cfmemo-edit")) {
+      var feidx = Number(t.getAttribute("data-cfmemo-edit"));
+      if (feidx >= 0 && feidx < formMemos.length) {
+        formMemoEditIdx = feidx;
+        renderCustomerFormMemos();
+        var fta = document.getElementById("cfmemoedit_" + feidx);
+        if (fta && fta.focus) fta.focus();
       }
-      if ((el = t.closest("[data-cust-edit]"))) {
-        var editId = el.getAttribute("data-cust-edit");
-        var crec = web.customers.filter(function (x) { return x.id === editId; })[0];
-        if (crec) openCustForm(crec);
+      return;
+    }
+
+    if (t.hasAttribute("data-cfmemo-save")) {
+      saveFormMemoEdit(Number(t.getAttribute("data-cfmemo-save")));
+      return;
+    }
+
+    if (t.hasAttribute("data-cfmemo-cancel")) {
+      formMemoEditIdx = -1;
+      renderCustomerFormMemos();
+      return;
+    }
+
+    if (t.hasAttribute("data-cfmemo-del")) {
+      var fidx = Number(t.getAttribute("data-cfmemo-del"));
+      if (fidx >= 0 && fidx < formMemos.length) {
+        formMemos.splice(fidx, 1);
+        formMemoEditIdx = -1;
+        renderCustomerFormMemos();
+      }
+      return;
+    }
+  });
+
+  /* ---------- customers: filter / form listeners ---------- */
+  (function initCustomerListeners() {
+    var openCustBtn = document.getElementById("openCustForm");
+    if (openCustBtn) {
+      openCustBtn.addEventListener("click", function () {
+        var panel = document.getElementById("custFormPanel");
+        if (!panel) return;
+        if (panel.hidden) openCustomerForm(null);
+        else closeCustomerForm();
+      });
+    }
+    var cSearch = document.getElementById("custSearch");
+    if (cSearch) {
+      cSearch.addEventListener("input", function () {
+        custQuery = String(cSearch.value || "");
+        renderCustomers();
+      });
+    }
+    var cSortEl = document.getElementById("custSort");
+    if (cSortEl) {
+      cSortEl.addEventListener("change", function () {
+        custSort = cSortEl.value === "recent" ? "recent" : "due";
+        renderCustomers();
+      });
+    }
+    document.addEventListener("keydown", function (ev) {
+      var el = ev && ev.target;
+      if (!el || !el.hasAttribute || ev.key !== "Enter") return;
+      if (el.hasAttribute("data-cmemo-input")) {
+        if (ev.preventDefault) ev.preventDefault();
+        addQuickMemo(el.getAttribute("data-cmemo-input"), el.value);
         return;
       }
-      if ((el = t.closest("[data-cust-del]"))) { web.custDelConfirm = el.getAttribute("data-cust-del"); renderCustomers(); return; }
-      if ((el = t.closest("[data-cust-del-no]"))) { web.custDelConfirm = null; renderCustomers(); return; }
-      if ((el = t.closest("[data-cust-del-yes]"))) {
-        var did = el.getAttribute("data-cust-del-yes");
-        web.custDelConfirm = null;
-        updateCustomer(did, { is_active: false }, "고객을 삭제했어요.").then(function (res) { if (res && res.ok) renderCustomers(); });
+      if (el.id === "custMemoLine") {
+        if (ev.preventDefault) ev.preventDefault();
+        addFormMemo();
         return;
       }
     });
-    document.addEventListener("change", function (ev) {
-      var inp = ev.target;
-      if (!inp || !inp.matches) return;
-      if (inp.matches("[data-cust-stage]")) {
-        var cid = inp.getAttribute("data-cust-stage");
-        var nv = inp.value;
-        updateCustomer(cid, { stage: nv }, "고객 상태를 ‘" + nv + "’로 바꿨어요.").then(function (res) { if (res && res.ok) renderCustomers(); });
-      }
-    });
-    $("custSearchInput").addEventListener("input", function () {
-      web.custFilter.q = $("custSearchInput").value;
-      $("custSearchClear").hidden = !s(web.custFilter.q);
-      renderCustomers();
-    });
-    $("custSearchClear").addEventListener("click", function () {
-      $("custSearchInput").value = ""; web.custFilter.q = ""; $("custSearchClear").hidden = true; renderCustomers();
-      try { $("custSearchInput").focus(); } catch (e) {}
-    });
-    $("custFormSave").addEventListener("click", saveCustForm);
-  }
+  })();
 
   /* ---------- 👤 직원 관리 (대표 admin 전용) ---------- */
   function loadStaff() {
@@ -9506,7 +10897,7 @@
     web.tab = t;
     $("workingView").hidden = t !== "listings";
     var sf = document.querySelector(".wk-sharefoot"); if (sf) sf.hidden = t !== "listings";
-    $("webCustomersView").hidden = t !== "customers";
+    $("customersView").hidden = t !== "customers";
     $("webStaffView").hidden = t !== "staff";
     var tabs = { listings: "webTabListings", customers: "webTabCustomers", staff: "webTabStaff" };
     Object.keys(tabs).forEach(function (k) {
@@ -9704,7 +11095,7 @@
       $("webBoot").hidden = true;
       return;
     }
-    initLogin(); initWebBar(); initCustomers(); initStaff(); initBackup(); initWebCam();
+    initLogin(); initWebBar(); initStaff(); initBackup(); initWebCam();
     registerSW();
     sb.auth.onAuthStateChange(function (event) {
       if (event === "SIGNED_OUT" && web.me) { web.me = null; showLogin(); }
