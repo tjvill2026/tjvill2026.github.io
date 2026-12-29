@@ -1144,6 +1144,13 @@
   .ccfield{display:grid;gap:4px;min-width:0;}
   .ccfield.full{grid-column:1 / -1;}
   .ccfield label{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--ink);}
+  .ccfield textarea{
+    width:100%;min-width:0;box-sizing:border-box;min-height:78px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);color:var(--ink);font-family:var(--font-read);font-size:13px;line-height:1.45;padding:8px 9px;resize:vertical;
+  }
+  .ccfield textarea:focus{outline:none;border-color:#5b21b6;}
+  .ccontractfacts dd.ccmemo-val{white-space:pre-wrap;overflow-wrap:anywhere;}
+  .ccmemofield textarea{font-family:var(--font-read);}
   @media (prefers-color-scheme: dark){
     .cbadge.cb-meet{color:#a8c4ff;background:#182747;border-color:rgba(120,160,255,.4);}
     .cbadge.cb-signed{color:#f5ecff;background:#4c1d95;border-color:#6d28d9;}
@@ -9389,6 +9396,7 @@
         midPayment: String(csrc.midPayment == null ? "" : csrc.midPayment).trim(),
         balanceDate: custValidYmd(csrc.balanceDate) ? String(csrc.balanceDate).trim() : "",
         fee: String(csrc.fee == null ? "" : csrc.fee).trim(),
+        memo: String(csrc.memo == null ? "" : csrc.memo).trim(),
         cancelled: csrc.cancelled === true,
         cancelledAt: custValidYmd(csrc.cancelledAt) ? String(csrc.cancelledAt).trim() : "",
         cancelReason: String(csrc.cancelReason == null ? "" : csrc.cancelReason).trim(),
@@ -9589,9 +9597,9 @@
     return mx;
   }
 
-  function contractFact(label, val) {
+  function contractFact(label, val, cls) {
     var v = String(val == null ? "" : val).trim();
-    return '<div><dt>' + esc(label) + '</dt><dd>' + (v ? esc(v) : '<span class="ccblank">—</span>') + '</dd></div>';
+    return '<div><dt>' + esc(label) + '</dt><dd' + (cls ? ' class="' + esc(cls) + '"' : '') + '>' + (v ? esc(v) : '<span class="ccblank">—</span>') + '</dd></div>';
   }
 
   // 계약금·중도금 차수별 요약 문자열 ("1차 · 1,000만 · 2026-12-29")
@@ -9622,6 +9630,7 @@
       amount: ct.amount || "",
       date: ct.date || "",
       fee: ct.fee || "",
+      contractMemo: ct.memo || "",
       downPayments: rows(ct.downPayments),
       midPayments: rows(ct.midPayments),
       balanceAmount: ct.balanceAmount || "",
@@ -9633,7 +9642,7 @@
   // 폼에 입력 중인 값을 초안으로 회수 (추가/삭제/저장 직전에 호출)
   function syncContractDraft(cid) {
     if (!contractDraft || contractDraft.cid !== cid) return;
-    var keys = ["name", "phone", "agency", "address", "amount", "date", "fee", "balanceAmount", "balanceDate"];
+    var keys = ["name", "phone", "agency", "address", "amount", "date", "fee", "balanceAmount", "balanceDate", "contractMemo"];
     keys.forEach(function (k) {
       var el = document.getElementById("ccf_" + k + "_" + cid);
       if (el) contractDraft[k] = String(el.value || "");
@@ -10002,6 +10011,8 @@
           ccField(c.id, "balanceAmount", "잔금 금액", "text", cd.balanceAmount, "예) 1억 6,500만", false) +
           ccField(c.id, "balanceDate", "잔금일", "date", cd.balanceDate, "", false) +
         '</div>' +
+        '<div class="ccfield full ccmemofield"><label for="ccf_contractMemo_' + esc(c.id) + '">계약 메모</label>' +
+          '<textarea id="ccf_contractMemo_' + esc(c.id) + '" rows="3" placeholder="예) 수수료 상세 조건·특약·메모사항을 입력하세요" autocomplete="off">' + esc(cd.contractMemo || "") + '</textarea></div>' +
         (cd.legacyMidPayment ? '<p class="ccpayhint">이전에 입력해 둔 중도금 메모도 그대로 보존돼요: ' + esc(cd.legacyMidPayment) + '</p>' : '') +
         '<p class="cmeeterr" id="ccerr_' + esc(c.id) + '" aria-live="polite"></p>' +
         '<div class="ccformfoot">' +
@@ -10055,6 +10066,7 @@
           contractFact("중도금", midTxt) +
           contractFact("잔금", balTxt) +
           contractFact("수수료", ct.fee) +
+          (ct.memo ? contractFact("계약 메모", ct.memo, "ccmemo-val") : "") +
           (isCancelled ? contractFact("해약일", ct.cancelledAt) + contractFact("해약사유", ct.cancelReason) : "") +
         '</dl>' +
         cancelBlock +
@@ -10725,6 +10737,7 @@
       midPayment: String(d.legacyMidPayment || "").trim(),
       balanceDate: String(d.balanceDate || "").trim(),
       fee: String(d.fee || "").trim(),
+      memo: String(d.contractMemo || "").trim(),
       cancelled: prev ? prev.cancelled === true : false,
       cancelledAt: prev ? (prev.cancelledAt || "") : "",
       cancelReason: prev ? (prev.cancelReason || "") : ""

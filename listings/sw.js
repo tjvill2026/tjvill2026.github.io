@@ -1,5 +1,5 @@
 /* 더조은 매물장 공유판 — PWA 서비스워커 (정적 셸만 캐시. Supabase 통신은 캐시하지 않음) */
-const CACHE = 'thejoeun-listings-v8';
+const CACHE = 'thejoeun-listings-v9';
 const ASSETS = [
   './',
   './index.html',
