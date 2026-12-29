@@ -474,6 +474,8 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
         </div>
         <!-- 시청 영상 링크: 매물 영상 ?v= 로 들어오면 영상 URL, 직접 들어오면 안내 문구 -->
         <input type="hidden" name="시청 영상 링크" id="watchedLink" value="직접 접속 (영상 링크 없음)">
+        <!-- 유입 출처: 주소 뒤 ?src=채널&v=영상·사건번호 꼬리표를 자동으로 읽어 담아요 (없으면 '직접 접속 / 미지정') -->
+        <input type="hidden" name="유입_출처" id="inflowSource" value="직접 접속 / 미지정">
 
         <div class="field" id="field-name">
           <label for="f-name">이름<span class="req">필수</span></label>
@@ -675,6 +677,74 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
   if (initialCode) {
     showWatched(initialCode);
   }
+
+  /* ── 유입 출처(?src=채널&v=영상·사건번호) 자동 기록 ──
+     주소의 ?src= · &v= 꼬리표를 읽어 숨김 필드 '유입_출처'에 담고 sessionStorage에도 저장해
+     같은 탭 안에서 페이지가 바뀌어도(예: 접수 후 #thanks) 유지한다. ── */
+  var INFLOW_KEY = 'tjvill_inflow';
+  var INFLOW_DIRECT = '직접 접속 / 미지정';
+  var SRC_LABELS = {
+    yt_long: '유튜브 롱폼',
+    yt_short: '유튜브 쇼츠',
+    ig: '인스타 프로필',
+    tt: '틱톡 프로필',
+    daangn: '당근 소식',
+    kakao: '카카오채널',
+    jipline: '집라인'
+  };
+  var inflowInput = document.getElementById('inflowSource');
+
+  function getInflowParam(params, name) {
+    var val = params.get(name);
+    if (val === null) {
+      var keys = Array.from(params.keys());
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i].toLowerCase() === name) { val = params.get(keys[i]); break; }
+      }
+    }
+    if (val === null) { return ''; }
+    return String(val).replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+  }
+
+  function cleanInflow(str, maxLen) {
+    return String(str || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, maxLen);
+  }
+
+  function formatInflow(src, v) {
+    var label;
+    if (!src) {
+      label = INFLOW_DIRECT;
+    } else if (Object.prototype.hasOwnProperty.call(SRC_LABELS, src.toLowerCase())) {
+      label = SRC_LABELS[src.toLowerCase()];
+    } else {
+      label = src; /* 모르는 src 값은 입력 그대로 안전하게 표시 */
+    }
+    return v ? (label + ' (' + v + ')') : label;
+  }
+
+  function initInflow() {
+    var params = new URLSearchParams(window.location.search);
+    var urlSrc = cleanInflow(getInflowParam(params, 'src'), 40);
+    var urlV = cleanInflow(getInflowParam(params, 'v'), 80);
+    var src = '', v = '';
+    if (urlSrc || urlV) {
+      src = urlSrc;
+      v = urlV;
+      try {
+        window.sessionStorage.setItem(INFLOW_KEY, JSON.stringify({ src: src, v: v }));
+      } catch (e) {}
+    } else {
+      try {
+        var saved = JSON.parse(window.sessionStorage.getItem(INFLOW_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          src = cleanInflow(saved.src, 40);
+          v = cleanInflow(saved.v, 80);
+        }
+      } catch (e) {}
+    }
+    inflowInput.value = formatInflow(src, v);
+  }
+  initInflow();
 
   /* ── 중복 선택 칩: 체크된 값을 쉼표로 이어 hidden 필드에 담기 ──
      (거래 유형·매물 종류는 필수라 미선택 시 빈값, 방·욕실 개수는 선택이라 미선택 시 '미선택') ── */
