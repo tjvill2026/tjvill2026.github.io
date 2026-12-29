@@ -421,30 +421,50 @@ create policy "listings_delete_admin_only"
   to authenticated
   using (public.is_admin_staff());
 
--- 5-3. customers
+-- 5-3. customers — 본인 전용 RLS (2026-12-29 교체)
+--   · admin(박흠영): 전체 조회·수정·등록·물리삭제
+--   · manager/staff(이태원·조정우): owner = 본인 이름인 고객만 조회·수정·등록
+--     (남의 고객 조회/수정 0건, 본인 고객의 owner 를 남 이름으로 바꾸는 것도 WITH CHECK 차단)
+create or replace function public.current_staff_name()
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select p.name
+  from public.staff_profiles p
+  where p.id = auth.uid()
+    and p.is_active = true
+  limit 1;
+$$;
+revoke all on function public.current_staff_name() from public;
+revoke all on function public.current_staff_name() from anon;
+grant execute on function public.current_staff_name() to authenticated;
+
 drop policy if exists "customers_select_active_staff" on public.customers;
-create policy "customers_select_active_staff"
+drop policy if exists "customers_insert_active_staff" on public.customers;
+drop policy if exists "customers_update_active_staff" on public.customers;
+drop policy if exists "customers_delete_admin_only" on public.customers;
+create policy "customers_select_admin_or_own"
   on public.customers
   for select
   to authenticated
-  using (public.is_active_staff());
+  using (public.is_admin_staff() or (public.is_active_staff() and owner = public.current_staff_name()));
 
-drop policy if exists "customers_insert_active_staff" on public.customers;
-create policy "customers_insert_active_staff"
+create policy "customers_insert_admin_or_own"
   on public.customers
   for insert
   to authenticated
-  with check (public.is_active_staff());
+  with check (public.is_admin_staff() or (public.is_active_staff() and owner = public.current_staff_name()));
 
-drop policy if exists "customers_update_active_staff" on public.customers;
-create policy "customers_update_active_staff"
+create policy "customers_update_admin_or_own"
   on public.customers
   for update
   to authenticated
-  using (public.is_active_staff())
-  with check (public.is_active_staff());
+  using (public.is_admin_staff() or (public.is_active_staff() and owner = public.current_staff_name()))
+  with check (public.is_admin_staff() or (public.is_active_staff() and owner = public.current_staff_name()));
 
-drop policy if exists "customers_delete_admin_only" on public.customers;
 create policy "customers_delete_admin_only"
   on public.customers
   for delete

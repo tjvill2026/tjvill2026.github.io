@@ -1167,6 +1167,63 @@
     .ccdelbtn.is-confirm,.cmeetib.is-confirm{color:#2a0f0d;}
   }
 
+  /* ---------- 👥 담당자 3부류 선택 바 (대표 전용) ---------- */
+  .cownerbar{display:flex;gap:7px;margin:0 0 10px;}
+  .cownerbar[hidden]{display:none !important;}
+  .cownerbar .cchip{flex:1 1 0;min-width:0;justify-content:center;min-height:48px;border-radius:12px;font-size:14px;padding:0 8px;}
+  .cownerbar .cchip b{font-size:15px;}
+
+  /* ---------- 📝 계약금·중도금·잔금 · 🚫 해약 (고객 CRM) ---------- */
+  .ccpaysec{display:grid;gap:6px;min-width:0;}
+  .ccpayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .ccpayhead .cactlbl{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:.02em;}
+  .ccaddbtn{
+    appearance:none;cursor:pointer;min-height:44px;padding:0 11px;border-radius:9px;
+    border:1px solid rgba(91,33,182,.4);background:var(--panel);color:#5b21b6;font-size:12px;font-weight:800;white-space:nowrap;
+  }
+  .ccaddbtn:active{transform:scale(.97);}
+  .ccpayrow{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1.15fr) 44px;gap:5px;align-items:center;min-width:0;}
+  .ccpayround{font-size:11px;font-weight:800;color:#5b21b6;white-space:nowrap;}
+  .ccpayrow input{
+    min-width:0;width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);color:var(--ink);font-family:var(--font-read);font-size:12.5px;padding:0 7px;
+  }
+  .ccpayrow input:focus{outline:none;border-color:#5b21b6;}
+  .ccpaydel{
+    appearance:none;cursor:pointer;min-height:44px;min-width:44px;border-radius:8px;border:1px solid var(--line);
+    background:var(--panel);color:var(--muted);font-size:16px;font-weight:700;
+  }
+  .ccpaydel:active{transform:scale(.97);}
+  .ccpayhint{margin:0;font-size:11px;line-height:1.4;color:var(--muted);word-break:keep-all;}
+  .ccancelbox{
+    display:grid;gap:7px;padding:9px 10px;border-radius:9px;border:1px dashed rgba(165,58,51,.5);
+    background:var(--panel);min-width:0;
+  }
+  .ccancelbox .cacttitle{color:var(--rose);}
+  .ccontractacts{display:flex;gap:7px;flex-wrap:wrap;}
+  .ccactbtn2{
+    appearance:none;cursor:pointer;min-height:44px;padding:0 12px;border-radius:9px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font-size:12.5px;font-weight:800;white-space:nowrap;
+  }
+  .ccactbtn2:active{transform:scale(.97);}
+  .ccactbtn2.cca-cancel{color:var(--rose);border-color:rgba(165,58,51,.45);}
+  .ccactbtn2.cca-undo{color:var(--emerald);border-color:rgba(14,107,83,.45);}
+  .cbadge.cb-cancelled{color:#9b1c1c;background:#fee2e2;border-color:rgba(165,58,51,.5);}
+  .cchip.cq-cancel{border-color:rgba(165,58,51,.35);color:var(--rose);background:var(--rose-soft);}
+  .cchip.cq-cancel b{color:var(--rose);}
+  .cchip.cq-cancel.on{background:var(--rose);border-color:var(--rose);color:#fff;}
+  .cchip.cq-cancel.on b{color:#fff;}
+  .ccontractbox.is-cancelled{border-color:rgba(165,58,51,.35);background:#fff5f4;}
+  @media (prefers-color-scheme: dark){
+    .ccaddbtn{color:#d8c4ff;border-color:rgba(160,120,255,.45);}
+    .ccpayround{color:#d8c4ff;}
+    .cbadge.cb-cancelled{color:#ffc2c2;background:#3a1b1b;border-color:rgba(240,82,82,.5);}
+    .cchip.cq-cancel{color:#ffb4b4;background:#33191a;border-color:rgba(240,82,82,.4);}
+    .cchip.cq-cancel b{color:#ffb4b4;}
+    .cchip.cq-cancel.on{background:#b91c1c;border-color:#b91c1c;color:#fff;}
+    .ccontractbox.is-cancelled{background:#2a1a1c;border-color:rgba(240,82,82,.4);}
+  }
+
   /* ---------- 📚 교육자료 탭 (정비사업 자료 · 공통 모듈 · 모든 앱 동일) ---------- */
   .rd-root{min-width:0;}
   .rd-top{display:flex;flex-direction:column;gap:6px;margin:0 0 10px;min-width:0;}
@@ -3400,6 +3457,7 @@
 
       <!-- ==================== 👥 고객관리 — 원본 미니앱(더조은부동산 업무판) 👥 고객 탭 100% 이식 · public.customers 어댑터 ==================== -->
       <section id="customersView" hidden>
+        <div class="cownerbar" id="custOwnerTabs" role="tablist" aria-label="담당자별 고객 보기" hidden></div>
         <div class="newbanner" id="custNewBanner" role="status" hidden>
           <p class="newbanner-text" id="custNewBannerText"></p>
           <button type="button" class="newbanner-btn" id="custNewAllBtn" data-cnew-all="1">모두 확인</button>
@@ -3417,7 +3475,7 @@
             <span class="cdealrow-lbl">거래 유형</span>
             <div class="cchips" id="custDealFilter" role="group" aria-label="거래 유형 필터"></div>
           </div>
-          <div class="cdealrow">
+          <div class="cdealrow" id="custOwnerRow" hidden>
             <span class="cdealrow-lbl">담당자</span>
             <div class="cchips" id="custOwnerFilter" role="group" aria-label="담당자 필터"></div>
           </div>
@@ -9231,6 +9289,28 @@
     var at = new Date(y, m - 1, d, hh, mi + 120);
     return fmtYmd(at) + " " + pad(at.getHours()) + ":" + pad(at.getMinutes());
   }
+  // 계약금·중도금 차수별 목록 정리 ({round, amount, date}) — 빈 행은 버림
+  function normPayList(src) {
+    var out = [];
+    if (Object.prototype.toString.call(src) !== "[object Array]") return out;
+    src.forEach(function (p) {
+      if (!p || typeof p !== "object") return;
+      var amt = String(p.amount == null ? "" : p.amount).trim();
+      var dt = custValidYmd(p.date) ? String(p.date).trim() : "";
+      if (!amt && !dt) return;
+      var r = Math.floor(Number(p.round));
+      if (!(r >= 1)) r = out.length + 1;
+      while (true) {
+        var dup = false;
+        for (var i = 0; i < out.length; i++) if (out[i].round === r) dup = true;
+        if (!dup) break;
+        r++;
+      }
+      out.push({ round: r, amount: amt, date: dt });
+    });
+    out.sort(function (a, b) { return a.round - b.round; });
+    return out;
+  }
   function normalizeCustomer(o) {
     o = o || {};
     var memos = [];
@@ -9303,13 +9383,23 @@
         address: String(csrc.address == null ? "" : csrc.address).trim(),
         amount: String(csrc.amount == null ? "" : csrc.amount).trim(),
         date: custValidYmd(csrc.date) ? String(csrc.date).trim() : "",
+        downPayments: normPayList(csrc.downPayments),
+        midPayments: normPayList(csrc.midPayments),
+        balanceAmount: String(csrc.balanceAmount == null ? "" : csrc.balanceAmount).trim(),
         midPayment: String(csrc.midPayment == null ? "" : csrc.midPayment).trim(),
         balanceDate: custValidYmd(csrc.balanceDate) ? String(csrc.balanceDate).trim() : "",
         fee: String(csrc.fee == null ? "" : csrc.fee).trim(),
+        cancelled: csrc.cancelled === true,
+        cancelledAt: custValidYmd(csrc.cancelledAt) ? String(csrc.cancelledAt).trim() : "",
+        cancelReason: String(csrc.cancelReason == null ? "" : csrc.cancelReason).trim(),
         updatedAt: Number(csrc.updatedAt) || 0
       };
-      var hasContractVal = false;
-      for (var ck in cobj) if (ck !== "updatedAt" && cobj[ck] !== "") hasContractVal = true;
+      var hasContractVal = cobj.cancelled === true;
+      for (var ck in cobj) {
+        if (ck === "updatedAt" || ck === "cancelled") continue;
+        if (Object.prototype.toString.call(cobj[ck]) === "[object Array]") { if (cobj[ck].length) hasContractVal = true; }
+        else if (cobj[ck] !== "") hasContractVal = true;
+      }
       if (hasContractVal) contract = cobj;
     }
     return {
@@ -9504,6 +9594,79 @@
     return '<div><dt>' + esc(label) + '</dt><dd>' + (v ? esc(v) : '<span class="ccblank">—</span>') + '</dd></div>';
   }
 
+  // 계약금·중도금 차수별 요약 문자열 ("1차 · 1,000만 · 2026-12-29")
+  function contractPayText(list) {
+    if (Object.prototype.toString.call(list) !== "[object Array]" || !list.length) return "";
+    return list.map(function (p) {
+      var seg = [(p.round || 1) + "차"];
+      if (p.amount) seg.push(p.amount);
+      if (p.date) seg.push(p.date);
+      return seg.join(" · ");
+    }).join("\n");
+  }
+
+  // 계약 폼 편집 초안 — 기존 계약이 있으면 채우고, 없으면 빈 1차 행부터
+  function contractDraftFrom(c) {
+    var ct = c.contract || {};
+    function rows(arr) {
+      var src = normPayList(arr);
+      if (!src.length) return [{ round: 1, amount: "", date: "" }];
+      return src.map(function (p) { return { round: p.round, amount: p.amount, date: p.date }; });
+    }
+    return {
+      cid: c.id,
+      name: ct.name || c.name || "",
+      phone: ct.phone || c.phone || "",
+      agency: ct.agency || "",
+      address: ct.address || "",
+      amount: ct.amount || "",
+      date: ct.date || "",
+      fee: ct.fee || "",
+      downPayments: rows(ct.downPayments),
+      midPayments: rows(ct.midPayments),
+      balanceAmount: ct.balanceAmount || "",
+      balanceDate: ct.balanceDate || "",
+      legacyMidPayment: ct.midPayment || ""
+    };
+  }
+
+  // 폼에 입력 중인 값을 초안으로 회수 (추가/삭제/저장 직전에 호출)
+  function syncContractDraft(cid) {
+    if (!contractDraft || contractDraft.cid !== cid) return;
+    var keys = ["name", "phone", "agency", "address", "amount", "date", "fee", "balanceAmount", "balanceDate"];
+    keys.forEach(function (k) {
+      var el = document.getElementById("ccf_" + k + "_" + cid);
+      if (el) contractDraft[k] = String(el.value || "");
+    });
+    var form = document.querySelector('[data-ccform="' + cid + '"]');
+    if (!form) return;
+    var rows = form.querySelectorAll("[data-ccpay-row]");
+    Array.prototype.forEach.call(rows, function (r) {
+      var kind = r.getAttribute("data-ccpay-row");
+      var idx = Number(r.getAttribute("data-round")) - 1;
+      var arr = (kind === "down") ? contractDraft.downPayments : contractDraft.midPayments;
+      if (!arr[idx]) return;
+      var amt = r.querySelector("[data-ccpay-amt]");
+      var dt = r.querySelector("[data-ccpay-date]");
+      arr[idx].amount = amt ? String(amt.value || "") : "";
+      arr[idx].date = dt ? String(dt.value || "") : "";
+    });
+  }
+
+  function contractPayRowsHTML(kind, list, cid) {
+    var lbl = (kind === "down") ? "계약금" : "중도금";
+    var ph = (kind === "down") ? "예) 1,000만" : "예) 5,000만";
+    return (list || []).map(function (p, i) {
+      var n = i + 1;
+      return '<div class="ccpayrow" data-ccpay-row="' + kind + '" data-round="' + n + '">' +
+        '<span class="ccpayround">' + n + '차</span>' +
+        '<input type="text" data-ccpay-amt placeholder="' + ph + '" value="' + esc(p.amount || "") + '" aria-label="' + n + '차 ' + lbl + ' 금액" autocomplete="off">' +
+        '<input type="date" data-ccpay-date value="' + esc(p.date || "") + '" aria-label="' + n + '차 ' + lbl + ' 날짜">' +
+        '<button type="button" class="ccpaydel" data-ccdel-pay="' + kind + '" data-round="' + n + '" data-cid="' + esc(cid) + '" aria-label="' + n + '차 ' + lbl + ' 삭제">×</button>' +
+        '</div>';
+    }).join("");
+  }
+
   function ccField(cid, key, label, type, value, ph, full) {
     var id = "ccf_" + key + "_" + cid;
     return '<div class="ccfield' + (full ? " full" : "") + '">' +
@@ -9570,6 +9733,8 @@
   var meetDelConfirm = null; // 미팅 삭제 확인 대기 { cid, round }
   var contractEditId = null; // 계약 내용 입력·수정 폼이 열린 고객 id
   var contractDelConfirm = null; // 계약 취소 확인 대기 고객 id
+  var contractDraft = null; // 계약 폼 편집 측 초안 { cid, ... downPayments, midPayments, balanceAmount, balanceDate }
+  var cancelEditId = null; // 🚫 해약 인라인 확인(또는 해약 정보 수정) 열린 고객 id
 
   // 📂 고객 카드 접기/펼치기 — 기본 접힘. 펼침 상태는 이 화면(sessionStorage)에만 두고 localStorage 에는 절대 저장하지 않는다.
   var CUST_OPEN_SS_KEY = "reb_cust_open_v1";
@@ -9625,15 +9790,35 @@
     return arr;
   }
 
+  function custOwnerGroupKey(c) {
+    var ow = String((c && c.owner) || "").trim();
+    return CUSTOMER_OWNERS.indexOf(ow) >= 0 ? ow : "미지정";
+  }
+  function custIsCancelled(c) {
+    return !!(c && c.contract && c.contract.cancelled === true);
+  }
+  // 화면에 보여 줄 담당자 범위 — 대표(admin)는 3부류 중 선택한 1명만, 직원은 무조건 본인 고객만
+  function custScopeList() {
+    var all = allCustomers();
+    var me = web.me;
+    if (!me) return [];
+    if (me.role === "admin") {
+      if (custOwnerFilter === "미지정") return all.filter(function (c) { return CUSTOMER_OWNERS.indexOf(String(c.owner || "").trim()) < 0; });
+      if (CUSTOMER_OWNERS.indexOf(custOwnerFilter) >= 0) return all.filter(function (c) { return String(c.owner || "").trim() === custOwnerFilter; });
+      return all;
+    }
+    var my = String(me.name || "").trim();
+    return all.filter(function (c) { return String(c.owner || "").trim() === my; });
+  }
   function visibleCustomers() {
     var q = String(custQuery || "").trim().toLowerCase();
     var qd = q.replace(/[^0-9]/g, "");
-    return sortCustomers(allCustomers().filter(function (c) {
+    return sortCustomers(custScopeList().filter(function (c) {
       if (custStageFilter !== "전체" && c.stage !== custStageFilter) return false;
-      if (custOwnerFilter !== "전체" && (c.owner || "") !== custOwnerFilter) return false;
       if (custDealFilter && c.dealType !== custDealFilter) return false;
       if (custQuickFilter === "meeting" && !(c.meetings && c.meetings.length)) return false;
-      if (custQuickFilter === "contract" && !c.contract) return false;
+      if (custQuickFilter === "contract" && !(c.contract && !custIsCancelled(c))) return false;
+      if (custQuickFilter === "cancelled" && !custIsCancelled(c)) return false;
       if (custDueFilter) {
         var du = custDue(c);
         if (custDueFilter === "today" && du.state !== "today") return false;
@@ -9746,12 +9931,17 @@
 
     var lastRound = custLastRound(c);
     var meetBadge = lastRound > 0 ? '<span class="cbadge cb-meet">🤝 미팅 ' + esc(lastRound) + '차</span>' : "";
-    var signBadge = c.contract ? '<span class="cbadge cb-signed">✅ 계약 완료</span>' : "";
+    var isC = custIsCancelled(c);
+    var signBadge = c.contract
+      ? (isC
+          ? '<span class="cbadge cb-cancelled">🚫 해약' + (c.contract.cancelledAt ? ' (' + esc(c.contract.cancelledAt) + ')' : '') + '</span>'
+          : '<span class="cbadge cb-signed">✅ 계약 완료</span>')
+      : "";
     var flagRowHTML = (meetBadge || signBadge) ? '<div class="cflagrow">' + meetBadge + signBadge + '</div>' : "";
     var dealActsHTML = '<div class="cdealacts" role="group" aria-label="🤝 미팅 · 📝 계약">' +
       '<button type="button" class="cactbtn cmeetbtn" data-cmeet-add="' + esc(c.id) + '">🤝 ' + (lastRound + 1) + '차 미팅</button>' +
       (c.contract
-        ? '<button type="button" class="cactbtn ccontractbtn is-signed" data-ccontract-open="' + esc(c.id) + '">✏️ 계약 수정</button>'
+        ? '<button type="button" class="cactbtn ccontractbtn' + (isC ? "" : " is-signed") + '" data-ccontract-open="' + esc(c.id) + '">✏️ 계약 수정</button>'
         : '<button type="button" class="cactbtn ccontractbtn" data-ccontract-open="' + esc(c.id) + '">📝 계약</button>') +
       '</div>';
     var meetBoxHTML = "";
@@ -9784,21 +9974,35 @@
     }
     var contractFormHTML = "";
     if (contractEditId === c.id) {
-      var cfc = c.contract || { name: c.name || "", phone: c.phone || "", agency: "", address: "", amount: "", date: "", midPayment: "", balanceDate: "", fee: "" };
+      if (!contractDraft || contractDraft.cid !== c.id) contractDraft = contractDraftFrom(c);
+      var cd = contractDraft;
       var cfcEdit = !!c.contract;
       contractFormHTML = '<div class="ccform" data-ccform="' + esc(c.id) + '" role="group" aria-label="계약 내용 입력·수정">' +
         '<p class="cacttitle">' + (cfcEdit ? "✏️ 계약 내용 수정" : "📝 계약 내용 입력") + '</p>' +
         '<div class="ccgrid">' +
-          ccField(c.id, "name", "이름", "text", cfc.name, "예) 홍길동", false) +
-          ccField(c.id, "phone", "연락처", "tel", cfc.phone, "예) 010-1234-5678", false) +
-          ccField(c.id, "agency", "계약한 부동산", "text", cfc.agency, "예) 더조은부동산 · 공동중개 상호", true) +
-          ccField(c.id, "address", "주소지", "text", cfc.address, "예) 서울 양천구 신월동 123-4 301호", true) +
-          ccField(c.id, "amount", "계약금액", "text", cfc.amount, "예) 매매 2억 2,500만 · 보증금 3,000/월 60", true) +
-          ccField(c.id, "date", "계약일", "date", cfc.date, "", false) +
-          ccField(c.id, "balanceDate", "잔금일", "date", cfc.balanceDate, "", false) +
-          ccField(c.id, "midPayment", "중도금", "text", cfc.midPayment, "예) 5,000만 (2027-01-15)", true) +
-          ccField(c.id, "fee", "수수료", "text", cfc.fee, "예) 250만 원 (직접 입력)", true) +
+          ccField(c.id, "name", "이름", "text", cd.name, "예) 홍길동", false) +
+          ccField(c.id, "phone", "연락처", "tel", cd.phone, "예) 010-1234-5678", false) +
+          ccField(c.id, "agency", "계약한 부동산", "text", cd.agency, "예) 더조은부동산 · 공동중개 상호", true) +
+          ccField(c.id, "address", "주소지", "text", cd.address, "예) 서울 양천구 신월동 123-4 301호", true) +
+          ccField(c.id, "amount", "계약금액", "text", cd.amount, "예) 매매 2억 2,500만 · 보증금 3,000/월 60", true) +
+          ccField(c.id, "date", "계약일", "date", cd.date, "", false) +
+          ccField(c.id, "fee", "수수료", "text", cd.fee, "예) 250만 원 (직접 입력)", false) +
         '</div>' +
+        '<div class="ccpaysec" data-ccpaysec="down">' +
+          '<div class="ccpayhead"><span class="cactlbl">계약금</span>' +
+            '<button type="button" class="ccaddbtn" data-ccadd-pay="down" data-cid="' + esc(c.id) + '">＋ 계약금 추가</button></div>' +
+          contractPayRowsHTML("down", cd.downPayments, c.id) +
+        '</div>' +
+        '<div class="ccpaysec" data-ccpaysec="mid">' +
+          '<div class="ccpayhead"><span class="cactlbl">중도금</span>' +
+            '<button type="button" class="ccaddbtn" data-ccadd-pay="mid" data-cid="' + esc(c.id) + '">＋ 중도금 추가</button></div>' +
+          contractPayRowsHTML("mid", cd.midPayments, c.id) +
+        '</div>' +
+        '<div class="ccgrid">' +
+          ccField(c.id, "balanceAmount", "잔금 금액", "text", cd.balanceAmount, "예) 1억 6,500만", false) +
+          ccField(c.id, "balanceDate", "잔금일", "date", cd.balanceDate, "", false) +
+        '</div>' +
+        (cd.legacyMidPayment ? '<p class="ccpayhint">이전에 입력해 둔 중도금 메모도 그대로 보존돼요: ' + esc(cd.legacyMidPayment) + '</p>' : '') +
         '<p class="cmeeterr" id="ccerr_' + esc(c.id) + '" aria-live="polite"></p>' +
         '<div class="ccformfoot">' +
           '<button type="button" class="btn-add" data-ccontract-save="' + esc(c.id) + '">' + (cfcEdit ? "수정 저장" : "계약 저장") + '</button>' +
@@ -9810,9 +10014,36 @@
     if (c.contract && contractEditId !== c.id) {
       var ct = c.contract;
       var cdelWait = contractDelConfirm === c.id;
-      contractBoxHTML = '<div class="ccontractbox" data-ccontractbox="' + esc(c.id) + '">' +
-        '<div class="ccontracthead"><p class="cacttitle">📝 계약 정보</p>' +
-          '<button type="button" class="cceditbtn" data-ccontract-open="' + esc(c.id) + '">✏️ 수정</button></div>' +
+      var isCancelled = ct.cancelled === true;
+      var downTxt = contractPayText(ct.downPayments);
+      var midTxt = contractPayText(ct.midPayments);
+      if (ct.midPayment) midTxt = midTxt ? (midTxt + "\n(메모) " + ct.midPayment) : ct.midPayment;
+      var balTxt = [ct.balanceAmount, ct.balanceDate].filter(function (v) { return !!v; }).join(" · ");
+      var cancelBlock = "";
+      if (cancelEditId === c.id) {
+        var cdate = isCancelled ? (ct.cancelledAt || "") : fmtYmd(new Date());
+        cancelBlock = '<div class="ccancelbox" data-ccancelbox="' + esc(c.id) + '" role="group" aria-label="🚫 해약 확인">' +
+          '<p class="cacttitle">🚫 해약 정보</p>' +
+          '<div class="ccgrid">' +
+            '<div class="ccfield"><label for="ccanceldate_' + esc(c.id) + '">해약일</label>' +
+              '<input id="ccanceldate_' + esc(c.id) + '" type="date" value="' + esc(cdate) + '"></div>' +
+            '<div class="ccfield"><label for="ccancelreason_' + esc(c.id) + '">해약사유 (선택)</label>' +
+              '<input id="ccancelreason_' + esc(c.id) + '" type="text" value="' + esc(isCancelled ? (ct.cancelReason || "") : "") + '" placeholder="예) 자금 사정으로 해약" autocomplete="off"></div>' +
+          '</div>' +
+          '<p class="cmeeterr" id="cccancelerr_' + esc(c.id) + '" aria-live="polite"></p>' +
+          '<div class="ccformfoot">' +
+            '<button type="button" class="btn-add" data-ccancel-save="' + esc(c.id) + '">해약 확인</button>' +
+            '<button type="button" class="btn-ghost" data-ccancel-cancel="' + esc(c.id) + '">취소</button>' +
+          '</div>' +
+          '</div>';
+      }
+      var cancelActs = isCancelled
+        ? '<button type="button" class="ccactbtn2 cca-undo" data-ccancel-undo="' + esc(c.id) + '">해약 복구</button>' +
+          '<button type="button" class="ccactbtn2" data-ccancel-open="' + esc(c.id) + '">해약 정보 수정</button>'
+        : '<button type="button" class="ccactbtn2 cca-cancel" data-ccancel-open="' + esc(c.id) + '">🚫 해약</button>';
+      contractBoxHTML = '<div class="ccontractbox' + (isCancelled ? " is-cancelled" : "") + '" data-ccontractbox="' + esc(c.id) + '">' +
+        '<div class="ccontracthead"><p class="cacttitle">📝 계약 정보' + (isCancelled ? ' <span class="cbadge cb-cancelled">🚫 해약</span>' : '') + '</p>' +
+          '<button type="button" class="cceditbtn" data-ccontract-open="' + esc(c.id) + '">✏️ 계약 수정</button></div>' +
         '<dl class="ccontractfacts">' +
           contractFact("이름", ct.name) +
           contractFact("연락처", ct.phone) +
@@ -9820,10 +10051,14 @@
           contractFact("주소지", ct.address) +
           contractFact("계약금액", ct.amount) +
           contractFact("계약일", ct.date) +
-          contractFact("중도금", ct.midPayment) +
-          contractFact("잔금일", ct.balanceDate) +
+          contractFact("계약금", downTxt) +
+          contractFact("중도금", midTxt) +
+          contractFact("잔금", balTxt) +
           contractFact("수수료", ct.fee) +
+          (isCancelled ? contractFact("해약일", ct.cancelledAt) + contractFact("해약사유", ct.cancelReason) : "") +
         '</dl>' +
+        cancelBlock +
+        '<div class="ccontractacts">' + cancelActs + '</div>' +
         '<div class="ccontractfoot"><button type="button" class="ccdelbtn' + (cdelWait ? " is-confirm" : "") + '" data-ccontract-del="' + esc(c.id) + '">' + (cdelWait ? "정말 계약 취소할까요? 다시 누르면 취소돼요" : "계약 취소") + '</button></div>' +
         '</div>';
     }
@@ -9880,14 +10115,37 @@
 
   function renderCustomers() {
     var all = allCustomers();
+    var isAdmin = !!(web.me && web.me.role === "admin");
+    var scope = custScopeList();
+    var topN = isAdmin ? all.length : scope.length;
     var webTabN = document.getElementById("webTabCustN");
-    if (webTabN) webTabN.textContent = all.length;
+    if (webTabN) webTabN.textContent = topN;
     var custListBox = document.getElementById("custList");
     if (!web.custLoaded) { if (custListBox) custListBox.innerHTML = '<p class="empty">고객을 불러오는 중…</p>'; return; }
     var tabCount = document.getElementById("cCust");
-    if (tabCount) tabCount.textContent = all.length;
+    if (tabCount) tabCount.textContent = topN;
+    var ownerRow = document.getElementById("custOwnerRow");
+    if (ownerRow) ownerRow.hidden = true;
+
+    // 👥 담당자 3부류 (대표 전용) — 선택한 1명의 고객만 화면에 보인다
+    var ownerTabs = document.getElementById("custOwnerTabs");
+    if (ownerTabs) {
+      if (!isAdmin) { ownerTabs.hidden = true; ownerTabs.innerHTML = ""; }
+      else {
+        var oc = {};
+        all.forEach(function (c) { var k = custOwnerGroupKey(c); oc[k] = (oc[k] || 0) + 1; });
+        var okeys = CUSTOMER_OWNERS.slice();
+        if (oc["미지정"]) okeys.push("미지정");
+        ownerTabs.hidden = false;
+        ownerTabs.innerHTML = okeys.map(function (k) {
+          var on = custOwnerFilter === k;
+          return '<button type="button" class="cchip' + (on ? " on" : "") + '" role="tab" data-cowner="' + esc(k) + '" aria-selected="' + (on ? "true" : "false") + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(k) + ' <b>' + (oc[k] || 0) + '</b></button>';
+        }).join("");
+      }
+    }
+
     var newN = 0;
-    for (var ni = 0; ni < all.length; ni++) if (all[ni].isNew === true) newN++;
+    for (var ni = 0; ni < scope.length; ni++) if (scope[ni].isNew === true) newN++;
     var newBadgeEl = document.getElementById("cCustNew");
     if (newBadgeEl) {
       newBadgeEl.hidden = newN <= 0;
@@ -9902,12 +10160,13 @@
     CUSTOMER_STAGES.forEach(function (s) { stageCounts[s] = 0; });
     var dealCounts = {};
     CUSTOMER_DEAL_TYPES.forEach(function (d) { dealCounts[d] = 0; });
-    var todayN = 0, overN = 0, meetN = 0, contractN = 0;
-    all.forEach(function (c) {
+    var todayN = 0, overN = 0, meetN = 0, contractN = 0, cancelN = 0;
+    scope.forEach(function (c) {
       if (stageCounts[c.stage] != null) stageCounts[c.stage]++;
       if (c.dealType && dealCounts[c.dealType] != null) dealCounts[c.dealType]++;
       if (c.meetings && c.meetings.length) meetN++;
-      if (c.contract) contractN++;
+      if (c.contract && c.contract.cancelled === true) cancelN++;
+      else if (c.contract) contractN++;
       var du = custDue(c);
       if (du.state === "today") todayN++;
       else if (du.state === "overdue") overN++;
@@ -9915,7 +10174,7 @@
 
     var chips = document.getElementById("custStageChips");
     if (chips) {
-      var html = '<button type="button" class="cchip' + (custStageFilter === "전체" ? " on" : "") + '" data-cstage="전체" aria-pressed="' + (custStageFilter === "전체" ? "true" : "false") + '">전체 <b>' + all.length + '</b></button>';
+      var html = '<button type="button" class="cchip' + (custStageFilter === "전체" ? " on" : "") + '" data-cstage="전체" aria-pressed="' + (custStageFilter === "전체" ? "true" : "false") + '">전체 <b>' + scope.length + '</b></button>';
       html += CUSTOMER_STAGES.map(function (s) {
         var on = custStageFilter === s;
         return '<button type="button" class="cchip' + (on ? " on" : "") + '" data-cstage="' + esc(s) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(s) + ' <b>' + stageCounts[s] + '</b></button>';
@@ -9924,7 +10183,7 @@
     }
     var dchips = document.getElementById("custDealFilter");
     if (dchips) {
-      var dhtml = '<button type="button" class="cchip' + (custDealFilter === "" ? " on" : "") + '" data-cdeal-filter="" aria-pressed="' + (custDealFilter === "" ? "true" : "false") + '">전체 <b>' + all.length + '</b></button>';
+      var dhtml = '<button type="button" class="cchip' + (custDealFilter === "" ? " on" : "") + '" data-cdeal-filter="" aria-pressed="' + (custDealFilter === "" ? "true" : "false") + '">전체 <b>' + scope.length + '</b></button>';
       dhtml += CUSTOMER_DEAL_TYPES.map(function (d) {
         var on = custDealFilter === d;
         return '<button type="button" class="cchip' + (on ? " on" : "") + '" data-cdeal-filter="' + esc(d) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(d) + ' <b>' + dealCounts[d] + '</b></button>';
@@ -9933,16 +10192,17 @@
     }
     var qchips = document.getElementById("custQuickFilter");
     if (qchips) {
-      var qhtml = '<button type="button" class="cchip' + (custQuickFilter === "" ? " on" : "") + '" data-cquick="" aria-pressed="' + (custQuickFilter === "" ? "true" : "false") + '">전체 <b>' + all.length + '</b></button>';
+      var qhtml = '<button type="button" class="cchip' + (custQuickFilter === "" ? " on" : "") + '" data-cquick="" aria-pressed="' + (custQuickFilter === "" ? "true" : "false") + '">전체 <b>' + scope.length + '</b></button>';
       qhtml += '<button type="button" class="cchip cq-meet' + (custQuickFilter === "meeting" ? " on" : "") + '" data-cquick="meeting" aria-pressed="' + (custQuickFilter === "meeting" ? "true" : "false") + '">🤝 미팅 <b>' + meetN + '</b></button>';
       qhtml += '<button type="button" class="cchip cq-signed' + (custQuickFilter === "contract" ? " on" : "") + '" data-cquick="contract" aria-pressed="' + (custQuickFilter === "contract" ? "true" : "false") + '">✅ 계약 <b>' + contractN + '</b></button>';
+      qhtml += '<button type="button" class="cchip cq-cancel' + (custQuickFilter === "cancelled" ? " on" : "") + '" data-cquick="cancelled" aria-pressed="' + (custQuickFilter === "cancelled" ? "true" : "false") + '">🚫 해약 <b>' + cancelN + '</b></button>';
       qchips.innerHTML = qhtml;
     }
     var ochips = document.getElementById("custOwnerFilter");
     if (ochips) {
       var ownerCounts = {}, ownerList = CUSTOMER_OWNERS.slice();
       all.forEach(function (c) {
-        var ow = c.owner || "미지정";
+        var ow = custOwnerGroupKey(c);
         if (ownerList.indexOf(ow) < 0) ownerList.push(ow);
         ownerCounts[ow] = (ownerCounts[ow] || 0) + 1;
       });
@@ -9972,7 +10232,7 @@
     if (!list) return;
     var items = visibleCustomers();
     if (!items.length) {
-      list.innerHTML = '<p class="empty">' + (all.length === 0
+      list.innerHTML = '<p class="empty">' + (scope.length === 0 && all.length === 0
         ? "등록된 고객이 없습니다. 위의 “새 고객 추가”로 고객을 등록해 보세요."
         : "조건에 맞는 고객이 없습니다. 검색어나 필터를 바꿔 보세요.") + '</p>';
       return;
@@ -10084,7 +10344,15 @@
     document.getElementById("custGender").value = cust ? (cust.gender || "") : "";
     document.getElementById("custAge").value = cust ? (cust.age || "") : "";
     setCustSelectDyn("custKind", cust ? cust.kind : "매수", "매수");
-    setCustSelectDyn("custOwner", cust ? (cust.owner || "") : "", (web.me && CUSTOMER_OWNERS.indexOf(s(web.me.name)) >= 0) ? s(web.me.name) : CUSTOMER_OWNERS[0]);
+    var ownerAdmin = !!(web.me && web.me.role === "admin");
+    var ownerMe = s(web.me && web.me.name);
+    if (ownerAdmin) {
+      setCustSelectDyn("custOwner", cust ? (cust.owner || "") : "", (CUSTOMER_OWNERS.indexOf(ownerMe) >= 0) ? ownerMe : CUSTOMER_OWNERS[0]);
+    } else {
+      setCustSelectDyn("custOwner", ownerMe, ownerMe);
+    }
+    var ownerSel = document.getElementById("custOwner");
+    if (ownerSel) ownerSel.disabled = !ownerAdmin;
     formDealType = cust ? (cust.dealType || "") : "";
     formPropertyTypes = cust && cust.propertyTypes ? cust.propertyTypes.slice() : [];
     document.getElementById("custPropEtc").value = cust ? (cust.propertyTypeEtc || "") : "";
@@ -10315,7 +10583,7 @@
     var rec = normalizeCustomer({
       id: id,
       isSample: id === SAMPLE_CUSTOMER_ID,
-      owner: fval("custOwner") || (existing ? existing.owner : ""),
+      owner: (web.me && web.me.role === "admin") ? (fval("custOwner") || (existing ? existing.owner : "")) : s(web.me && web.me.name),
       isNew: existing ? existing.isNew === true : false,
       name: name,
       gender: gender,
@@ -10398,31 +10666,85 @@
     renderCustomers();
   }
 
+  function openContractForm(cid) {
+    var c = findCustomer(cid);
+    if (!c) return;
+    contractEditId = cid;
+    contractDelConfirm = null;
+    cancelEditId = null;
+    contractDraft = contractDraftFrom(c);
+    renderCustomers();
+  }
+
+  function addContractPayRow(cid, kind) {
+    if (kind !== "down" && kind !== "mid") return;
+    syncContractDraft(cid);
+    if (!contractDraft || contractDraft.cid !== cid) return;
+    var arr = (kind === "down") ? contractDraft.downPayments : contractDraft.midPayments;
+    arr.push({ round: arr.length + 1, amount: "", date: "" });
+    renderCustomers();
+  }
+
+  function deleteContractPayRow(cid, kind, round) {
+    if (kind !== "down" && kind !== "mid") return;
+    syncContractDraft(cid);
+    if (!contractDraft || contractDraft.cid !== cid) return;
+    var arr = (kind === "down") ? contractDraft.downPayments : contractDraft.midPayments;
+    var idx = Number(round) - 1;
+    if (idx < 0 || idx >= arr.length) return;
+    arr.splice(idx, 1);
+    if (!arr.length) arr.push({ round: 1, amount: "", date: "" });
+    arr.forEach(function (p, i) { p.round = i + 1; });
+    renderCustomers();
+  }
+
   function saveContract(cid) {
     var c = findCustomer(cid);
     if (!c) return false;
     var errEl = document.getElementById("ccerr_" + cid);
-    function v(key) { var el = document.getElementById("ccf_" + key + "_" + cid); return el ? String(el.value || "").trim() : ""; }
+    syncContractDraft(cid);
+    if (!contractDraft || contractDraft.cid !== cid) contractDraft = contractDraftFrom(c);
+    var d = contractDraft;
+    var prev = c.contract || null;
+    var bad = false;
+    (d.downPayments || []).forEach(function (p) { if (String(p.date || "").trim() && !custValidYmd(p.date)) bad = true; });
+    (d.midPayments || []).forEach(function (p) { if (String(p.date || "").trim() && !custValidYmd(p.date)) bad = true; });
+    if (bad) { if (errEl) errEl.textContent = "계약금·중도금 날짜는 YYYY-MM-DD 형식으로 넣어 주세요."; return false; }
+    var down = normPayList((d.downPayments || []).map(function (p, i) { return { round: i + 1, amount: p.amount, date: p.date }; }));
+    var mid = normPayList((d.midPayments || []).map(function (p, i) { return { round: i + 1, amount: p.amount, date: p.date }; }));
     var next = {
-      name: v("name"),
-      phone: v("phone"),
-      agency: v("agency"),
-      address: v("address"),
-      amount: v("amount"),
-      date: v("date"),
-      balanceDate: v("balanceDate"),
-      midPayment: v("midPayment"),
-      fee: v("fee")
+      name: String(d.name || "").trim(),
+      phone: String(d.phone || "").trim(),
+      agency: String(d.agency || "").trim(),
+      address: String(d.address || "").trim(),
+      amount: String(d.amount || "").trim(),
+      date: String(d.date || "").trim(),
+      downPayments: down,
+      midPayments: mid,
+      balanceAmount: String(d.balanceAmount || "").trim(),
+      midPayment: String(d.legacyMidPayment || "").trim(),
+      balanceDate: String(d.balanceDate || "").trim(),
+      fee: String(d.fee || "").trim(),
+      cancelled: prev ? prev.cancelled === true : false,
+      cancelledAt: prev ? (prev.cancelledAt || "") : "",
+      cancelReason: prev ? (prev.cancelReason || "") : ""
     };
     if (next.date && !custValidYmd(next.date)) { if (errEl) errEl.textContent = "계약일은 YYYY-MM-DD 형식으로 넣어 주세요."; return false; }
     if (next.balanceDate && !custValidYmd(next.balanceDate)) { if (errEl) errEl.textContent = "잔금일은 YYYY-MM-DD 형식으로 넣어 주세요."; return false; }
     var hasAny = false;
-    for (var k in next) if (next[k] !== "") hasAny = true;
+    for (var k in next) {
+      if (k === "cancelled" || k === "cancelledAt" || k === "cancelReason") continue;
+      var vv = next[k];
+      if (Object.prototype.toString.call(vv) === "[object Array]") { if (vv.length) hasAny = true; }
+      else if (vv !== "") hasAny = true;
+    }
     if (!hasAny) { if (errEl) errEl.textContent = "계약 내용을 하나 이상 입력해 주세요."; return false; }
     next.updatedAt = Date.now();
     c.contract = next;
     contractEditId = null;
     contractDelConfirm = null;
+    contractDraft = null;
+    cancelEditId = null;
     writeCustomer(c);
     renderCustomers();
     return true;
@@ -10434,11 +10756,58 @@
     if (contractDelConfirm !== cid) {
       contractDelConfirm = cid;
       contractEditId = null;
+      contractDraft = null;
+      cancelEditId = null;
       renderCustomers();
       return;
     }
     c.contract = null;
     contractDelConfirm = null;
+    contractDraft = null;
+    cancelEditId = null;
+    writeCustomer(c);
+    renderCustomers();
+  }
+
+  // 🚫 해약 — 인라인 확인(해약일·해약사유) → cancelled=true (금액·날짜 등 계약 데이터는 보존)
+  function openCancelEdit(cid) {
+    var c = findCustomer(cid);
+    if (!c || !c.contract) return;
+    cancelEditId = cid;
+    contractEditId = null;
+    contractDraft = null;
+    contractDelConfirm = null;
+    renderCustomers();
+  }
+
+  function saveCancelContract(cid) {
+    var c = findCustomer(cid);
+    if (!c || !c.contract) return;
+    var dEl = document.getElementById("ccanceldate_" + cid);
+    var rEl = document.getElementById("ccancelreason_" + cid);
+    var errEl = document.getElementById("cccancelerr_" + cid);
+    var dv = dEl ? String(dEl.value || "").trim() : "";
+    if (!dv) dv = fmtYmd(new Date());
+    if (!custValidYmd(dv)) { if (errEl) errEl.textContent = "해약일은 YYYY-MM-DD 형식으로 넣어 주세요."; return; }
+    var ct = c.contract;
+    ct.cancelled = true;
+    ct.cancelledAt = dv;
+    ct.cancelReason = rEl ? String(rEl.value || "").trim() : "";
+    ct.updatedAt = Date.now();
+    cancelEditId = null;
+    writeCustomer(c);
+    renderCustomers();
+  }
+
+  function uncancelContract(cid) {
+    var c = findCustomer(cid);
+    if (!c || !c.contract) return;
+    var ct = c.contract;
+    ct.cancelled = false;
+    ct.cancelledAt = "";
+    ct.cancelReason = "";
+    ct.updatedAt = Date.now();
+    cancelEditId = null;
     writeCustomer(c);
     renderCustomers();
   }
@@ -10470,10 +10839,10 @@
 
   /* ---------- 고객 탭 클릭 처리 — 원본 미니앱 위임 핸들러 그대로 ---------- */
   document.addEventListener("click", function (ev) {
-    var t = ev.target && ev.target.closest ? ev.target.closest("[data-cowner],[data-cstage],[data-cquick],[data-ctoggle],[data-cmeet-add],[data-cmeet-edit],[data-cmeet-save],[data-cmeet-cancel],[data-cmeet-del],[data-ccontract-open],[data-ccontract-save],[data-ccontract-cancel],[data-ccontract-del],[data-cdeal-filter],[data-cdeal],[data-cprop],[data-cdue],[data-ccall],[data-cnext-save],[data-cnext-plus2],[data-cnext-t10],[data-cedit],[data-cdel],[data-cmemo-add],[data-cmemo-del],[data-cmemo-edit],[data-cmemo-save],[data-cmemo-cancel],[data-cfmemo-add],[data-cfmemo-del],[data-cfmemo-edit],[data-cfmemo-save],[data-cfmemo-cancel],[data-cnew-all],[data-cnew-ok],[data-csave],[data-ccancel]") : null;
+    var t = ev.target && ev.target.closest ? ev.target.closest("[data-cowner],[data-cstage],[data-cquick],[data-ctoggle],[data-cmeet-add],[data-cmeet-edit],[data-cmeet-save],[data-cmeet-cancel],[data-cmeet-del],[data-ccontract-open],[data-ccontract-save],[data-ccontract-cancel],[data-ccontract-del],[data-ccadd-pay],[data-ccdel-pay],[data-ccancel-open],[data-ccancel-undo],[data-ccancel-save],[data-ccancel-cancel],[data-cdeal-filter],[data-cdeal],[data-cprop],[data-cdue],[data-ccall],[data-cnext-save],[data-cnext-plus2],[data-cnext-t10],[data-cedit],[data-cdel],[data-cmemo-add],[data-cmemo-del],[data-cmemo-edit],[data-cmemo-save],[data-cmemo-cancel],[data-cfmemo-add],[data-cfmemo-del],[data-cfmemo-edit],[data-cfmemo-save],[data-cfmemo-cancel],[data-cnew-all],[data-cnew-ok],[data-csave],[data-ccancel]") : null;
     if (!t) return;
     if (t.hasAttribute("data-cnew-all")) {
-      var nAll = allCustomers();
+      var nAll = custScopeList();
       for (var nai = 0; nai < nAll.length; nai++) {
         if (nAll[nai].isNew === true) { nAll[nai].isNew = false; writeCustomer(nAll[nai]); }
       }
@@ -10507,15 +10876,17 @@
     }
 
     if (t.hasAttribute("data-cowner")) {
-      var cow = t.getAttribute("data-cowner");
-      custOwnerFilter = cow || "전체";
+      if (web.me && web.me.role === "admin") {
+        var cow = t.getAttribute("data-cowner") || "";
+        if (cow === "미지정" || CUSTOMER_OWNERS.indexOf(cow) >= 0) custOwnerFilter = cow;
+      }
       renderCustomers();
       return;
     }
 
     if (t.hasAttribute("data-cquick")) {
       var cq = t.getAttribute("data-cquick");
-      custQuickFilter = (cq === "meeting" || cq === "contract") ? cq : "";
+      custQuickFilter = (cq === "meeting" || cq === "contract" || cq === "cancelled") ? cq : "";
       renderCustomers();
       return;
     }
@@ -10554,13 +10925,43 @@
 
     if (t.hasAttribute("data-ccontract-open")) {
       var coid = t.getAttribute("data-ccontract-open");
-      contractEditId = coid;
-      contractDelConfirm = null;
       meetEdit = null;
-      renderCustomers();
+      cancelEditId = null;
+      openContractForm(coid);
       var cff = document.getElementById("ccf_name_" + coid);
       if (cff && cff.scrollIntoView) { try { cff.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
       if (cff && cff.focus) cff.focus();
+      return;
+    }
+
+    if (t.hasAttribute("data-ccadd-pay")) {
+      addContractPayRow(t.getAttribute("data-cid"), t.getAttribute("data-ccadd-pay"));
+      return;
+    }
+
+    if (t.hasAttribute("data-ccdel-pay")) {
+      deleteContractPayRow(t.getAttribute("data-cid"), t.getAttribute("data-ccdel-pay"), t.getAttribute("data-round"));
+      return;
+    }
+
+    if (t.hasAttribute("data-ccancel-open")) {
+      openCancelEdit(t.getAttribute("data-ccancel-open"));
+      return;
+    }
+
+    if (t.hasAttribute("data-ccancel-undo")) {
+      uncancelContract(t.getAttribute("data-ccancel-undo"));
+      return;
+    }
+
+    if (t.hasAttribute("data-ccancel-save")) {
+      saveCancelContract(t.getAttribute("data-ccancel-save"));
+      return;
+    }
+
+    if (t.hasAttribute("data-ccancel-cancel")) {
+      cancelEditId = null;
+      renderCustomers();
       return;
     }
 
@@ -10571,6 +10972,7 @@
 
     if (t.hasAttribute("data-ccontract-cancel")) {
       contractEditId = null;
+      contractDraft = null;
       renderCustomers();
       return;
     }
@@ -10891,6 +11293,12 @@
     $("webBackup").hidden = !(me.can_export === true);
     $("webTabStaff").hidden = !(me.role === "admin");
     if (me.role !== "admin" && web.tab === "staff") setWebTab("listings");
+    // 👥 담당자 3부류 초기 선택 — 대표는 박흠영(기본), 직원은 본인 이름으로 고정
+    if (me.role === "admin") {
+      if (custOwnerFilter === "전체" || !custOwnerFilter || (CUSTOMER_OWNERS.indexOf(custOwnerFilter) < 0 && custOwnerFilter !== "미지정")) custOwnerFilter = "박흠영";
+    } else {
+      custOwnerFilter = String(me.name || "").trim();
+    }
   }
   function setWebTab(t) {
     if (t === "staff" && !(web.me && web.me.role === "admin")) t = "listings";
