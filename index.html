@@ -306,7 +306,32 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
 .chip input:active + .chip-txt{transform:translateY(1px)}
 .field.has-error .chip .chip-txt{border-color:var(--red)}
 
-/* 시청하신 매물 영상 (매물 영상 ?v= 로 들어왔을 때만 표시) */
+/* 1탭 주제 선택 (무슨 내용 보고 오셨나요?) — 3버튼 한 줄, 하나만 선택 */
+.topic-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.topic-chip{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.topic-chip input{
+  position:absolute;width:1px;height:1px;margin:0;padding:0;
+  opacity:0;pointer-events:none;
+}
+.topic-chip .chip-txt{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  min-height:46px;padding:8px 4px;
+  border-radius:13px;border:1.5px solid var(--line);
+  background:var(--input-bg);color:var(--ink-2);
+  font-size:clamp(12.5px,3.5vw,14.5px);font-weight:700;line-height:1.2;
+  letter-spacing:-.3px;white-space:nowrap;
+  transition:border-color .12s ease,background .12s ease,color .12s ease,box-shadow .12s ease;
+}
+.topic-chip input:checked + .chip-txt{
+  border-color:var(--chip-on-border);
+  background:var(--chip-on-bg);
+  color:#fff;
+  box-shadow:var(--chip-on-shadow);
+}
+.topic-chip input:focus-visible + .chip-txt{outline:3px solid var(--gold-500);outline-offset:2px}
+.topic-chip input:active + .chip-txt{transform:translateY(1px)}
+
+/* 시청하신 매물 영상 / 시청하신 판례 (?v= 로 들어왔을 때만 표시) */
 .watched{
   display:block;
   margin:0 0 16px;padding:9px 12px 10px;
@@ -467,7 +492,7 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
         <div class="watched" id="watchedBox" hidden>
           <span class="watched-badge">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" class="play-tri"/></svg>
-            시청하신 매물 영상
+            <span id="watchedBadgeText">시청하신 매물 영상</span>
           </span>
           <span class="watched-value" id="watchedText"></span>
           <input type="hidden" name="시청 매물 영상" id="watchedInput" disabled>
@@ -476,6 +501,17 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
         <input type="hidden" name="시청 영상 링크" id="watchedLink" value="직접 접속 (영상 링크 없음)">
         <!-- 유입 출처: 주소 뒤 ?src=채널&v=영상·사건번호 꼬리표를 자동으로 읽어 담아요 (없으면 '직접 접속 / 미지정') -->
         <input type="hidden" name="유입_출처" id="inflowSource" value="직접 접속 / 미지정">
+
+        <!-- 1탭 주제 선택: 무슨 내용 보고 오셨나요? (선택 · 하나만, 다시 누르면 해제) -->
+        <div class="field" id="field-topic" role="group" aria-labelledby="topicLabel">
+          <span class="field-label" id="topicLabel">무슨 내용 보고 오셨나요?<span class="opt">선택 · 하나만</span></span>
+          <div class="topic-chips" id="topicChips">
+            <label class="topic-chip"><input type="checkbox" value="매물"><span class="chip-txt">🏠 매물</span></label>
+            <label class="topic-chip"><input type="checkbox" value="판례·임대차"><span class="chip-txt">⚖️ 판례·임대차</span></label>
+            <label class="topic-chip"><input type="checkbox" value="기타"><span class="chip-txt">💬 기타</span></label>
+          </div>
+          <input type="hidden" name="관심_주제" id="topicValue" value="미선택">
+        </div>
 
         <div class="field" id="field-name">
           <label for="f-name">이름<span class="req">필수</span></label>
@@ -557,7 +593,7 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
             <span class="txt">개인정보 수집·이용에 동의합니다<span class="req">필수</span></span>
           </label>
           <div class="privacy">
-            <p><b>수집 항목</b> 이름, 연락처, 거래 유형, 매물 종류, 방 개수, 욕실 개수, 희망 지역, 문의 내용</p>
+            <p><b>수집 항목</b> 이름, 연락처, 관심 주제, 거래 유형, 매물 종류, 방 개수, 욕실 개수, 희망 지역, 문의 내용</p>
             <p><b>이용 목적</b> 부동산 상담 및 매물 안내 연락</p>
             <p><b>보관 기간</b> 상담 완료 후 1년 이내 파기</p>
             <p class="fine">동의를 거부할 권리가 있으며, 거부 시 상담 신청이 제한됩니다.</p>
@@ -620,11 +656,13 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
     'ecdptcisuku': { label: '화곡동 24-76 매물 (방3 · 2억 4,900만)', url: 'https://youtube.com/shorts/ECDpTCISuKU' }
   };
   var YT_ID_RE = /^[A-Za-z0-9_-]{11}$/; /* 유튜브 영상 ID 11자리 */
+  var CASE_NO_RE = /^\d{4}[가-힣]{1,3}\d+$/; /* 판례 사건번호 (예: 2024다305087) */
   var NO_LINK_DIRECT = '직접 접속 (영상 링크 없음)';
   var NO_LINK_CODE = '영상 링크 없음';
 
   var form = document.getElementById('inquiryForm');
   var watchedBox = document.getElementById('watchedBox');
+  var watchedBadgeText = document.getElementById('watchedBadgeText');
   var watchedText = document.getElementById('watchedText');
   var watchedInput = document.getElementById('watchedInput');
   var watchedLink = document.getElementById('watchedLink');
@@ -636,6 +674,9 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
   var propertyHidden = document.getElementById('propertyTypeValue');
   var roomHidden = document.getElementById('roomCountValue');
   var bathHidden = document.getElementById('bathCountValue');
+  var topicChips = document.getElementById('topicChips');
+  var topicHidden = document.getElementById('topicValue');
+  var TOPIC_PRESELECT_CASE = '판례·임대차';
   var CHIP_EMPTY_OPTIONAL = '미선택';
   var nameInput = document.getElementById('f-name');
   var phoneInput = document.getElementById('f-phone');
@@ -666,6 +707,10 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
 
   function showWatched(code) {
     var info = resolveWatched(code);
+    /* 판례 사건번호면 배지 라벨·메일 항목명을 '판례'로 (기존 매물 코드·유튜브 ID는 그대로 '매물 영상') */
+    var isCase = CASE_NO_RE.test(code);
+    watchedBadgeText.textContent = isCase ? '시청하신 판례' : '시청하신 매물 영상';
+    watchedInput.name = isCase ? '시청 판례' : '시청 매물 영상';
     watchedText.textContent = info.label;
     watchedInput.value = info.label;
     watchedInput.disabled = false;
@@ -755,6 +800,29 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
     return values.length;
   }
 
+  /* ── 1탭 주제 선택(무슨 내용 보고 오셨나요?) — 하나만 선택, 다시 누르면 해제 ── */
+  function topicBoxes() {
+    return Array.prototype.slice.call(topicChips.querySelectorAll('input[type="checkbox"]'));
+  }
+  function syncTopic() {
+    var checked = topicChips.querySelector('input[type="checkbox"]:checked');
+    topicHidden.value = checked ? checked.value : CHIP_EMPTY_OPTIONAL;
+  }
+  function selectTopic(value) {
+    topicBoxes().forEach(function (el) { el.checked = (el.value === value); });
+    syncTopic();
+  }
+  topicChips.addEventListener('change', function (ev) {
+    if (ev.target.checked) {
+      topicBoxes().forEach(function (el) { if (el !== ev.target) { el.checked = false; } });
+    }
+    syncTopic();
+  });
+  /* 판례 사건번호(?v=)로 들어오면 '판례·임대차'를 미리 선택 */
+  if (CASE_NO_RE.test(initialCode)) {
+    selectTopic(TOPIC_PRESELECT_CASE);
+  }
+
   /* ── 오류 표시 도우미 ── */
   function showError(fieldId, errId) {
     var f = document.getElementById(fieldId), e = document.getElementById(errId);
@@ -780,6 +848,7 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
     syncChips(propertyGroup, propertyHidden);
     syncChips(roomGroup, roomHidden, CHIP_EMPTY_OPTIONAL);
     syncChips(bathGroup, bathHidden, CHIP_EMPTY_OPTIONAL);
+    syncTopic();
   }
   syncAllChips();
   window.addEventListener('pageshow', syncAllChips);
@@ -808,6 +877,7 @@ input:focus,textarea:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px rgb
     }
     syncChips(roomGroup, roomHidden, CHIP_EMPTY_OPTIONAL);
     syncChips(bathGroup, bathHidden, CHIP_EMPTY_OPTIONAL);
+    syncTopic();
     if (!consentInput.checked) {
       showError('field-consent', 'err-consent');
       if (!firstBad) { firstBad = consentInput; }
