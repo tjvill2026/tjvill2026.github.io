@@ -2178,10 +2178,9 @@
   .wk-lg i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
   .wk-mapwrap{position:relative;height:min(60vh,560px);min-height:360px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#e9e6dd;touch-action:none;user-select:none;-webkit-user-select:none;}
   .wk-kakaomap{position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;background:#e9e6dd;}
-  .wk-mappins{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;}
   .wk-mapzoom button:disabled{opacity:.35;cursor:default;}
   .wk-mapzoom button:disabled:active{transform:none;}
-  .wk-pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:2;}
+  .wk-pin{position:relative;width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:none;-webkit-tap-highlight-color:transparent;}
   .wk-pin-dot{width:22px;height:22px;border-radius:50%;background:var(--pincolor,#6B7280);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);display:block;transition:transform .12s ease;}
   .wk-pin:active .wk-pin-dot{transform:scale(.9);}
   .wk-pin.is-on{z-index:5;}
@@ -3448,8 +3447,7 @@
             </div>
           </div>
           <div class="wk-mapwrap" id="wkMapWrap" aria-label="워킹매물 지도 — 끌어서 이동, 핀을 눌러 상세 보기">
-            <div class="wk-kakaomap" id="wkMapKakao" aria-hidden="true"></div>
-            <div class="wk-mappins" id="wkMapPins"></div>
+            <div class="wk-kakaomap" id="wkMapKakao"></div>
             <div class="wk-mapzoom" role="group" aria-label="지도 확대·축소">
               <button type="button" data-wkmapzoom="in" aria-label="지도 확대">＋</button>
               <button type="button" data-wkmapzoom="out" aria-label="지도 축소">－</button>
@@ -6397,7 +6395,7 @@
   var wkMapFilterOpen = false; // 지도 빠른 필터 3줄 접기·펼치기 — 처음엔 접힘
   var WK_MAP_MIN_Z = 1, WK_MAP_MAX_Z = 14; // 카카오맵 level (1 = 가장 확대, 14 = 가장 넓게)
   var WK_MAP_DEFAULT = { lat: 37.5305, lng: 126.8335, z: 5 };
-  var wkMap = { z: 5, lat: 37.5305, lng: 126.8335, style: "map", inited: false, ready: false, loading: false, failed: false, fitted: false, map: null, sheetId: null, lastItems: [] };
+  var wkMap = { z: 5, lat: 37.5305, lng: 126.8335, style: "map", inited: false, ready: false, loading: false, failed: false, fitted: false, map: null, sheetId: null, lastItems: [], overlays: [] };
   var wkGeoBusy = {}, wkGeoFail = {}, wkGeoQueue = [], wkGeoRunning = false;
 
   function wkHasCoord(o) {
@@ -6455,28 +6453,20 @@
   function wkMapRelayout() {
     if (!wkMap.map) return;
     try { wkMap.map.relayout(); } catch (e) {}
-    wkMapPositionPins();
   }
-  /* 핀은 카카오맵 좌표 → 화면(container) 픽셀로 바꿔 #wkMapPins 안에 절대배치한다 */
-  function wkMapPositionPins() {
-    if (!wkMap.map || !window.kakao || !window.kakao.maps) return;
-    var box = document.getElementById("wkMapPins");
-    if (!box) return;
-    var proj = null;
-    try { proj = wkMap.map.getProjection(); } catch (e) {}
-    if (!proj) return;
-    var K = window.kakao.maps;
-    var pins = box.querySelectorAll(".wk-pin");
-    for (var i = 0; i < pins.length; i++) {
-      var el = pins[i];
-      var la = Number(el.getAttribute("data-wlat")), ln = Number(el.getAttribute("data-wlng"));
-      if (!isFinite(la) || !isFinite(ln)) continue;
-      try {
-        if (!el._wkLL) el._wkLL = new K.LatLng(la, ln);
-        var pt = proj.containerPointFromCoords(el._wkLL);
-        el.style.left = pt.x.toFixed(1) + "px";
-        el.style.top = pt.y.toFixed(1) + "px";
-      } catch (e) {}
+  /* 핀은 카카오맵 네이티브 CustomOverlay 로 그린다 — SDK가 지도 타일과 같은 레이어에서 함께 이동·확대·축소하므로 수동 픽셀 재배치가 필요 없다 */
+  function wkMapClearPins() {
+    var ovs = wkMap.overlays || [];
+    for (var i = 0; i < ovs.length; i++) {
+      try { ovs[i].setMap(null); } catch (e) {}
+    }
+    wkMap.overlays = [];
+    var wrap = document.getElementById("wkMapWrap");
+    if (wrap) {
+      var stale = wrap.querySelectorAll(".wk-pin");
+      for (var j = stale.length - 1; j >= 0; j--) {
+        if (stale[j].parentNode) stale[j].parentNode.removeChild(stale[j]);
+      }
     }
   }
   function wkMapReadMap() {
@@ -6489,12 +6479,10 @@
   }
   function wkMapOnMove() {
     wkMapReadMap();
-    wkMapPositionPins();
     wkMapSyncZoomBtns();
   }
   function wkMapOnIdle() {
     wkMapReadMap();
-    wkMapPositionPins();
     wkMapSyncZoomBtns();
     wkMapShowMsg("");
   }
@@ -6562,10 +6550,10 @@
     wkMapStart();
   }
   function wkMapDrawPins(items) {
-    var box = document.getElementById("wkMapPins");
-    if (!box) return;
     if (items) wkMap.lastItems = items;
-    var h = "";
+    wkMapClearPins();
+    if (!wkMap.map || !window.kakao || !window.kakao.maps || typeof window.kakao.maps.CustomOverlay !== "function") return;
+    var K = window.kakao.maps;
     wkMap.lastItems.forEach(function (o) {
       if (!wkHasCoord(o)) return;
       var isDone = o.dealStatus === "done";
@@ -6573,18 +6561,37 @@
       var isOther = !!wkCoAgency(o);
       var on = wkMap.sheetId === o.id;
       var label = wkNameText(o) + (o.address ? " · " + o.address : "");
-      h += '<button type="button" class="wk-pin' + (isOther ? " is-other" : "") + (isDone ? " is-done" : "") + (isCheck ? " is-check" : "") + (on ? " is-on" : "") + '"' +
-        ' data-wkpin="' + esc(o.id) + '" data-wlat="' + o.lat + '" data-wlng="' + o.lng + '" style="--pincolor:' + (isOther ? "#9333EA" : wkPinColor(o)) + '"' +
-        ' aria-label="' + esc(label + " · " + (o.buildingType || "유형 미지정") + (isOther ? " · 타사 공동중개 " + wkCoAgency(o) : "") + (isDone ? " · 거래완료" : "")) + '">' +
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wk-pin" + (isOther ? " is-other" : "") + (isDone ? " is-done" : "") + (isCheck ? " is-check" : "") + (on ? " is-on" : "");
+      btn.setAttribute("data-wkpin", o.id);
+      btn.setAttribute("data-wlat", o.lat);
+      btn.setAttribute("data-wlng", o.lng);
+      btn.style.setProperty("--pincolor", isOther ? "#9333EA" : wkPinColor(o));
+      btn.setAttribute("aria-label", label + " · " + (o.buildingType || "유형 미지정") + (isOther ? " · 타사 공동중개 " + wkCoAgency(o) : "") + (isDone ? " · 거래완료" : ""));
+      btn.innerHTML =
         '<span class="wk-pin-label">' + esc(wkNameText(o)) + '</span>' +
         (isOther
           ? '<svg class="wk-pin-star" viewBox="0 0 24 24" aria-hidden="true"><path class="wk-pin-star-fill" d="M12 1.8l3.1 6.4 7 1-5.1 4.9 1.2 7-6.2-3.2-6.2 3.2 1.2-7L1.9 9.2l7-1z"/></svg>'
           : '<span class="wk-pin-dot"></span>') +
-        (isCheck ? '<span class="wk-pin-flag" aria-hidden="true">!</span>' : "") +
-      '</button>';
+        (isCheck ? '<span class="wk-pin-flag" aria-hidden="true">!</span>' : "");
+      btn.addEventListener("click", function (ev) {
+        if (ev) { ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+        wkOpenSheet(o.id);
+      });
+      var zIndex = isOther ? (on ? 7 : 6) : (on ? 5 : 2);
+      var overlay = new K.CustomOverlay({
+        position: new K.LatLng(o.lat, o.lng),
+        content: btn,
+        xAnchor: 0.5,
+        yAnchor: 0.5,
+        zIndex: zIndex,
+        clickable: true
+      });
+      try { overlay.setZIndex(zIndex); } catch (e) {}
+      overlay.setMap(wkMap.map);
+      wkMap.overlays.push(overlay);
     });
-    box.innerHTML = h;
-    wkMapPositionPins();
   }
   function wkMapZoomTo(level) {
     level = Math.max(WK_MAP_MIN_Z, Math.min(WK_MAP_MAX_Z, Math.round(level)));
@@ -6594,7 +6601,6 @@
     try { wkMap.map.setLevel(level); } catch (e) {}
     wkMap.z = level;
     wkMapSyncZoomBtns();
-    setTimeout(wkMapPositionPins, 80);
     setTimeout(wkMapOnMove, 260);
   }
   function wkMapZoomStep(delta) { // +1 = 확대, -1 = 축소
@@ -6637,7 +6643,6 @@
       try { wkMap.map.setCenter(new K.LatLng(WK_MAP_DEFAULT.lat, WK_MAP_DEFAULT.lng)); } catch (e2) {}
     }
     wkMapReadMap();
-    wkMapPositionPins();
     wkMapSyncZoomBtns();
     setTimeout(wkMapOnMove, 60);
     setTimeout(wkMapOnMove, 320);
@@ -8189,7 +8194,14 @@
     geocodeQuery: wkGeocodeQuery,
     viewMode: function () { return wkViewMode; },
     sheetId: function () { return wkMap.sheetId; },
-    mapState: function () { return { z: wkMap.z, lat: wkMap.lat, lng: wkMap.lng, style: wkMap.style, inited: wkMap.inited }; },
+    mapState: function () { return { z: wkMap.z, lat: wkMap.lat, lng: wkMap.lng, style: wkMap.style, inited: wkMap.inited, overlays: (wkMap.overlays || []).length }; },
+    mapProject: function (lat, lng) {
+      if (!wkMap.map || !window.kakao || !window.kakao.maps) return null;
+      try {
+        var p = wkMap.map.getProjection().containerPointFromCoords(new window.kakao.maps.LatLng(lat, lng));
+        return { x: p.x, y: p.y };
+      } catch (e) { return null; }
+    },
     checkDone: wkCheckDone,
     isPending: wkIsPending,
     isDup: wkIsDup,
